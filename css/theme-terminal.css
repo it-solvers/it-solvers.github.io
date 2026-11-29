@@ -95,4 +95,6 @@ html:root:root { --t-mono: -apple-system, BlinkMacSystemFont, "Apple SD Gothic N
 :root:root:root .insight-card .shot { display: block; width: 100%; height: 210px; margin: 0 0 16px; object-fit: cover; object-position: top; border: 1px solid var(--t-line); border-radius: 14px; background: var(--t-soft); }
 @media (min-width: 801px) {
     :root:root:root .insight-grid:has(.shot) > .insight-card:nth-child(n):nth-child(n) { grid-column: span 2; grid-row: auto; }
+    /* 마지막 줄에 한 장만 남으면(7장, 10장 …) 한 줄 전체를 쓴다 */
+    :root:root:root .insight-grid:has(.shot) > .insight-card:last-child:nth-child(3n+1):nth-child(n) { grid-column: 1 / -1; }
 }
