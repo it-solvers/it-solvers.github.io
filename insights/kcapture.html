@@ -64,6 +64,7 @@
   <link rel="stylesheet" href="../css/effects.css?v=20261108-8">
   <script src="../js/effects.js?v=20261125-1" defer></script>
   <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/kcapture-guide.css?v=20261130-1">
   <style>.lease-overview code { overflow-wrap: anywhere; }</style>
   <style>
     /* 왼쪽 맞춤: 제목·본문은 카드의 왼쪽 선, 번호 단계의 글과 그림은 한 단계(--step) 안쪽 선에 맞춘다 */
@@ -168,6 +169,7 @@
     "featureList": [
       "맥(Mac)·Windows에서 긴 화면을 한 장으로 담는 스크롤 캡처",
       "영역·전체 화면·고정 크기 캡처",
+      "캡처 전에 마우스 조작을 알려 주는 움직이는 안내",
       "컴퓨터 소리와 마이크를 담는 MP4 화면 녹화",
       "저장한 파일을 모아 보는 캡처 목록",
       "광고·회원가입·네트워크 통신 없음"
@@ -270,6 +272,109 @@
       </ol>
       <p class="muted">처음 한 번은 [시스템 설정] → [개인정보 보호 및 보안]에서 화면 녹화와 손쉬운 사용 권한을 켜야 해요. 세로 방향만 되며, 움직이는 광고·영상이 있는 페이지는 결과가 어긋날 수 있어요. Windows에서도 같은 방법으로 써요(<code>Alt+Shift+4</code>).</p>
       <p><a href="#download">Mac용 설치 파일 받기</a></p>
+    </section>
+
+    <section class="card" id="guide">
+      <h2>손쉬운 사용법: 캡처 전에 움직이는 안내가 보여요</h2>
+      <p>단축키를 누르면 영역을 고르기 전에, <strong>마우스를 어떻게 움직이면 되는지 애니메이션으로</strong> 화면 가운데에 보여 줘요. 마우스를 누르면 안내는 사라져요.</p>
+      <ul class="guide-list">
+        <li>
+          <div class="guide-card" data-kind="drag">
+            <span class="guide-title">캡처</span>
+            <div class="scene" aria-hidden="true">
+      <svg class="mouse" viewBox="0 0 90 120">
+        <path class="tail" d="M45 18C45 8 58 12 60 2"/>
+        <g class="body">
+          <path class="shell" d="M45 18C68 18 78 34 78 58V76C78 100 64 114 45 114S12 100 12 76V58C12 34 22 18 45 18Z"/>
+          <path class="press" d="M45 19.5C24 19.5 13.5 35 13.5 58V61H45Z"/>
+          <path class="seam" d="M12 62H78M45 18V62"/>
+          <rect class="wheel" x="40" y="29" width="10" height="21" rx="5"/>
+        </g>
+      </svg>
+      <div class="scr">
+        <div class="box"><i class="down">⌄<br>⌄</i><i class="rec"></i></div>
+        <i class="spark s1">✦</i><i class="spark s2">✦</i><i class="spark s3">✦</i>
+        <svg class="cur" viewBox="0 0 24 24"><path d="M5 3.5c-.8-.6-2-.1-1.9.9l1.3 14.4c.1 1.1 1.5 1.5 2.1.6l3-4.2 5.3-.6c1.1-.1 1.5-1.5.6-2.1z"/></svg>
+      </div>
+    </div>
+            <b class="guide-text">왼쪽 버튼을 꾹 누른 채 움직이세요</b>
+            <span class="cancel">Esc 취소</span>
+          </div>
+          <p><strong>영역 선택 캡처:</strong> 끌어서 영역을 고른 뒤 <code>Space</code> 또는 <code>Enter</code>로 저장해요.</p>
+        </li>
+        <li>
+          <div class="guide-card" data-kind="scroll">
+            <span class="guide-title">스크롤 캡처</span>
+            <div class="scene" aria-hidden="true">
+      <svg class="mouse" viewBox="0 0 90 120">
+        <path class="tail" d="M45 18C45 8 58 12 60 2"/>
+        <g class="body">
+          <path class="shell" d="M45 18C68 18 78 34 78 58V76C78 100 64 114 45 114S12 100 12 76V58C12 34 22 18 45 18Z"/>
+          <path class="press" d="M45 19.5C24 19.5 13.5 35 13.5 58V61H45Z"/>
+          <path class="seam" d="M12 62H78M45 18V62"/>
+          <rect class="wheel" x="40" y="29" width="10" height="21" rx="5"/>
+        </g>
+      </svg>
+      <div class="scr">
+        <div class="box"><i class="down">⌄<br>⌄</i><i class="rec"></i></div>
+        <i class="spark s1">✦</i><i class="spark s2">✦</i><i class="spark s3">✦</i>
+        <svg class="cur" viewBox="0 0 24 24"><path d="M5 3.5c-.8-.6-2-.1-1.9.9l1.3 14.4c.1 1.1 1.5 1.5 2.1.6l3-4.2 5.3-.6c1.1-.1 1.5-1.5.6-2.1z"/></svg>
+      </div>
+    </div>
+            <b class="guide-text">왼쪽 버튼을 꾹 누른 채 움직이세요</b>
+            <span class="cancel">Esc 취소</span>
+          </div>
+          <p><strong>스크롤 캡처:</strong> 영역을 고른 뒤 <code>Space</code>를 누를 때마다 내려가요.</p>
+        </li>
+        <li>
+          <div class="guide-card" data-kind="video">
+            <span class="guide-title">영상 녹화</span>
+            <div class="scene" aria-hidden="true">
+      <svg class="mouse" viewBox="0 0 90 120">
+        <path class="tail" d="M45 18C45 8 58 12 60 2"/>
+        <g class="body">
+          <path class="shell" d="M45 18C68 18 78 34 78 58V76C78 100 64 114 45 114S12 100 12 76V58C12 34 22 18 45 18Z"/>
+          <path class="press" d="M45 19.5C24 19.5 13.5 35 13.5 58V61H45Z"/>
+          <path class="seam" d="M12 62H78M45 18V62"/>
+          <rect class="wheel" x="40" y="29" width="10" height="21" rx="5"/>
+        </g>
+      </svg>
+      <div class="scr">
+        <div class="box"><i class="down">⌄<br>⌄</i><i class="rec"></i></div>
+        <i class="spark s1">✦</i><i class="spark s2">✦</i><i class="spark s3">✦</i>
+        <svg class="cur" viewBox="0 0 24 24"><path d="M5 3.5c-.8-.6-2-.1-1.9.9l1.3 14.4c.1 1.1 1.5 1.5 2.1.6l3-4.2 5.3-.6c1.1-.1 1.5-1.5.6-2.1z"/></svg>
+      </div>
+    </div>
+            <b class="guide-text">왼쪽 버튼을 꾹 누른 채 움직이세요</b>
+            <span class="cancel">Esc 취소</span>
+          </div>
+          <p><strong>영상 녹화:</strong> 영역을 놓으면 녹화 준비 화면으로 넘어가요.</p>
+        </li>
+        <li>
+          <div class="guide-card" data-kind="fix">
+            <span class="guide-title">고정 크기</span>
+            <div class="scene" aria-hidden="true">
+      <svg class="mouse" viewBox="0 0 90 120">
+        <path class="tail" d="M45 18C45 8 58 12 60 2"/>
+        <g class="body">
+          <path class="shell" d="M45 18C68 18 78 34 78 58V76C78 100 64 114 45 114S12 100 12 76V58C12 34 22 18 45 18Z"/>
+          <path class="press" d="M45 19.5C24 19.5 13.5 35 13.5 58V61H45Z"/>
+          <path class="seam" d="M12 62H78M45 18V62"/>
+          <rect class="wheel" x="40" y="29" width="10" height="21" rx="5"/>
+        </g>
+      </svg>
+      <div class="scr">
+        <div class="box"><i class="down">⌄<br>⌄</i><i class="rec"></i></div>
+        <i class="spark s1">✦</i><i class="spark s2">✦</i><i class="spark s3">✦</i>
+        <svg class="cur" viewBox="0 0 24 24"><path d="M5 3.5c-.8-.6-2-.1-1.9.9l1.3 14.4c.1 1.1 1.5 1.5 2.1.6l3-4.2 5.3-.6c1.1-.1 1.5-1.5.6-2.1z"/></svg>
+      </div>
+    </div>
+            <b class="guide-text">원하는 곳에서 한 번 누르세요</b>
+            <span class="cancel">Esc 취소</span>
+          </div>
+          <p><strong>고정 크기 캡처:</strong> 따라다니는 틀을 원하는 곳에 한 번 눌러 놓아요.</p>
+        </li>
+      </ul>
     </section>
 
     <section class="card">

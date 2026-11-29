@@ -1,0 +1,57 @@
+/* K캡처 소개 페이지의 "캡처 전 움직이는 안내". 앱의 ui/select.css에서 가져와 class 이름만 바꿨다. */
+.lease-overview .card ul.guide-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px; margin: 20px 0 0; padding: 0; list-style: none; }
+.lease-overview .card .guide-list li { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 0; text-align: center; }
+.guide-list li > p { max-width: 400px; }
+.guide-card *, .guide-card *::before { box-sizing: content-box; }
+/* 영역을 고르기 전의 움직이는 안내. 마우스 그림의 왼쪽 버튼이 켜지고 오른쪽에서 네모를 그린다.
+   화면 가운데에 두며 클릭과 끌기는 아래로 통과한다. */
+.guide-card { box-sizing: border-box; width: 100%; max-width: 400px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 28px 16px; border-radius: 30px; background: rgba(28, 30, 36, .94); border: 1px solid rgba(255, 255, 255, .35); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); color: #fff; white-space: nowrap; line-height: 1.4; }
+.guide-card .guide-title { padding: 2px 14px; border-radius: 12px; background: #5e5ce6; font-size: 13px; font-weight: 700; }
+.guide-card .guide-text { color: #9cc2ff; font-size: 17px; }
+.guide-card .cancel { margin-top: -8px; color: #d4d4d8; font-size: 12.5px; }
+.guide-card .scene { display: flex; align-items: center; gap: 20px; }
+.guide-card i { font-style: normal; }
+.guide-card .mouse { width: 76px; height: 101px; overflow: visible; }
+.guide-card .mouse .tail { fill: none; stroke: #b4b4bd; stroke-width: 3; stroke-linecap: round; }
+.guide-card .mouse .shell { fill: #f4f4f6; stroke: #4b4b55; stroke-width: 3; }
+.guide-card .mouse .seam { fill: none; stroke: #4b4b55; stroke-width: 2.5; }
+.guide-card .mouse .wheel { fill: #c9c9d1; stroke: #4b4b55; stroke-width: 2.5; }
+.guide-card .mouse .press { fill: #4c8dff; opacity: .18; animation: g-hold 3.2s infinite; }
+.guide-card .mouse .body { transform-origin: 45px 100px; animation: g-squish 3.2s infinite; }
+.guide-card .scr { position: relative; width: 210px; height: 128px; border-radius: 18px; background: rgba(255, 255, 255, .07); }
+.guide-card .box { position: absolute; left: 34px; top: 24px; width: 0; height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 3px dashed #8fd3ff; border-radius: 14px; background: rgba(143, 211, 255, .2); opacity: 0; animation: g-box 3.2s cubic-bezier(.45, .05, .4, 1) infinite; }
+.guide-card .cur { position: absolute; left: 32px; top: 22px; width: 34px; height: 34px; fill: #fff; stroke: #26262e; stroke-width: 1.6; animation: g-move 3.2s cubic-bezier(.45, .05, .4, 1) infinite; }
+.guide-card .spark { position: absolute; color: #ffe27a; opacity: 0; animation: g-spark 3.2s infinite; }
+.guide-card .s1 { left: 166px; top: 70px; font-size: 22px; }
+.guide-card .s2 { left: 184px; top: 96px; font-size: 14px; animation-delay: .08s; }
+.guide-card .s3 { left: 140px; top: 102px; font-size: 17px; animation-delay: .16s; }
+.guide-card .down, .guide-card .rec { display: none; }
+.guide-card[data-kind="scroll"] .down { display: block; font-size: 30px; line-height: 14px; text-align: center; opacity: 0; animation: g-down 3.2s infinite; }
+.guide-card[data-kind="video"] .rec { display: block; width: 22px; height: 22px; border-radius: 50%; background: #ff453a; box-shadow: 0 0 0 5px rgba(255, 69, 58, .3); opacity: 0; animation: g-rec 3.2s infinite; }
+/* 고정 크기: 네모가 화살표를 따라오다가 한 번 누르면 붙는다. */
+.guide-card[data-kind="fix"] .box { left: 20px; top: 14px; width: 110px; height: 64px; opacity: 1; animation-name: g-follow; }
+.guide-card[data-kind="fix"] .cur { left: 73px; top: 44px; animation-name: g-follow-cursor; }
+.guide-card[data-kind="fix"] .press { animation-name: g-tap; }
+.guide-card[data-kind="fix"] .mouse .body { animation-name: g-tap-body; }
+@keyframes g-move { 0%, 16% { transform: translate(0, 0) scale(1); } 20% { transform: translate(0, 0) scale(.85); } 66% { transform: translate(124px, 68px) scale(.85); } 72%, 90% { transform: translate(124px, 68px) scale(1); } 100% { transform: translate(0, 0); } }
+@keyframes g-box { 0%, 19% { width: 0; height: 0; opacity: 0; } 20% { opacity: 1; } 66% { width: 128px; height: 72px; opacity: 1; } 72% { width: 134px; height: 76px; opacity: 1; } 76%, 88% { width: 128px; height: 72px; opacity: 1; } 96%, 100% { width: 128px; height: 72px; opacity: 0; } }
+@keyframes g-spark { 0%, 66% { opacity: 0; transform: scale(.2); } 74% { opacity: 1; transform: scale(1.2) rotate(40deg); } 90%, 100% { opacity: 0; transform: scale(.6) rotate(90deg); } }
+@keyframes g-hold { 0%, 15% { opacity: .18; } 19%, 66% { opacity: 1; } 72%, 100% { opacity: .18; } }
+@keyframes g-squish { 0%, 15%, 26%, 72%, 86%, 100% { transform: translateY(0) scale(1, 1); } 20% { transform: scale(1.08, .9); } 78% { transform: translateY(-8px); } }
+@keyframes g-down { 0%, 66% { opacity: 0; transform: translateY(-12px); } 72% { opacity: 1; transform: translateY(-10px); } 78% { opacity: 1; transform: translateY(6px); } 80% { opacity: 0; transform: translateY(-10px); } 84% { opacity: 1; } 90% { opacity: 1; transform: translateY(6px); } 94%, 100% { opacity: 0; } }
+@keyframes g-rec { 0%, 66% { opacity: 0; transform: scale(.3); } 72% { opacity: 1; transform: scale(1.25); } 76% { opacity: 1; transform: scale(1); } 80%, 88% { opacity: .25; } 84%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes g-follow { 0%, 8% { transform: translate(0, 0); border-style: dashed; } 56% { transform: translate(58px, 38px); border-style: dashed; } 62% { transform: translate(58px, 38px) scale(.94); border-style: solid; background: rgba(143, 211, 255, .5); } 70% { transform: translate(58px, 38px) scale(1.07); border-style: solid; } 76%, 90% { transform: translate(58px, 38px); border-style: solid; opacity: 1; } 96% { transform: translate(58px, 38px); opacity: 0; } 100% { transform: translate(0, 0); opacity: 0; } }
+@keyframes g-follow-cursor { 0%, 8% { transform: translate(0, 0); } 56% { transform: translate(58px, 38px) scale(1); } 62% { transform: translate(58px, 38px) scale(.8); } 70%, 92% { transform: translate(58px, 38px) scale(1); } 100% { transform: translate(0, 0); } }
+@keyframes g-tap { 0%, 57% { opacity: .18; } 60%, 68% { opacity: 1; } 72%, 100% { opacity: .18; } }
+@keyframes g-tap-body { 0%, 57%, 66%, 84%, 100% { transform: translateY(0) scale(1, 1); } 61% { transform: scale(1.1, .86); } 76% { transform: translateY(-8px); } }
+/* 동작 줄이기를 켜면 다 그린 모습으로 멈춘다. */
+@media (prefers-reduced-motion: reduce) {
+  .guide-card * { animation: none !important; }
+  .guide-card .box { width: 128px; height: 72px; opacity: 1; }
+  .guide-card[data-kind="fix"] .box { width: 110px; height: 64px; }
+  .guide-card .down, .guide-card .rec { opacity: 1; }
+  .guide-card .mouse .press { opacity: 1; }
+}
+.guide-card .guide-title, .guide-card .cancel, .guide-card .guide-text { line-height: 1.5; }
+.guide-card .guide-title { color: #fff; }
+@media (max-width: 560px) { .guide-card .scene { zoom: .8; } .guide-card { padding-left: 8px; padding-right: 8px; } .guide-card .guide-text { white-space: normal; font-size: 15px; } }
