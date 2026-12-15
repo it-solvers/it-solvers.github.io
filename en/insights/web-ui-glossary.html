@@ -916,10 +916,13 @@ h1{margin:0 0 8px;font:800 clamp(1.8rem,4.5vw,2.7rem)/1.2 var(--display);letter-
 /* Two-column body */
 .cols{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:20px}
 #toc{display:none}
-@media (min-width:1000px){.chips{display:none}.toolbar{grid-template-areas:"q q" "count count"}}
 @media (min-width:1000px){
-  .cols{grid-template-columns:210px minmax(0,1fr)}
-  #toc{display:block;position:sticky;top:calc(var(--hh,0px) + 118px);align-self:start;max-height:calc(100vh - var(--hh,0px) - 140px);overflow:auto;font-size:13px;padding-right:6px}
+  /* Wide screens: hide the category buttons and put the search box and the count on one row. The contents list and anchor offset shrink to match. */
+  .chips{display:none}
+  .toolbar{grid-template-areas:"q count"}
+  .cols{grid-template-columns:248px minmax(0,1fr)}
+  #toc{display:block;position:sticky;top:calc(var(--hh,0px) + 80px);align-self:start;max-height:calc(100vh - var(--hh,0px) - 100px);overflow:auto;font-size:13px;padding-right:8px;overscroll-behavior:contain}
+  .item{scroll-margin-top:calc(var(--hh,0px) + 80px)}
 }
 /* Left contents list: each category is an accordion (details). Only the selected category is open. */
 .toc-all{display:block;width:100%;text-align:left;margin:0 0 8px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:600 13px var(--sans);cursor:pointer}
@@ -930,13 +933,17 @@ h1{margin:0 0 8px;font:800 clamp(1.8rem,4.5vw,2.7rem)/1.2 var(--display);letter-
 .toc-group summary::after{content:"";flex:none;width:7px;height:7px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:rotate(45deg);transition:transform .2s;margin-left:2px}
 .toc-group[open] summary::after{transform:rotate(-135deg)}
 .toc-group summary:hover{background:var(--surface)}
-.toc-group[open] summary{color:var(--accent)}
+.toc-group[open] summary{color:var(--accent);background:var(--accent-soft)}
+.toc-group summary:focus-visible,.toc-all:focus-visible,.toc-group a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .toc-group summary .n{margin-left:auto;font:600 11px var(--mono);color:var(--ink-2)}
 .toc-group ul{list-style:none;margin:0;padding:0 0 8px}
 .toc-group a{display:block;padding:4px 8px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.4}
 .toc-group a:hover{background:var(--surface)}
 .toc-group a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
-.toc-group a small{color:var(--ink-2);font-weight:400;margin-left:6px}
+.toc-group a small{display:block;color:var(--ink-2);font-weight:400;font-size:12px}
+.toc-group ul{margin-top:4px}
+.toc-group li+li{margin-top:1px}
+.toc-group a{padding:5px 10px}
 
 /* Cheat-sheet card */
 .item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 20px;scroll-margin-top:calc(var(--hh,0px) + 128px);min-width:0}
@@ -955,7 +962,8 @@ h1{margin:0 0 8px;font:800 clamp(1.8rem,4.5vw,2.7rem)/1.2 var(--display);letter-
 .cheat{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0 6px}
 .cheat caption{caption-side:top;text-align:left;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding-bottom:4px}
 .cheat td{padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}
-.cheat td:first-child{width:46%}
+.cheat td:first-child{width:54%}
+.cheat td code{overflow-wrap:anywhere;font-size:12px}
 .cheat td:last-child{color:var(--ink-2)}
 .note{margin:8px 0 0;padding:9px 12px;border-radius:8px;background:var(--surface-2);font-size:13px;color:var(--ink-2)}
 .terms{margin:10px 0 0;padding:0;list-style:none;font-size:12.5px;color:var(--ink-2)}
@@ -9349,7 +9357,7 @@ records.forEach(r=>spy.observe(r.art));
 
 /* Revision history: newest at the top. Add one line each time the page is changed (date as YYYY-MM-DD) */
 const HISTORY=[
-  ['2026-12-16','Moved the categories into accordion groups in the left-hand contents list (selecting one opens only that group and shows only its cards, each group shows its term count, and the top category buttons are hidden on wide screens); on each card, the demo now appears before the description (on the left on wide screens)'],
+  ['2026-12-16','Moved the categories into accordion groups in the left-hand contents list (selecting one opens only that group and shows only its cards, each group shows its term count, and the top category buttons are hidden on wide screens; the contents list is wider, term names show on two lines, the open group is highlighted, and keyboard focus is visible); on each card, the demo now appears before the description (on the left on wide screens)'],
   ['2026-11-03','Added a notice at the top: “This page is a glossary for reference while developing”'],
   ['2026-11-03','Added a date input, row selection (a checkbox at the start of each row), select all (the top checkbox, with an in-between state when only some are chosen), and a bulk action on selected rows to the Inputs Inside Cells card'],
   ['2026-11-03','Added beginner-friendly comments: an intro at the top of every saved file, explanations of the CSS, HTML, and JavaScript sections, explanations of the shared CSS (:root, :focus-visible, .sr, and others), and script comments for the 6 Data Grid cards. beginner-friendly line-by-line comments are now complete for the CSS rules and JavaScript code of all existing 99 cards and the 6 new Data Grid cards (included in saved files and the code view)'],
