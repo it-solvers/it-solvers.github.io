@@ -935,7 +935,9 @@ h1{margin:0 0 8px;font:800 clamp(1.8rem,4.5vw,2.7rem)/1.2 var(--display);letter-
 .item h2{margin:0;font:600 1.3rem/1.3 var(--display);display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
 .item h2 .ko{font-size:1rem;font-weight:500;color:var(--ink-2)}
 .item-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-@media (min-width:1180px){.item-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+/* Show the demo (.demo-col) before the description (.info). order:-1 puts it first regardless of source order. On wide screens the demo is on the left. */
+.demo-col{order:-1}
+@media (min-width:1180px){.item-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
 .info,.demo-col{min-width:0}
 .desc{margin:0 0 8px}
 .use{margin:0;font-size:13px;color:var(--ink-2)}
@@ -9312,7 +9314,7 @@ function apply(){
   records.forEach(r=>{
     const okCat=state.cat==='all'||r.it.cat===state.cat;
     const okQ=!qq||r.hay.includes(qq)||(qc&&r.hayC.includes(qc));
-    const show=okCat&&okQ;r.art.hidden=!show;r.li.hidden=!okQ;if(show){n++;if(!r.built)need.push(r)}
+    const show=okCat&&okQ;r.art.hidden=!show;r.li.hidden=!show;if(show){n++;if(!r.built)need.push(r)}
   });
   buildMany(need);
   $$('.toc-group',toc).forEach(g=>{g.hidden=!$$('li',g).some(li=>!li.hidden)});
