@@ -893,6 +893,8 @@ code{font:12px var(--mono);background:var(--surface-2);padding:1px 5px;border-ra
 
 /* Header */
 .top{padding:15px 0 18px}
+/* The glossary heading must scroll away (stops the site-wide header rule from making it sticky). */
+html .shell>header.top{position:static}
 @media(min-width:561px){.top{padding-top:18px}}
 .eyebrow{margin:0 0 6px;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 h1{margin:0 0 8px;font:800 clamp(1.8rem,4.5vw,2.7rem)/1.2 var(--display);letter-spacing:-.03em;text-wrap:balance}
@@ -9393,5 +9395,13 @@ if(location.hash)setTimeout(goHash,50);
   <div class="container copyright" style="margin-top:12px;font-size:12px;text-align:left;">&copy; 2026 IT Solvers. All rights reserved.</div>
   <div class="container" style="margin-top:8px;font-size:12px;text-align:left;">Translated with AI assistance. <a href="/insights/web-ui-glossary">View the Korean original.</a></div>
 </footer>
+<script>
+/* Store the site header height in --hh so the search bar sticks right below it and stays visible while scrolling. */
+(function(){
+  var h=document.querySelector('body > header');
+  function set(){ if(h) document.documentElement.style.setProperty('--hh',h.offsetHeight+'px'); }
+  set(); window.addEventListener('resize',set); window.addEventListener('load',set);
+})();
+</script>
 </body>
 </html>

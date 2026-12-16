@@ -999,6 +999,8 @@ code{font:12px var(--mono);background:var(--surface-2);padding:1px 5px;border-ra
 
 /* 머리글 */
 .top{padding:15px 0 18px}
+/* 용어 사전 머리글은 스크롤과 함께 올라가야 합니다(사이트 공통 header 규칙이 sticky로 만드는 것을 막음). */
+html .shell>header.top{position:static}
 @media(min-width:561px){.top{padding-top:18px}}
 .eyebrow{margin:0 0 6px;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 h1{margin:0 0 8px;font:800 clamp(1.8rem,4.5vw,2.7rem)/1.2 var(--display);letter-spacing:-.03em;text-wrap:balance}
@@ -9512,5 +9514,13 @@ if(location.hash)setTimeout(goHash,50);
     <div class="container footer-links"><a href="../about">소개</a> · <a href="../contact">문의 안내</a> · <a href="../privacy">개인정보처리방침</a></div>
   <div class="container copyright" style="margin-top:12px;font-size:12px;text-align:left;">&copy; 2026 아이티해결단 (IT Solvers). All rights reserved.</div>
 </footer>
+<script>
+/* 사이트 상단 헤더 높이를 --hh 변수에 담아, 검색 줄이 헤더 바로 아래에 붙어 스크롤해도 보이게 합니다. */
+(function(){
+  var h=document.querySelector('body > header');
+  function set(){ if(h) document.documentElement.style.setProperty('--hh',h.offsetHeight+'px'); }
+  set(); window.addEventListener('resize',set); window.addEventListener('load',set);
+})();
+</script>
 </body>
 </html>
