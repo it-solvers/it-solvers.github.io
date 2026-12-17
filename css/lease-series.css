@@ -1,0 +1,135 @@
+/* 리스 연재 글: 장부처럼 읽히는 문서. 가로줄만 쓰고, 합계에는 회계 장부의 두 줄을 긋는다. 색은 겨울 테마 값 */
+.lease-overview.article{--a-ink:#3a2418;--a-muted:#6b5346;--a-rule:#cfdfee;--a-red:#ab2330;--a-paper:#fff;
+  width:min(100% - 32px,1020px);display:grid;grid-template-columns:190px minmax(0,1fr);gap:0 56px;align-items:start;padding-top:28px;color:var(--a-ink)}
+html.dark-mode .lease-overview.article{--a-ink:#fff4e2;--a-muted:#c4d0e4;--a-rule:#2c4166;--a-red:#ffb454;--a-paper:#162641}
+.lease-overview.article :is(h1,h2,h3){font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-spacing:0;letter-spacing:-.01em;word-break:keep-all;text-align:left}
+.lease-overview.article section{border:0;background:transparent;box-shadow:none;padding:0;margin:0}
+.lease-overview.article section::before{display:none}
+.article .art-head{grid-column:2;margin-bottom:28px}
+.lease-overview.article h1{font-size:clamp(28px,4vw,38px);font-weight:800;line-height:1.3;margin:0 0 10px}
+.article .sub{font-size:18px;color:var(--a-muted);margin:0 0 14px;line-height:1.6;word-break:keep-all}
+.article .where{font-size:14px;color:var(--a-muted);margin:0}
+.lease-overview.article a{color:var(--a-red);text-underline-offset:3px}
+.lease-overview.article .side{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0}
+.article .side{grid-column:1;grid-row:1/span 2;position:sticky;top:96px;font-size:14px}
+.article .side summary{font-weight:800;padding:0 0 8px;cursor:pointer;list-style:none}
+.article .side summary::-webkit-details-marker{display:none}
+.article .side ul{list-style:none;margin:0;padding:8px 0 0;border-top:2px solid var(--a-ink)}
+.article .side li{margin:0;padding:5px 0;line-height:1.45;word-break:keep-all}
+.lease-overview.article .side a{color:var(--a-muted);text-decoration:none}
+.lease-overview.article .side a:hover{color:var(--a-red);text-decoration:underline}
+.article .body{grid-column:2;min-width:0;font-size:16.5px;line-height:1.85}
+.article .body p{margin:0 0 14px}
+.lease-overview.article .body section{margin-top:52px;scroll-margin-top:96px}
+.lease-overview.article h2{font-size:23px;font-weight:800;margin:0 0 14px;line-height:1.4}
+.lease-overview.article h3{font-size:17px;font-weight:800;margin:24px 0 8px}
+.article .brief{border-top:2px solid var(--a-ink);border-bottom:1px solid var(--a-rule);padding:14px 0;margin-bottom:24px}
+.article .brief strong{display:block;margin-bottom:4px}
+.article .body ul,.article .body ol{margin:0 0 14px;padding-left:22px}
+.article .body li{margin:0 0 6px}
+.article .formula-line{margin:0 0 14px;padding:12px 0 12px 18px;border-left:3px solid var(--a-red);font-weight:700;font-variant-numeric:tabular-nums}
+/* 표 */
+.article .tbl{overflow-x:auto;margin:6px 0 20px}
+.lease-overview.article table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.55;background:transparent;border:0;border-top:2px solid var(--a-ink);font-variant-numeric:tabular-nums}
+.lease-overview.article :is(th,td){padding:8px 10px;border:0;border-bottom:1px solid var(--a-rule);background:transparent;text-align:left;vertical-align:top;color:var(--a-ink)}
+.lease-overview.article th{font-weight:800;border-bottom:1px solid var(--a-ink);white-space:nowrap}
+.lease-overview.article :is(th,td).num{text-align:right;white-space:nowrap}
+.lease-overview.article tr.total td{font-weight:800;border-top:1px solid var(--a-ink);border-bottom:3px double var(--a-ink)}
+.lease-overview.article table.journal{min-width:520px}
+.lease-overview.article table.journal :is(th,td):nth-child(3){border-left:2px solid var(--a-ink);padding-left:14px}
+.lease-overview.article table.sched :is(th,td){white-space:nowrap;padding:6px 10px}
+.lease-overview.article pre{margin:6px 0 20px;padding:16px 18px;overflow-x:auto;background:var(--a-paper);border:1px solid var(--a-rule);border-radius:4px;font:13px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--a-ink)}
+.lease-overview.article pre code{background:transparent;padding:0;font:inherit;color:inherit}
+.article .pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:56px;padding-top:14px;border-top:2px solid var(--a-ink);font-weight:700}
+.article a:focus-visible,.article summary:focus-visible{outline:3px solid var(--a-red);outline-offset:3px}
+@media (max-width:860px){
+  .lease-overview.article{grid-template-columns:minmax(0,1fr);padding-top:25px}
+  .article .art-head,.article .body,.article .side{grid-column:1;grid-row:auto}
+  .article .art-head{order:-2}
+  .article .side{order:-1;position:static}
+  .lease-overview.article .side{margin-bottom:24px;border-bottom:1px solid var(--a-rule);padding-bottom:8px}
+  .lease-overview.article table.journal{min-width:0;font-size:12px}
+  .lease-overview.article table.journal :is(th,td){padding:6px 3px}
+  .lease-overview.article table.journal :is(th,td):nth-child(3){padding-left:7px}
+  .article .side summary{border-top:2px solid var(--a-ink);padding-top:8px}
+  .article .side summary::after{content:" ▾"}
+  .article .side ul{border-top:0;padding-top:0}
+  .article .brief{border-top:0;padding-top:0}
+}
+/* 용어 사전: 목차 없이 표를 넓게 */
+.article .body.wide{grid-column:1/-1}
+.lease-overview.article table.gl td:first-child{width:14em;word-break:keep-all}
+@media (max-width:860px){.article .body.wide{grid-column:1}.lease-overview.article table.gl td:first-child{width:7.5em}}
+/* 목차로 돌아가는 버튼: 제목 위, 넓은 화면은 따라오는 목차 위에도 */
+.lease-overview.article a.to-index{display:inline-block;margin:0 0 14px;padding:6px 14px;border:1.5px solid var(--to-index);border-radius:4px;color:var(--to-index);font-size:14px;font-weight:700;line-height:1.4;text-decoration:none}
+.lease-overview.article a.to-index:hover{background:var(--to-index);color:var(--to-index-on)}
+.lease-overview.article{--to-index:#ab2330;--to-index-on:#fff}
+html.dark-mode .lease-overview.article{--to-index:#ffb454;--to-index-on:#2c1700}
+.lease-overview.article a.side-index{display:none}
+@media (min-width:861px){
+  .lease-overview.article a.side-index{display:inline-block}
+  .lease-overview.article .art-head a.to-index{display:none}
+}
+/* 용어 사전은 왼쪽 목차가 없으므로 머리글도 전체 폭, 목차 버튼은 항상 보임 */
+.article .art-head.wide{grid-column:1/-1}
+.lease-overview.article .art-head.wide a.to-index{display:inline-block}
+@media (max-width:860px){.article .art-head.wide{grid-column:1}}
+/* 그림: 막대·기간 띠·흐름도. 글자는 본문 색, 막대만 계열 색 (밝기별로 색 대비 검증한 값) */
+.lease-overview.article{--k1:#ab2330;--k2:#2a78d6;--k3:#3a2418}
+html.dark-mode .lease-overview.article{--k1:#c98500;--k2:#199e70;--k3:#fff4e2}
+.article .fig{margin:18px 0 24px;padding:16px 0 14px;border-top:1px solid var(--a-rule);border-bottom:1px solid var(--a-rule);font-size:13.5px;line-height:1.45;font-variant-numeric:tabular-nums}
+.article .fig figcaption{font-size:15.5px;font-weight:800;margin-bottom:12px;word-break:keep-all}
+.article .fig p.fn{font-size:13px;color:var(--a-muted);margin:10px 0 0;line-height:1.6}
+.article .fig .k1{background:var(--k1)}.article .fig .k2{background:var(--k2)}.article .fig .k3{background:var(--k3)}
+.article .lg{display:flex;gap:16px;margin:-4px 0 12px}.article .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.article .hb .row,.article .gt .row,.article .gt .ax{display:grid;grid-template-columns:9.5em minmax(0,1fr) 8.5em;gap:10px;align-items:center;padding:4px 0}
+.article .fig .n{word-break:keep-all}.article .fig .v{text-align:right;white-space:nowrap}
+.article .fig .row.hi{font-weight:800}
+.article .hb .tr,.article .gt .tr{position:relative;height:16px}
+.article .hb b{display:block;height:100%;border-radius:0 4px 4px 0}
+.article .gt b{position:absolute;top:0;height:100%;border-radius:4px}
+.article .gt .ax{padding-top:2px}.article .gt .ax i{position:absolute;top:0;transform:translateX(-50%);font-style:normal;font-size:12px;color:var(--a-muted);white-space:nowrap}
+.article .gt .ax i:first-child{transform:none}.article .gt .ax i:last-child{transform:translateX(-100%)}
+.article .cols{display:flex;gap:6px;align-items:flex-end;padding-top:20px}
+.article .cols .c{flex:1;min-width:0;text-align:center}
+.article .cols .st{height:150px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;border-bottom:1px solid var(--a-muted)}
+.article .cols b{display:block;width:100%;max-width:28px;flex-shrink:0}.article .cols .st b:first-of-type{border-radius:4px 4px 0 0}
+.article .cols em{font-style:normal;font-size:11.5px;white-space:nowrap}
+.article .cols span{display:block;font-size:12px;color:var(--a-muted);margin-top:4px;white-space:nowrap}
+.article .cols.mini{gap:2px}.article .cols.mini .st{height:120px}
+.article .pair{display:grid;grid-template-columns:1fr 1fr;gap:28px}.article .pair .pt{font-size:13px;margin:0 0 6px;word-break:keep-all}
+.article .pair .hb .row{grid-template-columns:4.5em minmax(0,1fr) 6.5em}
+.article .strips .row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;padding:4px 0}
+.article .strips .cells{display:grid;grid-template-columns:repeat(36,1fr);gap:1px;height:20px}
+.article .strips .cells i{background:var(--a-rule)}
+.article .strips .cells i.on{background:color-mix(in srgb,var(--k1) calc(35% + var(--a) * 65%),var(--a-rule))}
+.article .strips .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--a-muted)}.article .strips .ends i{font-style:normal}
+.article .body ol.flow{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;padding:0;margin:0}
+.article .body ol.flow li{position:relative;flex:1 1 110px;margin:0;padding:8px 0 0;border-top:3px solid var(--k1)}
+.article .flow li:not(:last-child)::after{content:"";position:absolute;right:-15px;top:-6px;width:7px;height:7px;border:solid var(--a-muted);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.article .flow strong{display:block;word-break:keep-all}.article .flow span{display:block;color:var(--a-muted);word-break:keep-all}
+.article .area{display:flex;gap:2px;align-items:flex-end;text-align:center}.article .area>div{min-width:0}
+.article .area em{display:block;font-style:normal;font-size:12px}.article .area b{display:block;border-radius:4px 4px 0 0}.article .area span{display:block;font-size:12px;color:var(--a-muted);border-top:1px solid var(--a-muted);padding-top:3px}
+@media (max-width:640px){
+  .article .hb .row,.article .gt .row{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+  .article .hb .tr,.article .gt .tr{grid-column:1/-1;grid-row:2;height:12px}
+  .article .gt .ax{grid-template-columns:minmax(0,1fr)}.article .gt .ax>span:not(.tr){display:none}.article .gt .ax .tr{height:16px}
+  .article .pair{grid-template-columns:1fr}
+  .article .strips .row{grid-template-columns:1fr;gap:2px}
+  .article .cols{gap:3px}.article .cols em{font-size:10px}.article .cols span{font-size:11px}
+  .article .body ol.flow{display:block}.article .body ol.flow li{border-top:0;border-left:3px solid var(--k1);padding:2px 0 2px 12px;margin-bottom:14px}
+  .article .flow li:not(:last-child)::after{display:none}
+}
+/* 형광펜: 글자 아래쪽에 금빛 줄을 긋는다. 줄이 바뀌어도 줄마다 이어 긋는다 */
+.article .body mark{background:linear-gradient(104deg,transparent .5%,rgb(255 180 84/.55) 2%,rgb(255 180 84/.4) 97%,transparent 99%) 0 88%/100% .6em no-repeat;color:inherit;font-weight:700;padding:0 .15em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+html.dark-mode .article .body mark{background-image:linear-gradient(104deg,transparent .5%,rgb(255 180 84/.45) 2%,rgb(255 180 84/.3) 97%,transparent 99%)}
+/* 계산 그림: 숫자 상자를 연산 기호로 잇는다. 좁으면 '기호 + 상자'가 함께 다음 줄로 간다 */
+.article .calc .eqt{font-weight:800;margin:14px 0 6px;word-break:keep-all}
+.article .calc .eq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0}
+.article .calc .g{display:flex;align-items:center;gap:8px;max-width:100%}
+.article .calc .g>i{font-style:normal;font-weight:800;font-size:16px;color:var(--a-muted);white-space:nowrap}
+.article .calc .t{display:flex;flex-direction:column;min-width:0;padding:5px 10px;border:1px solid var(--a-rule);border-radius:8px;background:var(--a-paper)}
+.article .calc .t small{font-size:12px;color:var(--a-muted);word-break:keep-all}
+.article .calc .t b{font-size:15px;white-space:nowrap}
+.article .calc .t.r{border:2px solid var(--k1);padding:4px 9px}
+.article .calc .t mark{background:none;padding:0;font-weight:inherit}

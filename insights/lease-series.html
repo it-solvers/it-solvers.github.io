@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js): 첫 화면이 빨라지도록 페이지 로딩이 끝난 뒤(또는 그 전에 첫 터치·스크롤·키 입력이 있으면 그때) 불러온다(그 전 기록은 dataLayer에 쌓였다가 함께 전송) -->
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SBGBVC3WB8');
+  (function () {
+    var loaded = false, evs = ['scroll', 'touchstart', 'pointerdown', 'keydown'];
+    function load() {
+      if (loaded) return; loaded = true;
+      evs.forEach(function (e) { removeEventListener(e, load); });
+      var s = document.createElement('script');
+      s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-SBGBVC3WB8';
+      document.head.appendChild(s);
+    }
+    evs.forEach(function (e) { addEventListener(e, load, { once: true, passive: true }); });
+    function afterLoad() { // 페이지 로딩이 끝난 뒤, 브라우저가 한가할 때 불러온다
+    if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 2000 }); else setTimeout(load, 500);
+  }
+  if (document.readyState === 'complete') afterLoad(); else addEventListener('load', afterLoad, { once: true });
+  })();
+  </script>
+
+  <!-- 애드센스: 2026-10-21 반려로 잠시 꺼 둠(속도 개선). 재신청할 때 이 주석을 풀 것
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5463289214022004"
+   crossorigin="anonymous"></script>
+  -->
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="리스 계약 관리 시스템을 개발·운영하며 정리한 실무 지식 10회 연재. 상환 스케줄, 중도해지 정산, 보증금 상계, 수익률, 외화리스, 공동리스를 예제로 다룹니다.">
+  <title>리스 업무지식 연재 (10회) | 아이티해결단</title>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://itsolvers.co.kr/insights/lease-series">
+  <link rel="icon" href="https://itsolvers.co.kr/images/logo.png" type="image/png">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="아이티해결단 (IT Solvers)">
+  <meta property="og:title" content="리스 업무지식 연재 | 아이티해결단">
+  <meta property="og:description" content="리스 계약 관리 시스템을 개발·운영하며 정리한 실무 지식 10회 연재. 상환 스케줄, 중도해지 정산, 보증금 상계, 수익률, 외화리스, 공동리스를 예제로 다룹니다.">
+  <meta property="og:url" content="https://itsolvers.co.kr/insights/lease-series">
+  <meta property="og:image" content="https://itsolvers.co.kr/images/og/lease-series.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="리스 업무지식 연재: 전체 10회">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="리스 업무지식 연재 | 아이티해결단">
+  <meta name="twitter:description" content="리스 계약 관리 시스템을 개발·운영하며 정리한 실무 지식 10회 연재. 상환 스케줄, 중도해지 정산, 보증금 상계, 수익률, 외화리스, 공동리스를 예제로 다룹니다.">
+  <meta name="twitter:image" content="https://itsolvers.co.kr/images/og/lease-series.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "리스 업무지식 연재",
+  "inLanguage": "ko-KR",
+  "description": "리스 계약 관리 시스템을 개발·운영하며 정리한 실무 지식 10회 연재. 상환 스케줄, 중도해지 정산, 보증금 상계, 수익률, 외화리스, 공동리스를 예제로 다룹니다.",
+  "url": "https://itsolvers.co.kr/insights/lease-series",
+  "author": {
+    "@type": "Person",
+    "name": "이혁",
+    "url": "https://itsolvers.co.kr/about",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "아이티해결단 (IT Solvers)",
+      "url": "https://itsolvers.co.kr/"
+    }
+  },
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "hasPart": [
+    {
+      "@type": "Article",
+      "headline": "리스료 상환 스케줄 만드는 법",
+      "url": "https://itsolvers.co.kr/insights/lease-series-01-payment-schedule",
+      "position": 1
+    },
+    {
+      "@type": "Article",
+      "headline": "리스 중도해지 정산금 계산",
+      "url": "https://itsolvers.co.kr/insights/lease-series-02-early-termination",
+      "position": 2
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="../css/styles.css?v=20261127-1">
+  <link rel="stylesheet" href="../css/dark.css">
+  <link rel="stylesheet" href="../css/theme-sub.css?v=20261127-1">
+  <link rel="stylesheet" href="../css/effects.css?v=20261108-8">
+  <script src="../js/effects.js?v=20261125-1" defer></script>
+  <script src="../js/theme.js"></script>
+<style>
+.guide ol.series{margin:0;padding-left:28px;display:flex;flex-direction:column;gap:14px}
+.guide ol.series span{display:block;color:var(--muted)}
+.guide ol.series em{font-style:normal;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted);white-space:nowrap}
+</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "아이티해결단",
+      "item": "https://itsolvers.co.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "기술 인사이트",
+      "item": "https://itsolvers.co.kr/#insights"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "리스 업무지식 연재",
+      "item": "https://itsolvers.co.kr/insights/lease-series"
+    }
+  ]
+}
+  </script>
+<style>
+/* 연재 목차: 상환 스케줄을 첫 화면의 그림으로 쓴다. 색은 겨울 테마 값 */
+.series-page{--s-card:#fff;--s-ink:#3a2418;--s-muted:#6b5346;--s-line:#cfdfee;--s-red:#ab2330;--s-pine:#1d6444;--s-on:#fff;--s-soft:#e0edf7}
+html.dark-mode .series-page{--s-card:#162641;--s-ink:#fff4e2;--s-muted:#c4d0e4;--s-line:#2c4166;--s-red:#ffb454;--s-pine:#8fd8a8;--s-on:#2c1700;--s-soft:#1a2b49}
+.series-page{color:var(--s-ink)}
+.lease-overview.series-page :is(h1,h2,h3){font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-spacing:0}
+.series-page section{padding:0;margin:0 0 56px;border:0}
+.series-page .hero-s h1{margin-top:0}
+.lease-overview.series-page section:not(.chapter){border:0;background:transparent;box-shadow:none}
+.lease-overview.series-page section:not(.chapter)::before{display:none}
+.lease-overview.series-page{padding-top:27px}
+@media (max-width:760px){.lease-overview.series-page{padding-top:25px}}
+.series-page h1{font-size:clamp(32px,5vw,52px);font-weight:800;line-height:1.2;margin:0 0 16px;word-break:keep-all}
+.series-page h2{font-size:26px;font-weight:800;margin:0 0 16px}
+.series-page ul,.series-page ol{list-style:none;margin:0;padding:0}
+.series-page .hero-s{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.hero-s .lead{font-size:17px;line-height:1.8;color:var(--s-muted);margin:0 0 24px;word-break:keep-all}
+.hero-s .actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin:0}
+.lease-overview.series-page a.go{display:inline-block;padding:13px 28px;border-radius:999px;background:var(--s-red);color:var(--s-on);font-weight:800;text-decoration:none}
+.lease-overview.series-page a.more{color:var(--s-ink);font-weight:700;text-underline-offset:4px}
+.hero-s figure{margin:0;padding:22px;border-radius:22px;background:var(--s-card);border:1px solid var(--s-line)}
+.hero-s figcaption{display:flex;flex-direction:column;gap:2px;margin-bottom:18px}
+.hero-s figcaption b{font-size:17px}
+.hero-s figcaption span{font-size:13px;color:var(--s-muted)}
+.hero-s svg{display:block;width:100%;height:auto}
+.hero-s svg text{font-size:11px;text-anchor:middle;fill:var(--s-muted)}
+.series-page .int{fill:var(--s-red);background:var(--s-red)}
+.series-page .pri{fill:var(--s-pine);background:var(--s-pine)}
+.hero-s .legend{display:flex;gap:18px;margin:10px 0 0;font-size:13px}
+.hero-s .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+@media (prefers-reduced-motion:no-preference){.hero-s svg g{transform-origin:0 180px;animation:grow .5s ease-out backwards}
+  .hero-s svg g:nth-child(n+4){animation-delay:.1s}.hero-s svg g:nth-child(n+7){animation-delay:.2s}.hero-s svg g:nth-child(n+10){animation-delay:.3s}
+  @keyframes grow{from{transform:scaleY(0)}}}
+.series-page .toc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.series-page .toc-head h2{margin:0}
+.progress{display:flex;align-items:center;gap:12px;font-size:14px}
+.progress span{display:flex;gap:4px}
+.progress i{width:18px;height:10px;border-radius:3px;background:var(--s-soft);border:1px solid var(--s-line)}
+.progress i.on{background:var(--s-red);border-color:var(--s-red)}
+.series-page .chapter{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;margin:0;padding:24px 0;border-top:2px solid var(--s-line)}
+.series-page .chapter h3{font-size:17px;font-weight:800;margin:12px 0 0}
+.series-page .chapter ol{display:flex;flex-direction:column;gap:6px}
+.series-page .chapter li{margin:0}
+.lease-overview.series-page .ep{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 16px;border-radius:16px;color:var(--s-ink);text-decoration:none}
+.ep .no{font-size:30px;font-weight:800;color:var(--s-muted);text-align:center;font-variant-numeric:tabular-nums}
+.ep .txt{display:flex;flex-direction:column;word-break:keep-all}
+.ep .txt strong{font-size:17px}
+.ep .txt span{font-size:14px;color:var(--s-muted)}
+.ep em{font-style:normal;font-size:13px;color:var(--s-muted);white-space:nowrap}
+.lease-overview.series-page a.ep.open{background:var(--s-card);border:2px solid var(--s-red)}
+.ep.open .no{color:var(--s-red)}
+.ep.open em{background:var(--s-red);color:var(--s-on);font-weight:800;padding:7px 16px;border-radius:999px}
+.lease-overview.series-page a.ep.open:hover{background:var(--s-soft)}
+.series-page a:focus-visible{outline:3px solid var(--s-pine);outline-offset:3px}
+.series-page .appendix{margin:0;padding-top:20px;border-top:2px solid var(--s-line);color:var(--s-muted)}
+.lease-overview.series-page .appendix a{color:var(--s-red)}
+.series-page .who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.series-page .who li{margin:0;padding:18px 20px;border-radius:16px;background:var(--s-soft);font-weight:700;word-break:keep-all}
+.series-page .rel{display:flex;flex-wrap:wrap;gap:10px}
+.series-page .rel li{margin:0}
+.lease-overview.series-page .rel a{display:inline-block;padding:10px 20px;border-radius:999px;background:var(--s-card);border:1px solid var(--s-line);color:var(--s-ink);font-weight:700;text-decoration:none}
+@media (max-width:760px){
+  .series-page .hero-s,.series-page .chapter,.series-page .who{grid-template-columns:minmax(0,1fr)}
+  .series-page .hero-s{gap:28px}
+  .series-page .chapter{gap:10px}
+  .series-page .chapter h3{margin:0}
+  .lease-overview.series-page .ep{grid-template-columns:36px minmax(0,1fr) auto;gap:10px;padding:12px 10px}
+  .ep .no{font-size:24px}
+}
+</style>
+</head>
+<body class="lease-page">
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo" title="아이티해결단 메인으로 이동">
+        <span class="logo-mark">
+          <img src="https://itsolvers.co.kr/images/logo-header.webp" alt="아이티해결단 로고">
+        </span>
+        <span>아이티해결단</span>
+      </a>
+    </div>
+  </header>
+
+
+    <main class="lease-overview series-page">
+  <section class="hero-s">
+    <div>
+      <h1>리스 업무지식 연재</h1>
+      <p class="lead">리스 계약 관리 시스템을 직접 개발하고 운영하며 정리한 실무 지식을 10회에 걸쳐 연재합니다. 회차마다 예제 계약 하나로 실제 금액을 계산해 보고, 시스템을 만들 때 확인할 점을 함께 정리했습니다.</p>
+      <p class="actions"><a class="go" href="lease-series-01-payment-schedule">1회차 읽기</a><a class="more" href="#toc">10회 목차 보기</a></p>
+    </div>
+    <figure>
+      <figcaption><b>매회 10,046,208원, 그 안의 이자와 원금</b><span>1회차 예제: 1억 원, 36개월(3개월마다 12회), 연 12%, 후불</span></figcaption>
+      <svg viewBox="0 0 364 202" role="img" aria-label="12회 동안 같은 리스료 10,046,208원 안에서 이자는 3,000,000원에서 292,607원으로 줄고 원금은 늘어나는 그래프"><g><title>1회차: 이자 3,000,000원, 원금 7,046,208원</title><rect class="int" x="4" y="0" width="22" height="53.8" rx="3"/><rect class="pri" x="4" y="55.8" width="22" height="124.2" rx="3"/><text x="15" y="196">1</text></g><g><title>2회차: 이자 2,788,613원, 원금 7,257,595원</title><rect class="int" x="34" y="0" width="22" height="50.0" rx="3"/><rect class="pri" x="34" y="52.0" width="22" height="128.0" rx="3"/><text x="45" y="196">2</text></g><g><title>3회차: 이자 2,570,885원, 원금 7,475,323원</title><rect class="int" x="64" y="0" width="22" height="46.1" rx="3"/><rect class="pri" x="64" y="48.1" width="22" height="131.9" rx="3"/><text x="75" y="196">3</text></g><g><title>4회차: 이자 2,346,626원, 원금 7,699,582원</title><rect class="int" x="94" y="0" width="22" height="42.0" rx="3"/><rect class="pri" x="94" y="44.0" width="22" height="136.0" rx="3"/><text x="105" y="196">4</text></g><g><title>5회차: 이자 2,115,638원, 원금 7,930,570원</title><rect class="int" x="124" y="0" width="22" height="37.9" rx="3"/><rect class="pri" x="124" y="39.9" width="22" height="140.1" rx="3"/><text x="135" y="196">5</text></g><g><title>6회차: 이자 1,877,721원, 원금 8,168,487원</title><rect class="int" x="154" y="0" width="22" height="33.6" rx="3"/><rect class="pri" x="154" y="35.6" width="22" height="144.4" rx="3"/><text x="165" y="196">6</text></g><g><title>7회차: 이자 1,632,667원, 원금 8,413,541원</title><rect class="int" x="184" y="0" width="22" height="29.3" rx="3"/><rect class="pri" x="184" y="31.3" width="22" height="148.7" rx="3"/><text x="195" y="196">7</text></g><g><title>8회차: 이자 1,380,260원, 원금 8,665,948원</title><rect class="int" x="214" y="0" width="22" height="24.7" rx="3"/><rect class="pri" x="214" y="26.7" width="22" height="153.3" rx="3"/><text x="225" y="196">8</text></g><g><title>9회차: 이자 1,120,282원, 원금 8,925,926원</title><rect class="int" x="244" y="0" width="22" height="20.1" rx="3"/><rect class="pri" x="244" y="22.1" width="22" height="157.9" rx="3"/><text x="255" y="196">9</text></g><g><title>10회차: 이자 852,504원, 원금 9,193,704원</title><rect class="int" x="274" y="0" width="22" height="15.3" rx="3"/><rect class="pri" x="274" y="17.3" width="22" height="162.7" rx="3"/><text x="285" y="196">10</text></g><g><title>11회차: 이자 576,693원, 원금 9,469,515원</title><rect class="int" x="304" y="0" width="22" height="10.3" rx="3"/><rect class="pri" x="304" y="12.3" width="22" height="167.7" rx="3"/><text x="315" y="196">11</text></g><g><title>12회차: 이자 292,607원, 원금 9,753,601원</title><rect class="int" x="334" y="0" width="22" height="5.2" rx="3"/><rect class="pri" x="334" y="7.2" width="22" height="172.8" rx="3"/><text x="345" y="196">12</text></g></svg>
+      <p class="legend"><span><i class="int"></i>이자</span><span><i class="pri"></i>원금</span></p>
+    </figure>
+  </section>
+
+  <section id="toc">
+    <div class="toc-head">
+      <h2>연재 목차</h2>
+      <div class="progress" role="img" aria-label="10회 중 2회 공개 · 매주 월요일 2회씩"><span><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>10회 중 2회 공개 · 매주 월요일 2회씩</b></div>
+    </div>
+    <section class="chapter" aria-labelledby="c0"><h3 id="c0">계약의 기본</h3><ol><li value="1"><a class="ep open" href="lease-series-01-payment-schedule"><span class="no" aria-hidden="true">1</span><span class="txt"><strong>리스료 상환 스케줄 만드는 법</strong><span>후불·선불, 잔존가치, 끝전 조정, 원금균등, 거치, 불균등 상환</span></span><em>읽기</em></a></li><li value="2"><a class="ep open" href="lease-series-02-early-termination"><span class="no" aria-hidden="true">2</span><span class="txt"><strong>리스 중도해지 정산금 계산</strong><span>규정손해금과 금융·운용리스 정산 예제</span></span><em>읽기</em></a></li><li value="3"><div class="ep"><span class="no" aria-hidden="true">3</span><span class="txt"><strong>보증금과 장기선수금 상계</strong><span>상계 시점과 방법에 따라 달라지는 수익률</span></span><em>12/21 공개</em></div></li><li value="4"><div class="ep"><span class="no" aria-hidden="true">4</span><span class="txt"><strong>리스 수익률</strong><span>같은 계약인데 숫자가 여러 개인 이유 (IRR, 유효이자율)</span></span><em>12/21 공개</em></div></li></ol></section><section class="chapter" aria-labelledby="c1"><h3 id="c1">실행과 사후관리</h3><ol><li value="5"><div class="ep"><span class="no" aria-hidden="true">5</span><span class="txt"><strong>선급자산 이자와 취득원가</strong><span>리스 실행 전에 먼저 낸 돈의 처리</span></span><em>12/28 공개</em></div></li><li value="6"><div class="ep"><span class="no" aria-hidden="true">6</span><span class="txt"><strong>리스 물건 보험료</strong><span>부보 금액과 해지 시 환급액</span></span><em>12/28 공개</em></div></li><li value="7"><div class="ep"><span class="no" aria-hidden="true">7</span><span class="txt"><strong>오토리스 사후관리</strong><span>자동차세, 환경개선부담금, 과태료, 승계</span></span><em>1/4 공개</em></div></li></ol></section><section class="chapter" aria-labelledby="c2"><h3 id="c2">외화리스와 공동리스</h3><ol><li value="8"><div class="ep"><span class="no" aria-hidden="true">8</span><span class="txt"><strong>외화리스 기초</strong><span>원화리스와의 차이, 환율과 이자 계산</span></span><em>1/4 공개</em></div></li><li value="9"><div class="ep"><span class="no" aria-hidden="true">9</span><span class="txt"><strong>외화리스 회계처리 예제</strong><span>선급부터 수납까지 환율 변동에 따른 장부 변화</span></span><em>1/11 공개</em></div></li><li value="10"><div class="ep"><span class="no" aria-hidden="true">10</span><span class="txt"><strong>공동리스 정산</strong><span>여러 리스회사가 나눠 가진 계약의 리스료와 연체이자 배분</span></span><em>1/11 공개</em></div></li></ol></section>
+    <p class="appendix">부록 <strong>리스 용어 사전</strong>은 마지막 회(1/11)에 함께 공개합니다. 지금은 <a href="lease-terms">리스 용어 정리</a>를 참고하세요.</p>
+  </section>
+
+  <section>
+    <h2>이런 분께 권합니다</h2>
+    <ul class="who"><li>리스·할부 업무를 처음 맡은 실무자</li><li>리스 시스템을 개발하거나 유지보수하는 개발자</li><li>리스료와 정산 금액이 어떻게 나오는지 알고 싶은 이용자</li></ul>
+  </section>
+
+  <section>
+    <h2>함께 보면 좋은 글</h2>
+    <ul class="rel"><li><a href="lease-overview">리스 개요</a></li><li><a href="lease-terms">리스 용어 정리</a></li><li><a href="lease-revenue-recognition-guide">리스 수익 인식 가이드</a></li><li><a href="lease-payment-calculator">리스료 계산기</a></li></ul>
+  </section>
+  </main>
+
+  <div class="container page-meta">작성자 <a href="/about">이혁</a> · 작성일 <time datetime="2026-12-17">2026.12.17</time> · 최종 수정일 <time datetime="2026-12-17">2026.12.17</time></div>
+
+  <footer>
+
+        <div class="container">
+            <strong>
+                아이티해결단 (IT Solvers)
+            </strong>
+
+            <span style="margin-left: 8px;">
+                | 대표 이혁
+            </span>
+
+            <span style="margin-left: 8px;">
+                | 사업자등록번호 364-11-03265
+            </span>
+        </div>
+
+    <div class="container footer-links"><a href="../about">소개</a> · <a href="../contact">문의 안내</a> · <a href="../privacy">개인정보처리방침</a></div>
+  <div class="container copyright" style="margin-top:12px;font-size:12px;text-align:left;">&copy; 2026 아이티해결단 (IT Solvers). All rights reserved.</div>
+</footer>
+</body>
+</html>

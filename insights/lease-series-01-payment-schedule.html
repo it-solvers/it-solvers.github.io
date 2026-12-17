@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js): 첫 화면이 빨라지도록 페이지 로딩이 끝난 뒤(또는 그 전에 첫 터치·스크롤·키 입력이 있으면 그때) 불러온다(그 전 기록은 dataLayer에 쌓였다가 함께 전송) -->
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SBGBVC3WB8');
+  (function () {
+    var loaded = false, evs = ['scroll', 'touchstart', 'pointerdown', 'keydown'];
+    function load() {
+      if (loaded) return; loaded = true;
+      evs.forEach(function (e) { removeEventListener(e, load); });
+      var s = document.createElement('script');
+      s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-SBGBVC3WB8';
+      document.head.appendChild(s);
+    }
+    evs.forEach(function (e) { addEventListener(e, load, { once: true, passive: true }); });
+    function afterLoad() { // 페이지 로딩이 끝난 뒤, 브라우저가 한가할 때 불러온다
+    if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 2000 }); else setTimeout(load, 500);
+  }
+  if (document.readyState === 'complete') afterLoad(); else addEventListener('load', afterLoad, { once: true });
+  })();
+  </script>
+
+  <!-- 애드센스: 2026-10-21 반려로 잠시 꺼 둠(속도 개선). 재신청할 때 이 주석을 풀 것
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5463289214022004"
+   crossorigin="anonymous"></script>
+  -->
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="후불·선불, 잔존가치, 끝전 조정, 원금균등, 거치, 불균등 상환까지 하나의 예제(1억 원, 36개월, 연 12%)로 리스료 상환 스케줄을 만드는 방법과 Python·SQL 코드를 정리했습니다.">
+  <title>리스료 상환 스케줄 만드는 법 | 후불·선불·잔존가치·끝전 | 아이티해결단</title>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://itsolvers.co.kr/insights/lease-series-01-payment-schedule">
+  <link rel="icon" href="https://itsolvers.co.kr/images/logo.png" type="image/png">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="아이티해결단 (IT Solvers)">
+  <meta property="og:title" content="리스료 상환 스케줄 만드는 법 | 아이티해결단">
+  <meta property="og:description" content="후불·선불, 잔존가치, 끝전 조정, 원금균등, 거치, 불균등 상환까지 하나의 예제(1억 원, 36개월, 연 12%)로 리스료 상환 스케줄을 만드는 방법과 Python·SQL 코드를 정리했습니다.">
+  <meta property="og:url" content="https://itsolvers.co.kr/insights/lease-series-01-payment-schedule">
+  <meta property="og:image" content="https://itsolvers.co.kr/images/og/lease-series-01-payment-schedule.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="리스료 상환 스케줄 만드는 법">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="리스료 상환 스케줄 만드는 법 | 아이티해결단">
+  <meta name="twitter:description" content="후불·선불, 잔존가치, 끝전 조정, 원금균등, 거치, 불균등 상환까지 하나의 예제(1억 원, 36개월, 연 12%)로 리스료 상환 스케줄을 만드는 방법과 Python·SQL 코드를 정리했습니다.">
+  <meta name="twitter:image" content="https://itsolvers.co.kr/images/og/lease-series-01-payment-schedule.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "리스료 상환 스케줄 만드는 법",
+  "inLanguage": "ko-KR",
+  "description": "후불·선불, 잔존가치, 끝전 조정, 원금균등, 거치, 불균등 상환까지 하나의 예제(1억 원, 36개월, 연 12%)로 리스료 상환 스케줄을 만드는 방법과 Python·SQL 코드를 정리했습니다.",
+  "url": "https://itsolvers.co.kr/insights/lease-series-01-payment-schedule",
+  "mainEntityOfPage": "https://itsolvers.co.kr/insights/lease-series-01-payment-schedule",
+  "image": "https://itsolvers.co.kr/images/og/lease-series-01-payment-schedule.png",
+  "author": {
+    "@type": "Person",
+    "name": "이혁",
+    "jobTitle": "대표",
+    "url": "https://itsolvers.co.kr/about",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "아이티해결단 (IT Solvers)",
+      "url": "https://itsolvers.co.kr/"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "아이티해결단 (IT Solvers)",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://itsolvers.co.kr/images/logo.png"
+    }
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "리스 업무지식 연재",
+    "url": "https://itsolvers.co.kr/insights/lease-series"
+  },
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko-KR",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "같은 금리인데 왜 선불 리스료가 더 싼가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "선불은 매회 리스료를 한 주기 먼저 내므로, 리스회사가 돈을 빌려준 기간이 한 주기씩 짧아집니다. 그래서 같은 금리에서도 이자가 줄어듭니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "마지막 회차 이자가 계산과 1원 다른데 오류인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "오류가 아닙니다. 리스료를 절사하면서 생긴 끝전을 마지막 회차에서 정리하기 때문입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "잔존가치를 높이면 무조건 유리한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "매회 리스료는 내려가지만 원금을 늦게 갚으므로 총 이자는 늘어납니다. 만기에 잔존가치를 어떻게 처리할지(반납, 인수, 재리스)도 함께 따져야 합니다."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "아이티해결단",
+      "item": "https://itsolvers.co.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "리스 업무지식 연재",
+      "item": "https://itsolvers.co.kr/insights/lease-series"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "리스료 상환 스케줄 만드는 법",
+      "item": "https://itsolvers.co.kr/insights/lease-series-01-payment-schedule"
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="../css/styles.css?v=20261127-1">
+  <link rel="stylesheet" href="../css/dark.css">
+  <link rel="stylesheet" href="../css/theme-sub.css?v=20261127-1">
+  <link rel="stylesheet" href="../css/effects.css?v=20261108-8">
+  <link rel="stylesheet" href="../css/lease-series.css?v=20261217-4">
+  <script src="../js/effects.js?v=20261125-1" defer></script>
+  <script src="../js/theme.js"></script>
+</head>
+<body class="lease-page">
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo" title="아이티해결단 메인으로 이동">
+        <span class="logo-mark">
+          <img src="https://itsolvers.co.kr/images/logo-header.webp" alt="아이티해결단 로고">
+        </span>
+        <span>아이티해결단</span>
+      </a>
+    </div>
+  </header>
+
+
+    <main class="lease-overview article">
+<div class="art-head">
+  <a class="to-index" href="lease-series">연재 목차</a>
+  <h1>리스료 상환 스케줄 만드는 법</h1>
+  <p class="sub">후불·선불, 잔존가치, 끝전 조정, 원금균등, 거치, 불균등</p>
+  <p class="where"><a href="lease-series">리스 업무지식 연재</a> 1회 / 전체 10회</p>
+</div>
+<details class="side" open><a class="to-index side-index" href="lease-series">연재 목차</a>
+  <summary>목차</summary>
+  <ul><li><a href="#s1">예제 조건</a></li><li><a href="#s2">리스료 공식</a></li><li><a href="#s3">스케줄 규칙</a></li><li><a href="#s4">후불과 선불</a></li><li><a href="#s5">잔존가치</a></li><li><a href="#s6">원금균등</a></li><li><a href="#s7">거치기간</a></li><li><a href="#s8">불균등 상환</a></li><li><a href="#s9">개발 확인 사항</a></li><li><a href="#s10">자주 묻는 질문</a></li><li><a href="#s11">코드</a></li><li><a href="#s12">절사 단위와 끝전</a></li><li><a href="#s13">함께 볼 글</a></li><li><a href="#s14">근거 자료</a></li></ul>
+</details>
+<div class="body">
+<div class="brief"><strong>세 줄 요약</strong><ul><li>원리금균등 리스료는 대출과 같은 연금 현가 공식으로 구하고, 선불은 후불 리스료를 (1 + 회차 이자율)로 나눕니다.</li><li>스케줄은 회차마다 이자, 원금, 미회수원금 순서로 계산하고, 마지막 회차만 원금을 먼저 확정합니다.</li><li>리스료를 절사하면서 생긴 끝전은 마지막 회차 이자에 흡수시켜 잔액을 정확히 0으로 맞춥니다.</li></ul></div>
+<p>리스료 계산기는 매달 낼 금액 하나를 알려 줍니다. 실무와 시스템 개발에서는 그 금액이 회차마다 이자와 원금으로 어떻게 나뉘는지, 마지막 회차에서 남는 끝전을 어디에 넣는지까지 정해야 합니다. 이 글은 하나의 예제로 리스료 상환 스케줄을 직접 만들어 봅니다.</p>
+<section id="s1">
+  <h2>예제 조건</h2>
+  <div class="tbl" tabindex="0"><table><thead><tr><th scope="col">항목</th><th scope="col">값</th></tr></thead><tbody><tr><td>취득원가</td><td>100,000,000원</td></tr><tr><td>리스기간</td><td>36개월</td></tr><tr><td>연 적용이자율</td><td>12%</td></tr><tr><td>납입주기</td><td>3개월 (총 12회)</td></tr><tr><td>회차 이자율</td><td>12% × 3 ÷ 12 = 3%</td></tr><tr><td>금액 처리</td><td>원 미만 절사</td></tr></tbody></table></div>
+  <p>예제 조건은 설명을 위해 정한 값입니다. 절사 단위(원, 10원, 100원)는 회사마다 다릅니다.</p>
+</section>
+<section id="s2">
+  <h2>1. 리스료 공식</h2>
+  <p>매회 같은 금액을 내는 원리금균등 방식은 은행의 원리금균등 분할상환 대출과 같은 <mark>연금 현가 방식</mark>입니다.</p>
+  <ul><li>후불(회차 끝에 납부): 리스료 = 취득원가 × r × (1 + r)^n ÷ ((1 + r)^n − 1)</li><li>선불(회차 시작에 납부): 리스료 = 후불 리스료 ÷ (1 + r)</li><li>이자율이 0%일 때: 리스료 = (취득원가 − 잔존가치) ÷ n (선불과 후불 구분 없음)</li></ul>
+  <p>r은 회차 이자율, n은 총 납입 횟수입니다. 예제에 넣으면 후불은 10,046,208원, 선불은 9,753,600원입니다.</p>
+  <p>엑셀이나 구글 시트에서는 =PMT(0.03, 12, -100000000, 0, 0)이 후불, 마지막 인수를 1로 바꾸면 선불입니다.</p>
+<figure class="fig calc"><figcaption>예제의 리스료는 이렇게 나옵니다</figcaption><p class="eqt">① 먼저 (1 + r)^n 을 구합니다</p><div class="eq"><span class="t"><small>1 + 회차 이자율</small><b>1.03</b></span><span class="g"><i>^</i><span class="t"><small>납입 횟수</small><b>12</b></span></span><span class="g"><i>=</i><span class="t r"><small>(1 + r)^n</small><b>1.425761</b></span></span></div><p class="eqt">② 후불 리스료</p><div class="eq"><span class="t"><small>분자: 1억 × 3% × 1.425761</small><b>4,277,283</b></span><span class="g"><i>÷</i><span class="t"><small>분모: 1.425761 − 1</small><b>0.425761</b></span></span><span class="g"><i>=</i><span class="t r"><small>후불 (원 미만 절사)</small><b>10,046,208원</b></span></span></div><p class="eqt">③ 선불 리스료</p><div class="eq"><span class="t"><small>절사 전 후불 리스료</small><b>10,046,208.55</b></span><span class="g"><i>÷</i><span class="t"><small>1 + r</small><b>1.03</b></span></span><span class="g"><i>=</i><span class="t r"><small>선불 (원 미만 절사)</small><b>9,753,600원</b></span></span></div></figure>
+</section>
+<section id="s3">
+  <h2>2. 스케줄을 만드는 규칙</h2>
+  <figure class="fig"><figcaption>리스료는 같고, 그 안의 이자와 원금 비율이 바뀝니다</figcaption><div class="lg"><span><i class="k1"></i>이자</span><span><i class="k2"></i>원금</span></div><div class="cols"><div class="c" title="1회: 이자 3,000,000원, 원금 7,046,208원, 리스료 10,046,208원"><div class="st"><b class="k2" style="height:70.14%"></b><b class="k1" style="height:29.86%"></b></div><span>1</span></div><div class="c" title="2회: 이자 2,788,613원, 원금 7,257,595원, 리스료 10,046,208원"><div class="st"><b class="k2" style="height:72.24%"></b><b class="k1" style="height:27.76%"></b></div><span>2</span></div><div class="c" title="3회: 이자 2,570,885원, 원금 7,475,323원, 리스료 10,046,208원"><div class="st"><b class="k2" style="height:74.41%"></b><b class="k1" style="height:25.59%"></b></div><span>3</span></div><div class="c" title="4회: 이자 2,346,626원, 원금 7,699,582원, 리스료 10,046,208원"><div class="st"><b class="k2" style="height:76.64%"></b><b class="k1" style="height:23.36%"></b></div><span>4</span></div><div class="c" title="5회: 이자 2,115,638원, 원금 7,930,570원, 리스료 10,046,208원"><div class="st"><b class="k2" style="height:78.94%"></b><b class="k1" style="height:21.06%"></b></div><span>5</span></div><div class="c" title="6회: 이자 1,877,721원, 원금 8,168,487원, 리스료 10,046,208원"><div class="st"><b class="k2" style="height:81.31%"></b><b class="k1" style="height:18.69%"></b></div><span>6</span></div><div class="c" title="7회: 이자 1,632,667원, 원금 8,413,541원, 리스료 10,046,208원"><div class="st"><b class="k2" style="height:83.75%"></b><b class="k1" style="height:16.25%"></b></div><span>7</span></div><div class="c" title="8회: 이자 1,380,260원, 원금 8,665,948원, 리스료 10,046,208원"><div class="st"><b class="k2" style="height:86.26%"></b><b class="k1" style="height:13.74%"></b></div><span>8</span></div><div class="c" title="9회: 이자 1,120,282원, 원금 8,925,926원, 리스료 10,046,208원"><div class="st"><b class="k2" style="height:88.85%"></b><b class="k1" style="height:11.15%"></b></div><span>9</span></div><div class="c" title="10회: 이자 852,504원, 원금 9,193,704원, 리스료 10,046,208원"><div class="st"><b class="k2" style="height:91.51%"></b><b class="k1" style="height:8.49%"></b></div><span>10</span></div><div class="c" title="11회: 이자 576,693원, 원금 9,469,515원, 리스료 10,046,208원"><div class="st"><b class="k2" style="height:94.26%"></b><b class="k1" style="height:5.74%"></b></div><span>11</span></div><div class="c" title="12회: 이자 292,607원, 원금 9,753,601원, 리스료 10,046,208원"><div class="st"><b class="k2" style="height:97.09%"></b><b class="k1" style="height:2.91%"></b></div><span>12</span></div></div><p class="fn">후불 12회, 회차별 리스료 10,046,208원. 막대에 마우스를 올리면 금액이 보입니다.</p></figure>
+  <ol><li>이자 = 직전 회차의 미회수원금 × 회차 이자율 (원 미만 절사)</li><li>원금 = 리스료 − 이자</li><li>미회수원금 = 직전 미회수원금 − 원금</li><li>선불은 1회차를 리스 시작일에 내므로 1회차 이자가 0이고 리스료 전액이 원금입니다.</li><li>마지막 회차는 <mark>끝전 조정</mark>을 위해 순서를 바꿉니다. 남은 미회수원금 전액을 원금으로 먼저 잡고, 리스료에서 원금을 뺀 나머지를 이자로 잡습니다.</li></ol>
+  <figure class="fig calc"><figcaption>표의 숫자를 만드는 순서: 1회차와 마지막 12회차</figcaption><p class="eqt">1회차: 이자</p><div class="eq"><span class="t"><small>직전 미회수원금</small><b>100,000,000</b></span><span class="g"><i>×</i><span class="t"><small>회차 이자율</small><b>3%</b></span></span><span class="g"><i>=</i><span class="t r"><small>이자</small><b>3,000,000</b></span></span></div><p class="eqt">원금</p><div class="eq"><span class="t"><small>리스료</small><b>10,046,208</b></span><span class="g"><i>−</i><span class="t"><small>이자</small><b>3,000,000</b></span></span><span class="g"><i>=</i><span class="t r"><small>원금</small><b>7,046,208</b></span></span></div><p class="eqt">남는 원금</p><div class="eq"><span class="t"><small>직전 미회수원금</small><b>100,000,000</b></span><span class="g"><i>−</i><span class="t"><small>원금</small><b>7,046,208</b></span></span><span class="g"><i>=</i><span class="t r"><small>미회수원금</small><b>92,953,792</b></span></span></div><p class="eqt">12회차: 원금을 먼저 확정</p><div class="eq"><span class="t"><small>남은 미회수원금</small><b>9,753,601</b></span><span class="g"><i>→</i><span class="t"><small>원금</small><b>9,753,601</b></span></span></div><p class="eqt">이자는 나머지</p><div class="eq"><span class="t"><small>리스료</small><b>10,046,208</b></span><span class="g"><i>−</i><span class="t"><small>원금</small><b>9,753,601</b></span></span><span class="g"><i>=</i><span class="t r"><small>이자</small><b>292,607</b></span></span></div><p class="eqt">남는 원금</p><div class="eq"><span class="t"><small>직전 미회수원금</small><b>9,753,601</b></span><span class="g"><i>−</i><span class="t"><small>원금</small><b>9,753,601</b></span></span><span class="g"><i>=</i><span class="t r"><small>미회수원금</small><b>0</b></span></span></div><p class="fn">2회차부터 11회차는 1회차와 같은 세 단계를 직전 잔액으로 반복합니다.</p></figure>
+  <h3>후불 스케줄 (리스료 10,046,208원)</h3><div class="tbl" tabindex="0"><table class="sched"><thead><tr><th scope="col">회차</th><th scope="col" class="num">리스료</th><th scope="col" class="num">이자</th><th scope="col" class="num">원금</th><th scope="col" class="num">미회수원금</th></tr></thead><tbody><tr><td>0</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">100,000,000</td></tr><tr><td>1</td><td class="num">10,046,208</td><td class="num">3,000,000</td><td class="num">7,046,208</td><td class="num">92,953,792</td></tr><tr><td>2</td><td class="num">10,046,208</td><td class="num">2,788,613</td><td class="num">7,257,595</td><td class="num">85,696,197</td></tr><tr><td>3</td><td class="num">10,046,208</td><td class="num">2,570,885</td><td class="num">7,475,323</td><td class="num">78,220,874</td></tr><tr><td>4</td><td class="num">10,046,208</td><td class="num">2,346,626</td><td class="num">7,699,582</td><td class="num">70,521,292</td></tr><tr><td>5</td><td class="num">10,046,208</td><td class="num">2,115,638</td><td class="num">7,930,570</td><td class="num">62,590,722</td></tr><tr><td>6</td><td class="num">10,046,208</td><td class="num">1,877,721</td><td class="num">8,168,487</td><td class="num">54,422,235</td></tr><tr><td>7</td><td class="num">10,046,208</td><td class="num">1,632,667</td><td class="num">8,413,541</td><td class="num">46,008,694</td></tr><tr><td>8</td><td class="num">10,046,208</td><td class="num">1,380,260</td><td class="num">8,665,948</td><td class="num">37,342,746</td></tr><tr><td>9</td><td class="num">10,046,208</td><td class="num">1,120,282</td><td class="num">8,925,926</td><td class="num">28,416,820</td></tr><tr><td>10</td><td class="num">10,046,208</td><td class="num">852,504</td><td class="num">9,193,704</td><td class="num">19,223,116</td></tr><tr><td>11</td><td class="num">10,046,208</td><td class="num">576,693</td><td class="num">9,469,515</td><td class="num">9,753,601</td></tr><tr><td>12</td><td class="num">10,046,208</td><td class="num">292,607</td><td class="num">9,753,601</td><td class="num">0</td></tr><tr class="total"><td>합계</td><td class="num">120,554,496</td><td class="num">20,554,496</td><td class="num">100,000,000</td><td class="num"></td></tr></tbody></table></div>
+  <p>12회차를 일반 규칙대로 계산하면 이자가 292,608원이고 원금이 9,753,600원이어서 1원이 남습니다. 마지막 회차 규칙으로 원금을 9,753,601원으로 먼저 잡으면 이자가 292,607원이 되고 잔액이 정확히 0이 됩니다. 리스료를 원 미만에서 절사했기 때문에 생기는 차이이며, 이 차이를 마지막 회차 이자에 흡수시키는 것이 끝전 조정입니다.</p>
+  <h3>선불 스케줄 (리스료 9,753,600원)</h3>
+  <div class="tbl" tabindex="0"><table class="sched"><thead><tr><th scope="col">회차</th><th scope="col" class="num">리스료</th><th scope="col" class="num">이자</th><th scope="col" class="num">원금</th><th scope="col" class="num">미회수원금</th></tr></thead><tbody><tr><td>1</td><td class="num">9,753,600</td><td class="num">0</td><td class="num">9,753,600</td><td class="num">90,246,400</td></tr><tr><td>2</td><td class="num">9,753,600</td><td class="num">2,707,392</td><td class="num">7,046,208</td><td class="num">83,200,192</td></tr><tr><td>3</td><td class="num">9,753,600</td><td class="num">2,496,005</td><td class="num">7,257,595</td><td class="num">75,942,597</td></tr><tr><td>4</td><td class="num">9,753,600</td><td class="num">2,278,277</td><td class="num">7,475,323</td><td class="num">68,467,274</td></tr><tr><td>5</td><td class="num">9,753,600</td><td class="num">2,054,018</td><td class="num">7,699,582</td><td class="num">60,767,692</td></tr><tr><td>6</td><td class="num">9,753,600</td><td class="num">1,823,030</td><td class="num">7,930,570</td><td class="num">52,837,122</td></tr><tr><td>7</td><td class="num">9,753,600</td><td class="num">1,585,113</td><td class="num">8,168,487</td><td class="num">44,668,635</td></tr><tr><td>8</td><td class="num">9,753,600</td><td class="num">1,340,059</td><td class="num">8,413,541</td><td class="num">36,255,094</td></tr><tr><td>9</td><td class="num">9,753,600</td><td class="num">1,087,652</td><td class="num">8,665,948</td><td class="num">27,589,146</td></tr><tr><td>10</td><td class="num">9,753,600</td><td class="num">827,674</td><td class="num">8,925,926</td><td class="num">18,663,220</td></tr><tr><td>11</td><td class="num">9,753,600</td><td class="num">559,896</td><td class="num">9,193,704</td><td class="num">9,469,516</td></tr><tr><td>12</td><td class="num">9,753,600</td><td class="num">284,084</td><td class="num">9,469,516</td><td class="num">0</td></tr><tr class="total"><td>합계</td><td class="num">117,043,200</td><td class="num">17,043,200</td><td class="num">100,000,000</td><td class="num"></td></tr></tbody></table></div>
+</section>
+<section id="s4">
+  <h2>3. 후불과 선불은 무엇이 다른가</h2>
+  <div class="tbl" tabindex="0"><table><thead><tr><th scope="col">구분</th><th scope="col" class="num">후불</th><th scope="col" class="num">선불</th></tr></thead><tbody><tr><td>회차 리스료</td><td class="num">10,046,208원</td><td class="num">9,753,600원</td></tr><tr><td>총 리스료</td><td class="num">120,554,496원</td><td class="num">117,043,200원</td></tr><tr><td>총 이자</td><td class="num">20,554,496원</td><td class="num">17,043,200원</td></tr><tr><td>1회차 이자</td><td class="num">3,000,000원</td><td class="num">0원</td></tr></tbody></table></div>
+  <p>선불은 돈을 한 주기 먼저 받으므로 같은 금리에서도 <mark>리스료와 총 이자가 작습니다</mark>. 고객에게 견적을 낼 때는 금리만 비교하지 말고 선불·후불 조건을 함께 확인해야 합니다.</p>
+</section>
+<section id="s5">
+  <h2>4. 잔존가치가 있을 때</h2>
+  <p>만기에 30,000,000원을 <mark>잔존가치(리스기간이 끝났을 때 남는 자산 가치)</mark>로 남기는 후불 조건이면, 공식에서 취득원가 대신 (취득원가 × (1 + r)^n − 잔존가치)를 씁니다.</p>
+  <figure class="fig calc"><figcaption>잔존가치 3,000만 원이 있을 때</figcaption><p class="eqt">리스료</p><div class="eq"><span class="t"><small>1억 × 1.425761 − 3,000만</small><b>112,576,089</b></span><span class="g"><i>× 3% ÷</i><span class="t"><small>1.425761 − 1</small><b>0.425761</b></span></span><span class="g"><i>=</i><span class="t r"><small>리스료</small><b>7,932,345</b></span></span></div><p class="eqt">리스료 합계</p><div class="eq"><span class="t"><small>리스료</small><b>7,932,345</b></span><span class="g"><i>×</i><span class="t"><small>횟수</small><b>12</b></span></span><span class="g"><i>=</i><span class="t r"><small>합계</small><b>95,188,140</b></span></span></div><p class="eqt">총 이자</p><div class="eq"><span class="t"><small>리스료 합계</small><b>95,188,140</b></span><span class="g"><i>+</i><span class="t"><small>남긴 잔존가치</small><b>30,000,000</b></span></span><span class="g"><i>−</i><span class="t"><small>취득원가</small><b>100,000,000</b></span></span><span class="g"><i>=</i><span class="t r"><small>총 이자</small><b>25,188,140</b></span></span></div><p class="fn">12회차를 내고 나면 미회수원금이 잔존가치 30,000,000원과 같아집니다.</p></figure>
+  <p>잔존가치만큼 원금을 늦게 회수하므로, 회차 리스료는 내려가지만 총 이자는 잔존가치가 없을 때(20,554,496원)보다 커집니다. 스케줄의 마지막 잔액을 0이 아니라 <mark>잔존가치로 맞추는 것</mark>이 개발할 때의 핵심입니다.</p>
+  <p>선불 조건에 잔존가치가 있을 때 잔존가치를 언제 회수하는 것으로 보는지(마지막 납입 회차인지, 리스 종료일인지)는 회사 기준에 따라 공식이 달라집니다.</p>
+</section>
+<section id="s6">
+  <h2>5. 원금균등 상환</h2>
+  <p><mark>원금을 매회 같은 금액으로 갚고</mark> 이자는 줄어드는 미회수원금에 붙이는 방식입니다.</p>
+  <figure class="fig"><figcaption>원리금균등과 원금균등의 회차별 납입액</figcaption><div class="lg"><span><i class="k1"></i>이자</span><span><i class="k2"></i>원금</span></div><div class="pair"><div><p class="pt">원리금균등: 1회 10,046,208원, 마지막 10,046,208원, 이자 합계 20,554,496원</p><div class="cols mini"><div class="c" title="1회: 이자 3,000,000원, 원금 7,046,208원, 리스료 10,046,208원"><div class="st"><b class="k2" style="height:54.86%"></b><b class="k1" style="height:23.36%"></b></div><span>1</span></div><div class="c" title="2회: 이자 2,788,613원, 원금 7,257,595원, 리스료 10,046,208원"><div class="st"><b class="k2" style="height:56.51%"></b><b class="k1" style="height:21.71%"></b></div><span>2</span></div><div class="c" title="3회: 이자 2,570,885원, 원금 7,475,323원, 리스료 10,046,208원"><div class="st"><b class="k2" style="height:58.20%"></b><b class="k1" style="height:20.02%"></b></div><span>3</span></div><div class="c" title="4회: 이자 2,346,626원, 원금 7,699,582원, 리스료 10,046,208원"><div class="st"><b class="k2" style="height:59.95%"></b><b class="k1" style="height:18.27%"></b></div><span>4</span></div><div class="c" title="5회: 이자 2,115,638원, 원금 7,930,570원, 리스료 10,046,208원"><div class="st"><b class="k2" style="height:61.75%"></b><b class="k1" style="height:16.47%"></b></div><span>5</span></div><div class="c" title="6회: 이자 1,877,721원, 원금 8,168,487원, 리스료 10,046,208원"><div class="st"><b class="k2" style="height:63.60%"></b><b class="k1" style="height:14.62%"></b></div><span>6</span></div><div class="c" title="7회: 이자 1,632,667원, 원금 8,413,541원, 리스료 10,046,208원"><div class="st"><b class="k2" style="height:65.51%"></b><b class="k1" style="height:12.71%"></b></div><span>7</span></div><div class="c" title="8회: 이자 1,380,260원, 원금 8,665,948원, 리스료 10,046,208원"><div class="st"><b class="k2" style="height:67.47%"></b><b class="k1" style="height:10.75%"></b></div><span>8</span></div><div class="c" title="9회: 이자 1,120,282원, 원금 8,925,926원, 리스료 10,046,208원"><div class="st"><b class="k2" style="height:69.50%"></b><b class="k1" style="height:8.72%"></b></div><span>9</span></div><div class="c" title="10회: 이자 852,504원, 원금 9,193,704원, 리스료 10,046,208원"><div class="st"><b class="k2" style="height:71.58%"></b><b class="k1" style="height:6.64%"></b></div><span>10</span></div><div class="c" title="11회: 이자 576,693원, 원금 9,469,515원, 리스료 10,046,208원"><div class="st"><b class="k2" style="height:73.73%"></b><b class="k1" style="height:4.49%"></b></div><span>11</span></div><div class="c" title="12회: 이자 292,607원, 원금 9,753,601원, 리스료 10,046,208원"><div class="st"><b class="k2" style="height:75.94%"></b><b class="k1" style="height:2.28%"></b></div><span>12</span></div></div></div><div><p class="pt">원금균등: 1회 11,333,333원, 마지막 8,583,337원, 이자 합계 19,500,000원</p><div class="cols mini"><div class="c" title="1회: 이자 3,000,000원, 원금 8,333,333원, 리스료 11,333,333원"><div class="st"><b class="k2" style="height:64.88%"></b><b class="k1" style="height:23.36%"></b></div><span>1</span></div><div class="c" title="2회: 이자 2,750,000원, 원금 8,333,333원, 리스료 11,083,333원"><div class="st"><b class="k2" style="height:64.88%"></b><b class="k1" style="height:21.41%"></b></div><span>2</span></div><div class="c" title="3회: 이자 2,500,000원, 원금 8,333,333원, 리스료 10,833,333원"><div class="st"><b class="k2" style="height:64.88%"></b><b class="k1" style="height:19.47%"></b></div><span>3</span></div><div class="c" title="4회: 이자 2,250,000원, 원금 8,333,333원, 리스료 10,583,333원"><div class="st"><b class="k2" style="height:64.88%"></b><b class="k1" style="height:17.52%"></b></div><span>4</span></div><div class="c" title="5회: 이자 2,000,000원, 원금 8,333,333원, 리스료 10,333,333원"><div class="st"><b class="k2" style="height:64.88%"></b><b class="k1" style="height:15.57%"></b></div><span>5</span></div><div class="c" title="6회: 이자 1,750,000원, 원금 8,333,333원, 리스료 10,083,333원"><div class="st"><b class="k2" style="height:64.88%"></b><b class="k1" style="height:13.63%"></b></div><span>6</span></div><div class="c" title="7회: 이자 1,500,000원, 원금 8,333,333원, 리스료 9,833,333원"><div class="st"><b class="k2" style="height:64.88%"></b><b class="k1" style="height:11.68%"></b></div><span>7</span></div><div class="c" title="8회: 이자 1,250,000원, 원금 8,333,333원, 리스료 9,583,333원"><div class="st"><b class="k2" style="height:64.88%"></b><b class="k1" style="height:9.73%"></b></div><span>8</span></div><div class="c" title="9회: 이자 1,000,000원, 원금 8,333,333원, 리스료 9,333,333원"><div class="st"><b class="k2" style="height:64.88%"></b><b class="k1" style="height:7.79%"></b></div><span>9</span></div><div class="c" title="10회: 이자 750,000원, 원금 8,333,333원, 리스료 9,083,333원"><div class="st"><b class="k2" style="height:64.88%"></b><b class="k1" style="height:5.84%"></b></div><span>10</span></div><div class="c" title="11회: 이자 500,000원, 원금 8,333,333원, 리스료 8,833,333원"><div class="st"><b class="k2" style="height:64.88%"></b><b class="k1" style="height:3.89%"></b></div><span>11</span></div><div class="c" title="12회: 이자 250,000원, 원금 8,333,337원, 리스료 8,583,337원"><div class="st"><b class="k2" style="height:64.88%"></b><b class="k1" style="height:1.95%"></b></div><span>12</span></div></div></div></div><p class="fn">두 그림의 눈금은 같습니다. 1억 원, 12회, 회차 이율 3%, 후불.</p></figure>
+  <figure class="fig calc"><figcaption>원금균등의 납입액</figcaption><p class="eqt">매회 원금</p><div class="eq"><span class="t"><small>취득원가</small><b>100,000,000</b></span><span class="g"><i>÷</i><span class="t"><small>횟수</small><b>12</b></span></span><span class="g"><i>=</i><span class="t r"><small>원 미만 절사</small><b>8,333,333</b></span></span></div><p class="eqt">1회차 납입액</p><div class="eq"><span class="t"><small>원금</small><b>8,333,333</b></span><span class="g"><i>+</i><span class="t"><small>이자: 1억 × 3%</small><b>3,000,000</b></span></span><span class="g"><i>=</i><span class="t r"><small>납입액</small><b>11,333,333</b></span></span></div><p class="eqt">12회차 납입액 (절사로 남은 4원 포함)</p><div class="eq"><span class="t"><small>원금</small><b>8,333,337</b></span><span class="g"><i>+</i><span class="t"><small>이자</small><b>250,000</b></span></span><span class="g"><i>=</i><span class="t r"><small>납입액</small><b>8,583,337</b></span></span></div><p class="eqt">총 이자: 매회 25만 원씩 줄어듭니다</p><div class="eq"><span class="t"><small>마지막 이자</small><b>250,000</b></span><span class="g"><i>×</i><span class="t"><small>12 + 11 + … + 1</small><b>78</b></span></span><span class="g"><i>=</i><span class="t r"><small>총 이자</small><b>19,500,000</b></span></span></div></figure>
+  <p>원리금균등 후불(총 이자 20,554,496원)보다 원금을 빨리 갚으므로 총 이자가 작고, 대신 초기 납입 부담이 큽니다.</p>
+</section>
+<section id="s7">
+  <h2>6. 거치기간이 있을 때</h2>
+  <p><mark>거치기간은 원금을 갚지 않고 이자만 내는 기간</mark>입니다. 보통 거치 리스료는 이자 계산 방식으로 정하고, 거치가 끝난 뒤의 리스료는 일반 방식으로 계산합니다.</p>
+  <figure class="fig"><figcaption>거치 3회를 두었을 때</figcaption><div class="lg"><span><i class="k1"></i>이자</span><span><i class="k2"></i>원금</span></div><div class="cols"><div class="c" title="1회: 이자 3,000,000원, 원금 0원, 리스료 3,000,000원"><div class="st"><b class="k1" style="height:23.36%"></b></div><span>1</span></div><div class="c" title="2회: 이자 3,000,000원, 원금 0원, 리스료 3,000,000원"><div class="st"><b class="k1" style="height:23.36%"></b></div><span>2</span></div><div class="c" title="3회: 이자 3,000,000원, 원금 0원, 리스료 3,000,000원"><div class="st"><b class="k1" style="height:23.36%"></b></div><span>3</span></div><div class="c" title="4회: 이자 3,000,000원, 원금 9,843,385원, 리스료 12,843,385원"><div class="st"><b class="k2" style="height:76.64%"></b><b class="k1" style="height:23.36%"></b></div><span>4</span></div><div class="c" title="5회: 이자 2,704,698원, 원금 10,138,687원, 리스료 12,843,385원"><div class="st"><b class="k2" style="height:78.94%"></b><b class="k1" style="height:21.06%"></b></div><span>5</span></div><div class="c" title="6회: 이자 2,400,537원, 원금 10,442,848원, 리스료 12,843,385원"><div class="st"><b class="k2" style="height:81.31%"></b><b class="k1" style="height:18.69%"></b></div><span>6</span></div><div class="c" title="7회: 이자 2,087,252원, 원금 10,756,133원, 리스료 12,843,385원"><div class="st"><b class="k2" style="height:83.75%"></b><b class="k1" style="height:16.25%"></b></div><span>7</span></div><div class="c" title="8회: 이자 1,764,568원, 원금 11,078,817원, 리스료 12,843,385원"><div class="st"><b class="k2" style="height:86.26%"></b><b class="k1" style="height:13.74%"></b></div><span>8</span></div><div class="c" title="9회: 이자 1,432,203원, 원금 11,411,182원, 리스료 12,843,385원"><div class="st"><b class="k2" style="height:88.85%"></b><b class="k1" style="height:11.15%"></b></div><span>9</span></div><div class="c" title="10회: 이자 1,089,868원, 원금 11,753,517원, 리스료 12,843,385원"><div class="st"><b class="k2" style="height:91.51%"></b><b class="k1" style="height:8.49%"></b></div><span>10</span></div><div class="c" title="11회: 이자 737,262원, 원금 12,106,123원, 리스료 12,843,385원"><div class="st"><b class="k2" style="height:94.26%"></b><b class="k1" style="height:5.74%"></b></div><span>11</span></div><div class="c" title="12회: 이자 374,077원, 원금 12,469,308원, 리스료 12,843,385원"><div class="st"><b class="k2" style="height:97.09%"></b><b class="k1" style="height:2.91%"></b></div><span>12</span></div></div><p class="fn">앞 3회는 이자 3,000,000원만 내고, 4회부터 12회까지 12,843,385원씩 갚습니다. 총이자 24,590,465원.</p></figure>
+  <p>처음 3회(9개월)를 거치하고 남은 9회에 원리금균등 후불로 갚는 경우:</p>
+  <figure class="fig calc"><figcaption>거치 3회의 총 이자 계산</figcaption><p class="eqt">1~3회차: 이자만</p><div class="eq"><span class="t"><small>취득원가</small><b>100,000,000</b></span><span class="g"><i>×</i><span class="t"><small>이자율</small><b>3%</b></span></span><span class="g"><i>=</i><span class="t r"><small>매회</small><b>3,000,000</b></span></span></div><p class="eqt">4~12회차: 1억 원을 9회에 나눠 갚는 리스료</p><div class="eq"><span class="t"><small>1억 원, 3%, 9회</small><b>원리금균등</b></span><span class="g"><i>=</i><span class="t r"><small>매회</small><b>12,843,385</b></span></span></div><p class="eqt">총 이자</p><div class="eq"><span class="t"><small>300만 × 3회</small><b>9,000,000</b></span><span class="g"><i>+</i><span class="t"><small>12,843,385 × 9회</small><b>115,590,465</b></span></span><span class="g"><i>−</i><span class="t"><small>취득원가</small><b>100,000,000</b></span></span><span class="g"><i>=</i><span class="t r"><small>총 이자</small><b>24,590,465</b></span></span></div></figure>
+</section>
+<section id="s8">
+  <h2>7. 불균등 상환 (Top-heavy, 앞쪽에 원금을 더 많이 갚는 방식)</h2>
+  <p>취득원가를 두 기간에 나눠 다른 금액을 갚는 방식입니다. 예를 들어 1차 기간 36개월에 70,000,000원, 2차 기간 12개월에 30,000,000원을 갚는다고 하겠습니다.</p>
+  <figure class="fig calc"><figcaption>두 구간으로 나눠 갚기</figcaption><p class="eqt">1차 기간 (36개월, 12회)</p><div class="eq"><span class="t"><small>1억 원 중 3,000만 원은 남김</small><b>잔존가치처럼</b></span><span class="g"><i>=</i><span class="t r"><small>매회</small><b>7,932,345</b></span></span></div><p class="eqt">2차 기간 (12개월, 4회)</p><div class="eq"><span class="t"><small>남긴 원금</small><b>30,000,000</b></span><span class="g"><i>→</i><span class="t"><small>3%, 4회 원리금균등</small><b>후불</b></span></span><span class="g"><i>=</i><span class="t r"><small>매회</small><b>8,070,811</b></span></span></div><p class="fn">1차 리스료는 4번의 잔존가치 계산과 같은 값입니다.</p></figure>
+  <p>이 방식에서는 1차 기간이 선불이어도 2차 기간 이후는 후불로 바꿔 계산하는 경우가 많습니다. 2차 기간에도 같은 금리를 적용한다고 가정했습니다.</p>
+</section>
+<section id="s9">
+  <h2>8. 개발할 때 확인할 것</h2>
+  <ul><li>절사 단위: 원, 10원, 100원 중 무엇인지</li><li>끝전 위치: 마지막 회차 이자에 넣는지, 원금에 넣는지</li><li>선불 1회차: 이자를 0으로 두는지</li><li>회차 이자율: 연이율 × 납입주기 ÷ 12로 나누는지, 일수로 일할 계산하는지 (원화 365일, 외화 360일을 쓰는 경우가 많음)</li><li>잔존가치: 마지막 회차 미회수원금이 잔존가치와 일치하는지</li><li>금리 0%: 공식에서 0으로 나누지 않도록 따로 분기했는지</li><li>거치·불균등: 구간을 나눠 계산하고, 구간이 바뀔 때 선불·후불 조건이 바뀌는지</li></ul>
+</section>
+<section id="s10">
+  <h2>자주 묻는 질문</h2>
+  <h3>같은 금리인데 왜 선불 리스료가 더 싼가요?</h3><p>선불은 매회 리스료를 한 주기 먼저 내므로, 리스회사가 돈을 빌려준 기간이 한 주기씩 짧아집니다. 그래서 같은 금리에서도 이자가 줄어듭니다.</p>
+  <h3>마지막 회차 이자가 계산과 1원 다른데 오류인가요?</h3><p>오류가 아닙니다. 리스료를 절사하면서 생긴 끝전을 마지막 회차에서 정리하기 때문입니다.</p>
+  <h3>잔존가치를 높이면 무조건 유리한가요?</h3><p>매회 리스료는 내려가지만 원금을 늦게 갚으므로 총 이자는 늘어납니다. 만기에 잔존가치를 어떻게 처리할지(반납, 인수, 재리스)도 함께 따져야 합니다.</p>
+</section>
+<section id="s11">
+  <h2>코드로 스케줄 만들기</h2>
+  <p>위 규칙을 그대로 옮긴 Python(파이썬) 예제입니다. 예제 조건을 넣으면 위 후불 스케줄 표와 같은 값이 나옵니다.</p>
+  <pre tabindex="0"><code>import math
+
+def lease_schedule(pv, annual_rate, months, period, advance=False, unit=1):
+    r = annual_rate * period / 12          # 회차 이자율
+    n = months // period                   # 총 납입 횟수
+    pmt = pv * r * (1 + r) ** n / ((1 + r) ** n - 1)
+    if advance:
+        pmt /= (1 + r)
+    pmt = math.floor(pmt / unit) * unit    # 단수처리: 절사
+    bal, rows = pv, []
+    for t in range(1, n + 1):
+        interest = 0 if (advance and t == 1) else math.floor(bal * r)
+        principal = pmt - interest
+        if t == n:                         # 끝전 조정: 남은 원금을 먼저 확정
+            principal = bal
+            interest = pmt - principal
+        bal -= principal
+        rows.append((t, pmt, interest, principal, bal))
+    return rows
+
+for row in lease_schedule(100_000_000, 0.12, 36, 3):
+    print(row)
+# (1, 10046208, 3000000, 7046208, 92953792)
+# ...
+# (12, 10046208, 292607, 9753601, 0)</code></pre>
+  <p>데이터베이스에서 바로 만들고 싶다면 재귀 WITH 절을 씁니다. Oracle(오라클) 11g R2 이상에서 쓰는 형태이며, 같은 논리를 다른 데이터베이스로 돌려 1회차와 12회차 값이 위 표와 같은 것을 확인했습니다. Oracle에서 직접 실행해 보지는 않았습니다.</p>
+  <pre tabindex="0"><code>WITH s (t, bal, intr, prin) AS (
+  SELECT 0, 100000000, 0, 0 FROM dual
+  UNION ALL
+  SELECT t + 1,
+         CASE WHEN t + 1 = 12 THEN 0
+              ELSE bal - (10046208 - TRUNC(bal * 0.03)) END,
+         CASE WHEN t + 1 = 12 THEN 10046208 - bal
+              ELSE TRUNC(bal * 0.03) END,
+         CASE WHEN t + 1 = 12 THEN bal
+              ELSE 10046208 - TRUNC(bal * 0.03) END
+  FROM s
+  WHERE t &lt; 12
+)
+SELECT t AS 회차, intr AS 이자, prin AS 원금, bal AS 미회수원금
+FROM s
+WHERE t &gt; 0
+ORDER BY t;</code></pre>
+</section>
+<section id="s12">
+  <h2>단수처리 단위에 따라 달라지는 끝전</h2>
+  <p>같은 예제에서 리스료 절사 단위만 바꾸면 마지막 회차가 흡수하는 끝전이 이렇게 커집니다.</p>
+  <div class="tbl" tabindex="0"><table><thead><tr><th scope="col" class="num">절사 단위</th><th scope="col" class="num">리스료</th><th scope="col" class="num">12회차 이자 (끝전 조정 후)</th><th scope="col" class="num">일반 규칙 이자와의 차이</th><th scope="col" class="num">총 리스료</th></tr></thead><tbody><tr><td class="num">1원</td><td class="num">10,046,208</td><td class="num">292,607</td><td class="num">1</td><td class="num">120,554,496</td></tr><tr><td class="num">10원</td><td class="num">10,046,200</td><td class="num">292,495</td><td class="num">116</td><td class="num">120,554,400</td></tr><tr><td class="num">100원</td><td class="num">10,046,200</td><td class="num">292,495</td><td class="num">116</td><td class="num">120,554,400</td></tr><tr><td class="num">1,000원</td><td class="num">10,046,000</td><td class="num">289,735</td><td class="num">2,952</td><td class="num">120,552,000</td></tr></tbody></table></div>
+  <p>절사 단위가 클수록 리스회사가 마지막 회차에 받는 이자가 줄어듭니다. 단위를 1,000원으로 두는 회사라면 끝전이 회차당 수백 원씩 쌓여 마지막 회차에 수천 원이 되므로, 고객 안내문에 마지막 회차 이자가 다르다는 설명을 넣어 두는 것이 좋습니다. 절상을 쓰면 반대로 마지막 회차 이자가 늘어납니다.</p>
+</section>
+<section id="s13">
+  <h2>함께 보면 좋은 글</h2>
+  <ul><li><a href="lease-payment-calculator">리스료 계산기</a>: 월 리스료를 바로 계산</li><li><a href="lease-revenue-recognition-guide">리스 수익 인식 가이드</a>: 같은 스케줄이 금융리스와 운용리스 회계에서 어떻게 기록되는지</li><li><a href="lease-terms">리스 용어 정리</a>: 잔존가치, 내재이자율 등 용어 정의</li></ul>
+</section>
+<section id="s14">
+  <h2>근거 자료</h2>
+  <ul><li>리스료 계산 실무 자료 (리스료 공식, 끝전 조정, 거치, 불균등 상환 방법)</li><li>리스 실무 교육 자료 (필자 작성, 도해 중심)</li><li>표의 금액은 위 공식으로 직접 계산한 값입니다.</li></ul>
+</section>
+<div class="pager"><a href="lease-series">연재 목차</a><a href="lease-series-02-early-termination">다음: 2회 리스 중도해지 정산금은 어떻게 계산할까</a></div>
+</div>
+<script>if (matchMedia('(max-width:860px)').matches) document.querySelector('.side').removeAttribute('open');</script>
+  </main>
+
+  <div class="container page-meta">작성자 <a href="/about">이혁</a> · 작성일 <time datetime="2026-12-17">2026.12.17</time> · 최종 수정일 <time datetime="2026-12-17">2026.12.17</time></div>
+
+  <footer>
+
+        <div class="container">
+            <strong>
+                아이티해결단 (IT Solvers)
+            </strong>
+
+            <span style="margin-left: 8px;">
+                | 대표 이혁
+            </span>
+
+            <span style="margin-left: 8px;">
+                | 사업자등록번호 364-11-03265
+            </span>
+        </div>
+
+    <div class="container footer-links"><a href="../about">소개</a> · <a href="../contact">문의 안내</a> · <a href="../privacy">개인정보처리방침</a></div>
+  <div class="container copyright" style="margin-top:12px;font-size:12px;text-align:left;">&copy; 2026 아이티해결단 (IT Solvers). All rights reserved.</div>
+</footer>
+</body>
+</html>
