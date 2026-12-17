@@ -81,6 +81,11 @@
     .how .step-no { display: inline-flex; flex: 0 0 24px; height: 24px; box-sizing: border-box; align-items: center; justify-content: center; border-radius: 50%; border: 2px solid currentColor; font-size: 12px; }
     .lease-overview .card .how p { margin: 0 0 12px; }
     .how img { display: block; width: 100%; height: auto; margin-top: auto; border: 1px solid rgba(128, 128, 128, .35); border-radius: 18px; }
+    .lease-overview mark { color: inherit; background: linear-gradient(transparent 55%, rgba(255, 180, 84, .55) 55%); }
+    .lease-overview .card.feature { border-width: 2px; border-color: #ffb454; }
+    .lease-overview .card ol.how.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); max-width: 640px; }
+    .points { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 12px 0 20px; font-weight: 800; font-size: 18px; }
+    .points a { display: inline-block; padding: 8px 0; }
   </style>
   <script type="application/ld+json">
 {
@@ -132,11 +137,47 @@
   <main class="lease-overview">
     <img class="hero-image" fetchpriority="high" src="../images/bang-gym/hero.webp" alt="방구석 Gym 대표 이미지: 맞춤 루틴, 운동 안내, 운동 기록 화면" width="1200" height="630">
     <h1>방구석 Gym</h1>
-    <p class="sub"><strong>트레이너가 세어 주는 맨몸 홈트.</strong> 내 조건에 맞춘 루틴을 만들고, 횟수와 휴식을 말로 안내해요. 회원가입 없이 바로 시작해요.</p>
+    <p class="sub"><strong>트레이너가 세어 주는 맨몸 홈트.</strong> 내 조건에 맞춘 루틴을 만들고, 횟수와 휴식을 말로 안내해요. 내 운동을 직접 만들 수 있고, 회원가입 없이 바로 시작해요.</p>
 
     <p><a class="button button-primary" href="https://bang-gym.itsolvers.co.kr" target="_blank" rel="noopener">웹에서 바로 시작하기 ↗</a></p>
     <ul class="use-list" aria-label="쓸 수 있는 곳"><li>아이폰 Safari</li><li>안드로이드 Chrome</li><li>PC 브라우저</li></ul>
     <p class="muted">무료예요. 설치 없이 주소만 열면 돼요.</p>
+    <p class="points"><a href="#make">내 운동 <mark>직접</mark> 만들기</a><a href="#voice">트레이너를 <mark>내 목소리</mark>로 (안드로이드 앱, 준비 중)</a></p>
+
+    <section class="card feature" id="make">
+      <h2>내 운동도 <mark>직접</mark> 만들 수 있어요</h2>
+      <p>정해진 프로그램만 따라 하지 않아도 돼요. <strong>원하는 동작과 세트로 나만의 프로그램</strong>을 만들고, 목록에 없는 운동은 직접 등록해요.</p>
+      <ol class="how two">
+        <li>
+          <h3>내 프로그램 만들기</h3>
+          <p>이름을 적고 넣을 동작을 켜면 끝이에요.</p>
+          <img src="../images/bang-gym/create.webp" alt="내 프로그램 만들기 창" width="540" height="1110" loading="lazy">
+        </li>
+        <li>
+          <h3>내 운동 등록하기</h3>
+          <p>이름, 하는 방법, 내 사진을 넣어 등록해요. 횟수로 할지 시간으로 버틸지도 정해요.</p>
+          <img src="../images/bang-gym/addex.webp" alt="내 운동 추가하기 창: 이름, 하는 방법, 시작·최종 자세 사진 입력" width="540" height="1110" loading="lazy">
+        </li>
+      </ol>
+    </section>
+
+    <section class="card feature" id="voice">
+      <h2>트레이너 목소리를 <mark>내 목소리</mark>로</h2>
+      <p><strong>"하나, 둘, 셋"을 내 목소리로 녹음해 트레이너로 써요.</strong> 제시한 말 대신 나만의 응원 말을 녹음해도 되고, 녹음하지 않은 말은 기기 음성이 읽어요.</p>
+      <p class="muted">녹음은 <strong>안드로이드 앱에서만</strong> 돼요. 앱은 준비 중이라 지금 웹에서는 쓸 수 없어요. 녹음은 휴대폰에만 저장되고, 다른 사람의 목소리는 허락을 받고 녹음해 주세요.</p>
+      <ol class="how two">
+        <li>
+          <h3>녹음할 말 고르기</h3>
+          <p>숫자와 응원 말 옆의 마이크를 눌러요.</p>
+          <img src="../images/bang-gym/record.webp" alt="내 목소리 녹음 목록" width="540" height="1110" loading="lazy">
+        </li>
+        <li>
+          <h3>녹음하기</h3>
+          <p>5초를 센 뒤 녹음해요. 들어 보고 다시 녹음할 수 있어요.</p>
+          <img src="../images/bang-gym/record-panel.webp" alt="녹음 칸: 하나, 녹음 시작 버튼" width="540" height="1110" loading="lazy">
+        </li>
+      </ol>
+    </section>
 
     <section class="card">
       <h2>트레이너가 세어 주는 맨몸 운동, 이렇게 해요</h2>
@@ -169,7 +210,6 @@
       <h2>홈트 루틴과 프로그램</h2>
       <ul>
         <li><strong>프로그램 18개, 운동 41개:</strong> 고르고 세트·횟수·휴식을 바꿔요.</li>
-        <li><strong>내 프로그램·내 운동:</strong> 동작을 묶거나 없는 운동을 직접 등록해요.</li>
         <li><strong>자세 그림:</strong> 빨강과 주황으로 주로 쓰는 부위를 보여 줘요. 내 사진으로 바꿀 수 있어요.</li>
         <li><strong>속도 조절:</strong> 0.75배, 보통, 1.25배. 일시정지와 건너뛰기도 돼요.</li>
         <li><strong>추가 운동:</strong> 마지막 세트에서 "두 개 더!"를 외쳐요. 끌 수 있어요.</li>
