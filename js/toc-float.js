@@ -37,6 +37,19 @@
   btn.hidden = true;
   document.body.append(btn, pop);
 
+  // 폰에서는 본문을 가리지 않게 머리글 안에 둔다
+  var phone = matchMedia('(max-width:560px)'), slot = document.querySelector('header .nav-right') || document.querySelector('header .container');
+  function place() {
+    var inHeader = phone.matches && !!slot;
+    if (inHeader) slot.insertBefore(btn, slot.querySelector(':scope > .language-link, :scope > .theme-toggle'));
+    else document.body.append(btn);
+    btn.classList.toggle('in-header', inHeader);
+    pop.classList.toggle('from-header', inHeader);
+    btn.setAttribute('aria-label', label);
+  }
+  place();
+  phone.addEventListener('change', place);
+
   pop.addEventListener('click', function (e) { if (e.target.closest('a')) pop.hidePopover(); });
   pop.addEventListener('toggle', function (e) {         // 열 때 지금 읽는 곳 표시
     if (e.newState !== 'open') return;

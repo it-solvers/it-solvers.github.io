@@ -12,3 +12,8 @@ html.dark-mode :is(.toc-fab,.toc-pop){--tf-bg:#162641;--tf-ink:#fff4e2;--tf-line
 .toc-pop a[aria-current]{color:var(--tf-on)!important;font-weight:800;box-shadow:inset 3px 0 0 var(--tf-on)}
 .toc-pop a:focus-visible,.toc-fab:focus-visible{outline:2px solid var(--tf-on);outline-offset:2px}
 main :is([id]){scroll-margin-top:96px}
+/* 폰: 머리글 안의 작은 버튼 */
+.toc-fab.in-header{position:static;margin-left:auto;min-height:44px;padding:0 11px;gap:5px;font-size:13px;box-shadow:none;white-space:nowrap;flex:none}
+.toc-pop.from-header{top:76px;bottom:auto}
+@media (max-width:430px){header .container:has(.toc-fab.in-header:not([hidden])) .logo>span:not(.logo-mark){display:none}}
+header .toc-fab.in-header:not([hidden])+.theme-toggle{margin-left:0}
