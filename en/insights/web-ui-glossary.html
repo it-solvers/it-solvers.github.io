@@ -9185,7 +9185,7 @@ Object.keys(CATS).forEach(c=>{const g=document.createElement('details');g.classN
 /* Build the cards */
 /* Cards start as empty shells and are filled in when they are shown (the first screen loads faster) */
 // If the same term is in the React Native UI Glossary, add a link to it. (web term id -> React Native term id)
-const RN={"safe-area":"safe-area","infinite-scroll":"flatlist","sticky-header":"section-list","overflow":"scrollview","ripple-effect":"pressable","inline-validation":"keyboard-avoiding","modal-dialog":"modal","bottom-sheet":"bottom-sheet","tabs":"bottom-tab","page-transition":"stack","drawer":"drawer","loading-error-state":"activity-indicator","pull-to-refresh":"pull-to-refresh","dark-light-toggle":"switch","segmented-control":"segmented-control","toast-snackbar":"toast","skeleton-loading":"skeleton","fab":"fab","empty-state":"empty-state","swipe-dismiss":"swipe-actions"};
+const RN={"safe-area":"safe-area","infinite-scroll":"flatlist","sticky-header":"section-list","overflow":"scrollview","ripple-effect":"pressable","inline-validation":"keyboard-avoiding","modal-dialog":"modal","bottom-sheet":"bottom-sheet","tabs":"bottom-tab","page-transition":"stack","drawer":"drawer","loading-error-state":"activity-indicator","pull-to-refresh":"pull-to-refresh","dark-light-toggle":"switch","segmented-control":"segmented-control","toast-snackbar":"toast","skeleton-loading":"skeleton","fab":"fab","empty-state":"empty-state","swipe-dismiss":"swipe-actions","container-wrapper":"view","grid-flexbox":"flexbox","breakpoint":"window-dimensions","aspect-ratio":"image","card-layout":"card","badges-chips":"chip","carousel":"carousel","accordion":"accordion","controlled-uncontrolled":"picker","autocomplete-typeahead":"search-bar","progress-bar":"progress-bar","fluid-typography":"variable-fonts","smooth-transition":"reanimated-css","glassmorphism":"liquid-glass","spring":"material-expressive"};
 function fill(r){
   if(r.built)return;r.built=true;
   const it=r.it,idx=r.idx,art=r.art;
@@ -9372,7 +9372,7 @@ records.forEach(r=>spy.observe(r.art));
 
 /* Revision history: newest at the top. Add one line each time the page is changed (date as YYYY-MM-DD) */
 const HISTORY=[
-  ['2026-12-17','Linked with the React Native UI Glossary (a link at the top and on 20 matching term cards)'],
+  ['2026-12-17','Linked with the React Native UI Glossary (a link at the top and on 35 matching term cards)'],
   ['2026-12-17','Added a live value (px) next to the blur slider in the glassmorphism example'],
   ['2026-12-16','Fixed the search bar so it stays visible just below the site header while scrolling (the glossary heading no longer covers it)'],
   ['2026-12-16','Moved the categories into accordion groups in the left-hand contents list (selecting one opens only that group and shows only its cards, each group shows its term count, and the top category buttons are hidden on wide screens; the contents list is wider, term names show on two lines, the open group is highlighted, and keyboard focus is visible); on each card, the demo now appears before the description (on the left on wide screens)'],
