@@ -47,6 +47,8 @@ PAGES = {
     "insights/lease-terms": ("리스 용어|정리", "K-IFRS 제1116호 관점", ["리스 실무에서 자주 쓰는", "용어를 쉽게 설명"], "lease-terms",
                              ["매수선택권", "잔존가치", "공정가치", "내재이자율(IRR)", "규정손해금"]),
     "insights/soundstaff": ("SoundStaff", "MIDI·음원을 악보로", ["무료 MIDI 악보 변환 웹앱", "PDF · MusicXML 저장"], "images/soundstaff/03-score.png", []),
+    "insights/react-native-ui-glossary": ("React Native|UI 용어 사전", "iPhone vs Android", ["앱 화면 용어 20개", "미리보기와 코드"], "rn-ui-glossary",
+                                          ["SafeAreaView", "FlatList", "Modal", "Bottom Tab", "Toast"]),
     "insights/web-ui-glossary": ("웹 UI|용어 사전", "Web UI Glossary", ["105개 화면 용어", "예시와 복사용 코드"], "ui-glossary",
                                  ["히어로 섹션", "모달", "드로어", "토스트", "스켈레톤 로딩"]),
     "en/index": ("IT Solvers", "AI-first IT company", ["Software and app development", "IT asset supply · servers · NAS"], "home",
@@ -76,6 +78,8 @@ PAGES = {
     "en/insights/lease-terms": ("Lease|Terminology", "13 terms explained", ["Plain-language definitions", "with examples"], "lease-terms",
                                 ["Purchase option", "Residual value", "Fair value", "Implicit rate (IRR)", "Deposits"]),
     "en/insights/soundstaff": ("SoundStaff", "MIDI and audio to sheet music", ["Free MIDI to sheet music web app", "Save as PDF or MusicXML"], "images/soundstaff/en/03-score.png", []),
+    "en/insights/react-native-ui-glossary": ("React Native|UI Glossary", "iPhone vs Android", ["20 app UI terms", "with previews and code"], "rn-ui-glossary",
+                                             ["SafeAreaView", "FlatList", "Modal", "Bottom Tab", "Toast"]),
     "en/insights/web-ui-glossary": ("Web UI|Glossary", "Live examples and code", ["105 screen elements", "with copy-ready code"], "ui-glossary",
                                     ["Hero section", "Modal", "Drawer", "Toast", "Skeleton loading"]),
 }
