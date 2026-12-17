@@ -31,7 +31,7 @@
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="50 common, 12 screen effect, 12 fun effect, and 20 latest React Native terms with Android and iPhone names, tappable previews, and copy-ready code.">
+  <meta name="description" content="50 common, 12 screen effect, 12 fun effect, 12 designer, and 20 latest React Native terms with Android and iPhone names, tappable previews, and copy-ready code.">
   <title>React Native UI Glossary | Android vs. iPhone Terms | IT Solvers</title>
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://itsolvers.co.kr/en/insights/react-native-ui-glossary">
@@ -43,7 +43,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="IT Solvers">
   <meta property="og:title" content="React Native UI Glossary | Android vs. iPhone Terms">
-  <meta property="og:description" content="50 common, 12 screen effect, 12 fun effect, and 20 latest React Native terms with Android and iPhone names, tappable previews, and copy-ready code.">
+  <meta property="og:description" content="50 common, 12 screen effect, 12 fun effect, 12 designer, and 20 latest React Native terms with Android and iPhone names, tappable previews, and copy-ready code.">
   <meta property="og:url" content="https://itsolvers.co.kr/en/insights/react-native-ui-glossary">
   <meta property="og:image" content="https://itsolvers.co.kr/images/og/en/react-native-ui-glossary.png">
   <meta property="og:image:width" content="1200">
@@ -51,7 +51,7 @@
   <meta property="og:image:alt" content="React Native UI Glossary: Android vs iPhone">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="React Native UI Glossary | Android vs. iPhone Terms">
-  <meta name="twitter:description" content="50 common, 12 screen effect, 12 fun effect, and 20 latest React Native terms with Android and iPhone names, tappable previews, and copy-ready code.">
+  <meta name="twitter:description" content="50 common, 12 screen effect, 12 fun effect, 12 designer, and 20 latest React Native terms with Android and iPhone names, tappable previews, and copy-ready code.">
   <meta name="twitter:image" content="https://itsolvers.co.kr/images/og/en/react-native-ui-glossary.png">
   <script type="application/ld+json">
 {
@@ -59,7 +59,7 @@
   "@type": "Article",
   "headline": "React Native UI Glossary",
   "inLanguage": "en-US",
-  "description": "50 common, 12 screen effect, 12 fun effect, and 20 latest React Native terms with Android and iPhone names, tappable previews, and copy-ready code.",
+  "description": "50 common, 12 screen effect, 12 fun effect, 12 designer, and 20 latest React Native terms with Android and iPhone names, tappable previews, and copy-ready code.",
   "url": "https://itsolvers.co.kr/en/insights/react-native-ui-glossary",
   "mainEntityOfPage": "https://itsolvers.co.kr/en/insights/react-native-ui-glossary",
   "image": "https://itsolvers.co.kr/images/og/en/react-native-ui-glossary.png",
@@ -507,6 +507,51 @@ html.dark-mode .item{box-shadow:0 0 0 1px rgba(255,255,255,.04)}
 .phone .fx-buzz.on{animation:fxshake .2s 2}
 .phone .fx-lot{font-size:72px}
 .phone .fx-lot.on{animation:fxspring .7s ease-out}
+.phone .track{width:100%}
+.phone .track i{display:block;width:28px;height:28px;border-radius:50%;background:var(--p);margin:8px 0;transition:margin-left .9s linear}
+.phone .track i+i{transition-timing-function:cubic-bezier(.2,.8,.2,1)}
+.phone .track.on i{margin-left:calc(100% - 28px)}
+.phone .fx-stg{width:100%}
+.phone .fx-stg b{display:block;height:34px;border-radius:10px;background:#e0edf7;margin:8px 0}
+.phone .fx-stg.on b{animation:fxstg .3s backwards}
+@keyframes fxstg{from{opacity:0;transform:translateY(-12px)}}
+.phone .fx-stg.on b:nth-child(2){animation-delay:.1s}
+.phone .fx-stg.on b:nth-child(3){animation-delay:.2s}
+.phone .fx-stg.on b:nth-child(4){animation-delay:.3s}
+.phone .hero-card{width:90px;height:90px;border-radius:20px;background:#e0edf7;font-size:40px;transition:.35s}
+.phone .hero-card.on{width:100%;height:220px;font-size:80px}
+.phone .morph{width:150px;height:48px;border-radius:12px;background:#1d6444;color:#fff;font-weight:700;transition:.3s}
+.phone .morph:after{content:"Pay"}
+.phone .morph.on{width:48px;border-radius:24px}
+.phone .morph.on:after{content:"✓"}
+.phone .neubg{background:#e6ebf2}
+.phone button.neu{width:96px;height:96px;border-radius:28px;background:#e6ebf2;color:#33415c;font-size:32px;box-shadow:7px 7px 14px #b8c0cc,-7px -7px 14px #fff}
+.phone button.neu.on{box-shadow:inset 6px 6px 12px #b8c0cc,inset -6px -6px 12px #fff}
+.phone .glow{padding:12px 30px;border-radius:999px;border:2px solid #8fd8a8;color:#8fd8a8;font-size:20px;box-shadow:0 0 22px 4px #8fd8a8;text-shadow:0 0 10px #8fd8a8}
+.phone .glow.on{box-shadow:none;text-shadow:none}
+.phone .scrim{width:100%;height:140px;border-radius:14px;background:#bfe3ff;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:10px;color:#fff;background-image:linear-gradient(180deg,transparent 35%,#000c)}
+.phone .scrim.on{background-image:none}
+.phone .scrim span{font-size:40px;align-self:center}
+.phone .sq{width:110px;height:110px;border-radius:28px;background:var(--p)}
+.phone.ios .sq{border-radius:34px;corner-shape:squircle}
+.phone.ios .sq.on{border-radius:28px;corner-shape:round}
+.phone .bento{display:grid;width:100%;grid-template-columns:2fr 1fr 1fr;grid-template-rows:110px 70px;gap:8px}
+.phone .bento i{display:grid;place-items:center;border-radius:16px;background:#e0edf7;font-style:normal;font-size:26px}
+.phone .bento i:nth-child(1){grid-column:span 2}
+.phone .bento i:nth-child(4){grid-column:span 2}
+.phone .lt{padding-top:0}
+.phone .ltitle{position:sticky;top:0;margin:0 -12px;padding:56px 12px 8px;background:#e0edf7;font-size:28px;transition:padding .2s,font-size .2s}
+.phone .ltitle.small{padding-top:30px;font-size:15px}
+.phone .coachpad{position:relative;overflow:hidden}
+.phone .coach{display:flex;flex-direction:column;align-items:center;gap:14px}
+.phone .coach i{width:52px;height:52px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-style:normal;font-size:24px}
+.phone .coach span{visibility:hidden;background:#fff;color:#1c1c1e;border-radius:10px;padding:6px 10px}
+.phone .coach.on i{box-shadow:0 0 0 500px #000a}
+.phone .coach.on span{visibility:visible;position:relative;z-index:1}
+.phone .coach.on~.btn{position:relative;z-index:1}
+.phone .tok{width:100%;padding:16px;border-radius:12px;background:#ab2330;color:#fff;text-align:center}
+.phone .tok small{display:block;font-family:monospace}
+.phone .tok.on{background:#ffb454;color:#2c1700}
 .flow{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0}
 .flow b{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 16px;font:600 13px var(--mono);text-align:center;max-width:100%;overflow-wrap:anywhere}
 .flow span{color:var(--accent)}
@@ -540,7 +585,7 @@ html.dark-mode .item{box-shadow:0 0 0 1px rgba(255,255,255,.04)}
     </details>
     <details class="gloss">
       <summary>Android and iPhone comparison table</summary>
-      <div class="cmp-wrap"><table class="cmp"><thead><tr><th>React Native</th><th>Android</th><th>iPhone</th></tr></thead><tbody><tr><td><a href="#safe-area">SafeAreaView</a></td><td>Window Insets (Edge-to-edge)</td><td>Safe Area</td></tr><tr><td><a href="#scrollview">ScrollView</a></td><td>ScrollView</td><td>Scroll View</td></tr><tr><td><a href="#view">View</a></td><td>ViewGroup · Box</td><td>UIView · Stack</td></tr><tr><td><a href="#status-bar">StatusBar</a></td><td>Status Bar</td><td>Status Bar</td></tr><tr><td><a href="#text">Text</a></td><td>TextView · Text</td><td>Label · Text</td></tr><tr><td><a href="#image">Image</a></td><td>ImageView · Image</td><td>UIImageView · Image</td></tr><tr><td><a href="#card">Card</a></td><td>Card</td><td>Card (GroupBox)</td></tr><tr><td><a href="#chip">Chip</a></td><td>Chip</td><td>(—) Capsule Button</td></tr><tr><td><a href="#badge">Badge</a></td><td>Badge</td><td>Badge</td></tr><tr><td><a href="#icon">Icon</a></td><td>Material Symbols</td><td>SF Symbols</td></tr><tr><td><a href="#webview">WebView</a></td><td>WebView</td><td>WKWebView · SFSafariViewController</td></tr><tr><td><a href="#flatlist">FlatList</a></td><td>RecyclerView · LazyColumn</td><td>List · Table View</td></tr><tr><td><a href="#section-list">SectionList</a></td><td>Sticky Header</td><td>Section Header</td></tr><tr><td><a href="#pull-to-refresh">RefreshControl</a></td><td>Pull to Refresh</td><td>Refresh Control</td></tr><tr><td><a href="#empty-state">ListEmptyComponent</a></td><td>Empty State</td><td>Content Unavailable View</td></tr><tr><td><a href="#swipe-actions">ReanimatedSwipeable</a></td><td>Swipe to Dismiss</td><td>Swipe Actions</td></tr><tr><td><a href="#divider">ItemSeparatorComponent</a></td><td>Divider</td><td>Separator</td></tr><tr><td><a href="#carousel">Carousel</a></td><td>Carousel · Pager</td><td>Page View</td></tr><tr><td><a href="#accordion">Accordion</a></td><td>Expandable List</td><td>Disclosure Group</td></tr><tr><td><a href="#pressable">Pressable</a></td><td>Button (Ripple)</td><td>Button (Highlight)</td></tr><tr><td><a href="#keyboard-avoiding">KeyboardAvoidingView</a></td><td>Text Field · IME (Soft Keyboard)</td><td>Text Field · Keyboard</td></tr><tr><td><a href="#switch">Switch · useColorScheme</a></td><td>Switch</td><td>Toggle (Switch)</td></tr><tr><td><a href="#segmented-control">Segmented Control</a></td><td>Segmented Button</td><td>Segmented Control</td></tr><tr><td><a href="#fab">FAB (Floating Action Button)</a></td><td>Floating Action Button</td><td>Toolbar Button (+)</td></tr><tr><td><a href="#button">Button</a></td><td>Button</td><td>UIButton</td></tr><tr><td><a href="#text-input">TextInput</a></td><td>EditText · Text Field</td><td>UITextField · Text Field</td></tr><tr><td><a href="#checkbox">Checkbox</a></td><td>Checkbox</td><td>(—) Toggle · Checkmark</td></tr><tr><td><a href="#radio">Radio Button</a></td><td>RadioButton</td><td>(—) Picker · Checkmark</td></tr><tr><td><a href="#slider">Slider</a></td><td>Slider · SeekBar</td><td>Slider</td></tr><tr><td><a href="#picker">Picker</a></td><td>Dropdown Menu · Spinner</td><td>Picker (Wheel · Menu)</td></tr><tr><td><a href="#date-picker">DateTimePicker</a></td><td>Date Picker · Time Picker</td><td>Date Picker</td></tr><tr><td><a href="#search-bar">Search Bar</a></td><td>Search Bar · SearchView</td><td>Search Bar</td></tr><tr><td><a href="#modal">Modal</a></td><td>Dialog</td><td>Modal Presentation</td></tr><tr><td><a href="#bottom-sheet">Bottom Sheet</a></td><td>Bottom Sheet</td><td>Sheet</td></tr><tr><td><a href="#bottom-tab">Bottom Tab Navigator</a></td><td>Navigation Bar</td><td>Tab Bar</td></tr><tr><td><a href="#stack">Stack Navigator</a></td><td>Top App Bar</td><td>Navigation Bar</td></tr><tr><td><a href="#drawer">Drawer Navigator</a></td><td>Navigation Drawer</td><td>Sidebar</td></tr><tr><td><a href="#alert">Alert</a></td><td>AlertDialog</td><td>Alert</td></tr><tr><td><a href="#action-sheet">ActionSheetIOS</a></td><td>Bottom Sheet (Menu)</td><td>Action Sheet</td></tr><tr><td><a href="#top-tabs">Material Top Tabs</a></td><td>Tabs (Primary · Secondary)</td><td>Segmented Control</td></tr><tr><td><a href="#activity-indicator">ActivityIndicator</a></td><td>Circular Progress Indicator</td><td>Activity Indicator</td></tr><tr><td><a href="#toast">Toast (Animated)</a></td><td>Toast · Snackbar</td><td>(no built-in) Banner</td></tr><tr><td><a href="#skeleton">Skeleton (Animated)</a></td><td>Placeholder · Shimmer</td><td>Placeholder (Redacted)</td></tr><tr><td><a href="#progress-bar">Progress Bar</a></td><td>Linear Progress Indicator</td><td>Progress View</td></tr><tr><td><a href="#splash">Splash Screen</a></td><td>Splash Screen</td><td>Launch Screen</td></tr><tr><td><a href="#expo-ui">Expo UI</a></td><td>Jetpack Compose</td><td>SwiftUI</td></tr><tr><td><a href="#box-shadow">boxShadow</a></td><td>Elevation · Shadow</td><td>Shadow</td></tr><tr><td><a href="#gradient">backgroundImage (linear-gradient)</a></td><td>Gradient (Brush)</td><td>Gradient</td></tr><tr><td><a href="#blur">BlurView (expo-blur)</a></td><td>RenderEffect Blur</td><td>Blur · Material</td></tr><tr><td><a href="#opacity">opacity</a></td><td>alpha</td><td>Opacity (alpha)</td></tr><tr><td><a href="#transform">transform</a></td><td>graphicsLayer · View Property</td><td>Transform</td></tr><tr><td><a href="#filter">filter</a></td><td>RenderEffect · ColorFilter</td><td>Filter (Core Image)</td></tr><tr><td><a href="#android-ripple">android_ripple</a></td><td>Ripple</td><td>Highlight</td></tr><tr><td><a href="#fade">Animated.timing (Fade)</a></td><td>Fade</td><td>Cross Dissolve · Fade</td></tr><tr><td><a href="#spring">Animated.spring</a></td><td>Spring (Physics-based)</td><td>Spring Animation</td></tr><tr><td><a href="#entering-exiting">entering · exiting (Reanimated)</a></td><td>Enter · Exit Transition</td><td>Transition</td></tr><tr><td><a href="#parallax">Animated.event (Parallax)</a></td><td>Collapsing Toolbar (Parallax)</td><td>Stretchy Header · Parallax</td></tr><tr><td><a href="#screen-transition">animation (Native Stack)</a></td><td>Activity · Fragment Transition</td><td>Push · Modal Presentation</td></tr><tr><td><a href="#confetti">Confetti</a></td><td>(—) Particle Animation</td><td>(—) CAEmitterLayer</td></tr><tr><td><a href="#double-tap-like">Double Tap Like</a></td><td>Double Tap</td><td>Double Tap</td></tr><tr><td><a href="#floating-reactions">Floating Reactions</a></td><td>(—)</td><td>(—)</td></tr><tr><td><a href="#shake">Shake</a></td><td>(—) Shake Animation</td><td>Shake</td></tr><tr><td><a href="#pulse">Animated.loop (Pulse)</a></td><td>(—) Infinite Animation</td><td>Pulse · Breathing</td></tr><tr><td><a href="#card-flip">Card Flip (rotateY)</a></td><td>(—) Flip Animation</td><td>Flip Transition</td></tr><tr><td><a href="#swipe-card">PanResponder (Swipe Card)</a></td><td>Swipe Gesture</td><td>Swipe Gesture</td></tr><tr><td><a href="#count-up">Count Up</a></td><td>(—) ValueAnimator</td><td>Numeric Text Transition</td></tr><tr><td><a href="#typing-indicator">Typing Indicator</a></td><td>(—) Typing Indicator</td><td>Typing Indicator</td></tr><tr><td><a href="#shimmer">Shimmer</a></td><td>Shimmer</td><td>Shimmer · Redacted</td></tr><tr><td><a href="#haptics">Haptics (expo-haptics)</a></td><td>Haptic Feedback</td><td>Haptics (Taptic Engine)</td></tr><tr><td><a href="#lottie">LottieView (lottie-react-native)</a></td><td>Lottie</td><td>Lottie</td></tr><tr><td><a href="#liquid-glass">Liquid Glass</a></td><td>(—) Blur · Tonal Surface</td><td>Liquid Glass</td></tr><tr><td><a href="#material-expressive">Material 3 Expressive</a></td><td>Material 3 Expressive</td><td>(—)</td></tr><tr><td><a href="#predictive-back">Predictive Back</a></td><td>Predictive Back</td><td>Swipe Back</td></tr></tbody></table></div>
+      <div class="cmp-wrap"><table class="cmp"><thead><tr><th>React Native</th><th>Android</th><th>iPhone</th></tr></thead><tbody><tr><td><a href="#safe-area">SafeAreaView</a></td><td>Window Insets (Edge-to-edge)</td><td>Safe Area</td></tr><tr><td><a href="#scrollview">ScrollView</a></td><td>ScrollView</td><td>Scroll View</td></tr><tr><td><a href="#view">View</a></td><td>ViewGroup · Box</td><td>UIView · Stack</td></tr><tr><td><a href="#status-bar">StatusBar</a></td><td>Status Bar</td><td>Status Bar</td></tr><tr><td><a href="#text">Text</a></td><td>TextView · Text</td><td>Label · Text</td></tr><tr><td><a href="#image">Image</a></td><td>ImageView · Image</td><td>UIImageView · Image</td></tr><tr><td><a href="#card">Card</a></td><td>Card</td><td>Card (GroupBox)</td></tr><tr><td><a href="#chip">Chip</a></td><td>Chip</td><td>(—) Capsule Button</td></tr><tr><td><a href="#badge">Badge</a></td><td>Badge</td><td>Badge</td></tr><tr><td><a href="#icon">Icon</a></td><td>Material Symbols</td><td>SF Symbols</td></tr><tr><td><a href="#webview">WebView</a></td><td>WebView</td><td>WKWebView · SFSafariViewController</td></tr><tr><td><a href="#flatlist">FlatList</a></td><td>RecyclerView · LazyColumn</td><td>List · Table View</td></tr><tr><td><a href="#section-list">SectionList</a></td><td>Sticky Header</td><td>Section Header</td></tr><tr><td><a href="#pull-to-refresh">RefreshControl</a></td><td>Pull to Refresh</td><td>Refresh Control</td></tr><tr><td><a href="#empty-state">ListEmptyComponent</a></td><td>Empty State</td><td>Content Unavailable View</td></tr><tr><td><a href="#swipe-actions">ReanimatedSwipeable</a></td><td>Swipe to Dismiss</td><td>Swipe Actions</td></tr><tr><td><a href="#divider">ItemSeparatorComponent</a></td><td>Divider</td><td>Separator</td></tr><tr><td><a href="#carousel">Carousel</a></td><td>Carousel · Pager</td><td>Page View</td></tr><tr><td><a href="#accordion">Accordion</a></td><td>Expandable List</td><td>Disclosure Group</td></tr><tr><td><a href="#pressable">Pressable</a></td><td>Button (Ripple)</td><td>Button (Highlight)</td></tr><tr><td><a href="#keyboard-avoiding">KeyboardAvoidingView</a></td><td>Text Field · IME (Soft Keyboard)</td><td>Text Field · Keyboard</td></tr><tr><td><a href="#switch">Switch · useColorScheme</a></td><td>Switch</td><td>Toggle (Switch)</td></tr><tr><td><a href="#segmented-control">Segmented Control</a></td><td>Segmented Button</td><td>Segmented Control</td></tr><tr><td><a href="#fab">FAB (Floating Action Button)</a></td><td>Floating Action Button</td><td>Toolbar Button (+)</td></tr><tr><td><a href="#button">Button</a></td><td>Button</td><td>UIButton</td></tr><tr><td><a href="#text-input">TextInput</a></td><td>EditText · Text Field</td><td>UITextField · Text Field</td></tr><tr><td><a href="#checkbox">Checkbox</a></td><td>Checkbox</td><td>(—) Toggle · Checkmark</td></tr><tr><td><a href="#radio">Radio Button</a></td><td>RadioButton</td><td>(—) Picker · Checkmark</td></tr><tr><td><a href="#slider">Slider</a></td><td>Slider · SeekBar</td><td>Slider</td></tr><tr><td><a href="#picker">Picker</a></td><td>Dropdown Menu · Spinner</td><td>Picker (Wheel · Menu)</td></tr><tr><td><a href="#date-picker">DateTimePicker</a></td><td>Date Picker · Time Picker</td><td>Date Picker</td></tr><tr><td><a href="#search-bar">Search Bar</a></td><td>Search Bar · SearchView</td><td>Search Bar</td></tr><tr><td><a href="#modal">Modal</a></td><td>Dialog</td><td>Modal Presentation</td></tr><tr><td><a href="#bottom-sheet">Bottom Sheet</a></td><td>Bottom Sheet</td><td>Sheet</td></tr><tr><td><a href="#bottom-tab">Bottom Tab Navigator</a></td><td>Navigation Bar</td><td>Tab Bar</td></tr><tr><td><a href="#stack">Stack Navigator</a></td><td>Top App Bar</td><td>Navigation Bar</td></tr><tr><td><a href="#drawer">Drawer Navigator</a></td><td>Navigation Drawer</td><td>Sidebar</td></tr><tr><td><a href="#alert">Alert</a></td><td>AlertDialog</td><td>Alert</td></tr><tr><td><a href="#action-sheet">ActionSheetIOS</a></td><td>Bottom Sheet (Menu)</td><td>Action Sheet</td></tr><tr><td><a href="#top-tabs">Material Top Tabs</a></td><td>Tabs (Primary · Secondary)</td><td>Segmented Control</td></tr><tr><td><a href="#activity-indicator">ActivityIndicator</a></td><td>Circular Progress Indicator</td><td>Activity Indicator</td></tr><tr><td><a href="#toast">Toast (Animated)</a></td><td>Toast · Snackbar</td><td>(no built-in) Banner</td></tr><tr><td><a href="#skeleton">Skeleton (Animated)</a></td><td>Placeholder · Shimmer</td><td>Placeholder (Redacted)</td></tr><tr><td><a href="#progress-bar">Progress Bar</a></td><td>Linear Progress Indicator</td><td>Progress View</td></tr><tr><td><a href="#splash">Splash Screen</a></td><td>Splash Screen</td><td>Launch Screen</td></tr><tr><td><a href="#expo-ui">Expo UI</a></td><td>Jetpack Compose</td><td>SwiftUI</td></tr><tr><td><a href="#box-shadow">boxShadow</a></td><td>Elevation · Shadow</td><td>Shadow</td></tr><tr><td><a href="#gradient">backgroundImage (linear-gradient)</a></td><td>Gradient (Brush)</td><td>Gradient</td></tr><tr><td><a href="#blur">BlurView (expo-blur)</a></td><td>RenderEffect Blur</td><td>Blur · Material</td></tr><tr><td><a href="#opacity">opacity</a></td><td>alpha</td><td>Opacity (alpha)</td></tr><tr><td><a href="#transform">transform</a></td><td>graphicsLayer · View Property</td><td>Transform</td></tr><tr><td><a href="#filter">filter</a></td><td>RenderEffect · ColorFilter</td><td>Filter (Core Image)</td></tr><tr><td><a href="#android-ripple">android_ripple</a></td><td>Ripple</td><td>Highlight</td></tr><tr><td><a href="#fade">Animated.timing (Fade)</a></td><td>Fade</td><td>Cross Dissolve · Fade</td></tr><tr><td><a href="#spring">Animated.spring</a></td><td>Spring (Physics-based)</td><td>Spring Animation</td></tr><tr><td><a href="#entering-exiting">entering · exiting (Reanimated)</a></td><td>Enter · Exit Transition</td><td>Transition</td></tr><tr><td><a href="#parallax">Animated.event (Parallax)</a></td><td>Collapsing Toolbar (Parallax)</td><td>Stretchy Header · Parallax</td></tr><tr><td><a href="#screen-transition">animation (Native Stack)</a></td><td>Activity · Fragment Transition</td><td>Push · Modal Presentation</td></tr><tr><td><a href="#confetti">Confetti</a></td><td>(—) Particle Animation</td><td>(—) CAEmitterLayer</td></tr><tr><td><a href="#double-tap-like">Double Tap Like</a></td><td>Double Tap</td><td>Double Tap</td></tr><tr><td><a href="#floating-reactions">Floating Reactions</a></td><td>(—)</td><td>(—)</td></tr><tr><td><a href="#shake">Shake</a></td><td>(—) Shake Animation</td><td>Shake</td></tr><tr><td><a href="#pulse">Animated.loop (Pulse)</a></td><td>(—) Infinite Animation</td><td>Pulse · Breathing</td></tr><tr><td><a href="#card-flip">Card Flip (rotateY)</a></td><td>(—) Flip Animation</td><td>Flip Transition</td></tr><tr><td><a href="#swipe-card">PanResponder (Swipe Card)</a></td><td>Swipe Gesture</td><td>Swipe Gesture</td></tr><tr><td><a href="#count-up">Count Up</a></td><td>(—) ValueAnimator</td><td>Numeric Text Transition</td></tr><tr><td><a href="#typing-indicator">Typing Indicator</a></td><td>(—) Typing Indicator</td><td>Typing Indicator</td></tr><tr><td><a href="#shimmer">Shimmer</a></td><td>Shimmer</td><td>Shimmer · Redacted</td></tr><tr><td><a href="#haptics">Haptics (expo-haptics)</a></td><td>Haptic Feedback</td><td>Haptics (Taptic Engine)</td></tr><tr><td><a href="#lottie">LottieView (lottie-react-native)</a></td><td>Lottie</td><td>Lottie</td></tr><tr><td><a href="#easing">Easing</a></td><td>Easing (Interpolator)</td><td>Timing Curve</td></tr><tr><td><a href="#stagger">Stagger</a></td><td>Staggered Animation</td><td>Staggered Animation</td></tr><tr><td><a href="#hero-transition">Hero Transition</a></td><td>Container Transform</td><td>Zoom Transition · Matched Geometry</td></tr><tr><td><a href="#morphing">Morphing</a></td><td>Shape Morph</td><td>Morphing</td></tr><tr><td><a href="#neumorphism">Neumorphism</a></td><td>(—) Soft UI</td><td>(—) Soft UI</td></tr><tr><td><a href="#glow">Glow</a></td><td>Glow</td><td>Glow</td></tr><tr><td><a href="#scrim">Scrim (Dim)</a></td><td>Scrim</td><td>Dimming View</td></tr><tr><td><a href="#squircle">Squircle (borderCurve)</a></td><td>Rounded Corner</td><td>Continuous Corner</td></tr><tr><td><a href="#bento-grid">Bento Grid</a></td><td>(—) Grid Layout</td><td>(—) Grid Layout</td></tr><tr><td><a href="#collapsing-header">Collapsing Header</a></td><td>Collapsing Top App Bar</td><td>Large Title</td></tr><tr><td><a href="#coach-mark">Coach Mark</a></td><td>Feature Discovery</td><td>Tip (TipKit)</td></tr><tr><td><a href="#design-tokens">Design Tokens</a></td><td>Material Theme Tokens</td><td>Semantic Colors · Text Styles</td></tr><tr><td><a href="#liquid-glass">Liquid Glass</a></td><td>(—) Blur · Tonal Surface</td><td>Liquid Glass</td></tr><tr><td><a href="#material-expressive">Material 3 Expressive</a></td><td>Material 3 Expressive</td><td>(—)</td></tr><tr><td><a href="#predictive-back">Predictive Back</a></td><td>Predictive Back</td><td>Swipe Back</td></tr></tbody></table></div>
     </details>
     <details class="gloss">
       <summary>Common terms</summary>
@@ -3460,6 +3505,458 @@ const ITEMS=[
  "code": "import { useRef } from 'react';\nimport { Button, View } from 'react-native';\nimport LottieView from 'lottie-react-native';\n\nexport default function App() {\n  const anim = useRef<LottieView>(null);\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 24 }}>\n      {/* Add your own done.json next to App.tsx. */}\n      <LottieView ref={anim} source={require('./done.json')} autoPlay loop={false} style={{ width: 200, height: 200 }} />\n      <Button title=\"Replay\" onPress={() => anim.current?.play()} />\n    <\/View>\n  );\n}"
 },
  {
+ "id": "easing",
+ "cat": "design",
+ "en": "Easing",
+ "ko": "Easing",
+ "ios": "Timing Curve",
+ "android": "Easing (Interpolator)",
+ "diff": "Material and iOS use slightly different default curves. Picking your own curves keeps an app consistent.",
+ "desc": "The curve that sets how fast or slow a motion is at its start and end.",
+ "use": "Defining the feel of every animation",
+ "note": "Ease-out feels natural for entering and ease-in for leaving. Linear looks mechanical.",
+ "web": "easing",
+ "cheat": [
+  [
+   "Easing.linear",
+   "Constant speed"
+  ],
+  [
+   "Easing.out(Easing.cubic)",
+   "Fast start, soft stop"
+  ],
+  [
+   "Easing.bezier()",
+   "A designer’s exact curve"
+  ]
+ ],
+ "kw": "Easing Easing (Interpolator) Timing Curve easing ease-in ease-out cubic bezier 이징 가속 곡선",
+ "terms": [
+  [
+   "Android name",
+   "Easing (Interpolator)"
+  ],
+  [
+   "iPhone name",
+   "Timing Curve"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Easing Android\"><div class=\"pad center\"><div class=\"track fxt fx-ease\"><i><\/i><i><\/i><\/div><button type=\"button\" class=\"btn fxgo\">Go<\/button><p>Top: linear · Bottom: ease-out<\/p><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Easing iPhone\"><div class=\"pad center\"><div class=\"track fxt fx-ease\"><i><\/i><i><\/i><\/div><button type=\"button\" class=\"btn fxgo\">Go<\/button><p>Top: linear · Bottom: ease-out<\/p><\/div><\/div><\/figure><\/div>",
+ "code": "import { useState } from 'react';\nimport { Animated, Button, Easing, View } from 'react-native';\n\nexport default function App() {\n  const [linear] = useState(() => new Animated.Value(0));\n  const [eased] = useState(() => new Animated.Value(0));\n  const run = () => {\n    linear.setValue(0);\n    eased.setValue(0);\n    Animated.parallel([\n      Animated.timing(linear, { toValue: 240, duration: 800, easing: Easing.linear, useNativeDriver: true }),\n      // Paste the four cubic-bezier numbers from the design tool.\n      Animated.timing(eased, { toValue: 240, duration: 800, easing: Easing.bezier(0.2, 0.8, 0.2, 1), useNativeDriver: true }),\n    ]).start();\n  };\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', padding: 24, gap: 24 }}>\n      {[linear, eased].map((x, i) => (\n        <Animated.View key={i} style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: '#1d4ed8', transform: [{ translateX: x }] }} />\n      ))}\n      <Button title=\"Go\" onPress={run} />\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "stagger",
+ "cat": "design",
+ "en": "Stagger",
+ "ko": "Stagger",
+ "ios": "Staggered Animation",
+ "android": "Staggered Animation",
+ "diff": "The same code works on both.",
+ "desc": "Several items appear one after another with a short delay.",
+ "use": "First appearance of lists and menus, onboarding",
+ "note": "Keep the delay short (about 30–80 ms), and apply it only to the first few items of a long list.",
+ "web": "stagger-animation",
+ "cheat": [
+  [
+   "FadeInDown",
+   "Fade-in effect"
+  ],
+  [
+   ".delay(i * 80)",
+   "Delay by position"
+  ],
+  [
+   "Animated.stagger()",
+   "Built-in Animated way"
+  ]
+ ],
+ "kw": "Stagger Staggered Animation Staggered Animation stagger 스태거 순차 cascade",
+ "terms": [
+  [
+   "Android name",
+   "Staggered Animation"
+  ],
+  [
+   "iPhone name",
+   "Staggered Animation"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Stagger Android\"><div class=\"pad center\"><div class=\"fxt fx-stg fx-again on\"><b><\/b><b><\/b><b><\/b><b><\/b><\/div><button type=\"button\" class=\"btn fxgo\">Toggle<\/button><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Stagger iPhone\"><div class=\"pad center\"><div class=\"fxt fx-stg fx-again on\"><b><\/b><b><\/b><b><\/b><b><\/b><\/div><button type=\"button\" class=\"btn fxgo\">Toggle<\/button><\/div><\/div><\/figure><\/div>",
+ "code": "import { useState } from 'react';\nimport { Button, Text, View } from 'react-native';\nimport Animated, { FadeInDown } from 'react-native-reanimated';\n\nexport default function App() {\n  const [round, setRound] = useState(0);\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', padding: 24, gap: 12 }}>\n      {['Orders', 'Coupons', 'Alerts', 'Settings'].map((label, i) => (\n        // Each row starts later according to its position (i).\n        <Animated.View key={label + round} entering={FadeInDown.delay(i * 80)} style={{ backgroundColor: '#e0edf7', borderRadius: 12, padding: 16 }}>\n          <Text>{label}<\/Text>\n        <\/Animated.View>\n      ))}\n      <Button title=\"Replay\" onPress={() => setRound(round + 1)} />\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "hero-transition",
+ "cat": "design",
+ "en": "Hero Transition",
+ "ko": "Hero transition",
+ "ios": "Zoom Transition · Matched Geometry",
+ "android": "Container Transform",
+ "diff": "Material calls it container transform; on iPhone it is the zoom transition.",
+ "desc": "A small card grows into the detail view.",
+ "use": "Opening product cards, photos, albums",
+ "note": "The code below expands within one screen. For transitions between screens, first check what your navigation library supports.",
+ "web": "",
+ "cheat": [
+  [
+   "layout={LinearTransition}",
+   "Animates size and position changes"
+  ],
+  [
+   "entering={FadeIn}",
+   "Fades in new content"
+  ]
+ ],
+ "kw": "Hero transition Container Transform Zoom Transition · Matched Geometry hero shared element container transform 공유 요소 zoom",
+ "terms": [
+  [
+   "Android name",
+   "Container Transform"
+  ],
+  [
+   "iPhone name",
+   "Zoom Transition · Matched Geometry"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Hero Transition Android\"><div class=\"pad center\"><button type=\"button\" class=\"hero-card fxgo\" data-own=\"1\" aria-label=\"Open or close the card\">🍰<\/button><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Hero Transition iPhone\"><div class=\"pad center\"><button type=\"button\" class=\"hero-card fxgo\" data-own=\"1\" aria-label=\"Open or close the card\">🍰<\/button><\/div><\/div><\/figure><\/div>",
+ "code": "import { useState } from 'react';\nimport { Pressable, Text, View } from 'react-native';\nimport Animated, { FadeIn, LinearTransition } from 'react-native-reanimated';\n\nexport default function App() {\n  const [open, setOpen] = useState(false);\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>\n      {/* LinearTransition draws the in-between frames when the size changes. */}\n      <Animated.View layout={LinearTransition} style={{ width: open ? '90%' : 160, height: open ? 420 : 160, borderRadius: 24, backgroundColor: '#e0edf7', overflow: 'hidden' }}>\n        <Pressable onPress={() => setOpen(!open)} accessibilityRole=\"button\" style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 16 }}>\n          <Text style={{ fontSize: 64 }}>🍰<\/Text>\n          {open && <Animated.Text entering={FadeIn.delay(200)}>Details about today’s cake<\/Animated.Text>}\n        <\/Pressable>\n      <\/Animated.View>\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "morphing",
+ "cat": "design",
+ "en": "Morphing",
+ "ko": "Morphing",
+ "ios": "Morphing",
+ "android": "Shape Morph",
+ "diff": "The same code works on both. To morph icon shapes themselves, use SVG or Lottie.",
+ "desc": "One component changes shape into another without a break.",
+ "use": "A button turning into a spinner, a plus into a close icon",
+ "note": "width cannot run on the native driver, so use useNativeDriver: false.",
+ "web": "",
+ "cheat": [
+  [
+   "interpolate()",
+   "One value drives width and corners"
+  ],
+  [
+   "borderRadius",
+   "Corner rounding"
+  ]
+ ],
+ "kw": "Morphing Shape Morph Morphing morph 모핑 변형 버튼 로딩",
+ "terms": [
+  [
+   "Android name",
+   "Shape Morph"
+  ],
+  [
+   "iPhone name",
+   "Morphing"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Morphing Android\"><div class=\"pad center\"><button type=\"button\" class=\"morph fxgo\" data-own=\"1\" aria-label=\"Pay\"><\/button><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Morphing iPhone\"><div class=\"pad center\"><button type=\"button\" class=\"morph fxgo\" data-own=\"1\" aria-label=\"Pay\"><\/button><\/div><\/div><\/figure><\/div>",
+ "code": "import { useState } from 'react';\nimport { Animated, Pressable, Text, View } from 'react-native';\n\nexport default function App() {\n  const [t] = useState(() => new Animated.Value(0));\n  const [done, setDone] = useState(false);\n  const press = () => {\n    Animated.timing(t, { toValue: done ? 0 : 1, duration: 300, useNativeDriver: false }).start();\n    setDone(!done);\n  };\n  // A wide button (240) becomes a circle (56).\n  const width = t.interpolate({ inputRange: [0, 1], outputRange: [240, 56] });\n  const borderRadius = t.interpolate({ inputRange: [0, 1], outputRange: [12, 28] });\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>\n      <Pressable onPress={press} accessibilityRole=\"button\">\n        <Animated.View style={{ width, borderRadius, height: 56, backgroundColor: '#1d6444', justifyContent: 'center', alignItems: 'center' }}>\n          <Text style={{ color: '#fff', fontWeight: '700' }}>{done ? '✓' : 'Pay now'}<\/Text>\n        <\/Animated.View>\n      <\/Pressable>\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "neumorphism",
+ "cat": "design",
+ "en": "Neumorphism",
+ "ko": "Neumorphism",
+ "ios": "(—) Soft UI",
+ "android": "(—) Soft UI",
+ "diff": "A design trend, not an official style of either system.",
+ "desc": "A box in the background color gets one light and one dark shadow so that it looks embossed.",
+ "use": "Music players, smart home controls",
+ "note": "Edges are faint, so controls are hard to spot. Give text and icons enough contrast.",
+ "web": "",
+ "cheat": [
+  [
+   "boxShadow: \"a, b\"",
+   "Two shadows, comma separated"
+  ],
+  [
+   "inset",
+   "Pressed look"
+  ]
+ ],
+ "kw": "Neumorphism (—) Soft UI (—) Soft UI neumorphism soft ui 뉴모피즘",
+ "terms": [
+  [
+   "Android name",
+   "(—) Soft UI"
+  ],
+  [
+   "iPhone name",
+   "(—) Soft UI"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Neumorphism Android\"><div class=\"pad center neubg\"><button type=\"button\" class=\"neu fxt fxgo\" data-own=\"1\" aria-label=\"Press\">▶<\/button><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Neumorphism iPhone\"><div class=\"pad center neubg\"><button type=\"button\" class=\"neu fxt fxgo\" data-own=\"1\" aria-label=\"Press\">▶<\/button><\/div><\/div><\/figure><\/div>",
+ "code": "import { Pressable, Text, View } from 'react-native';\n\nexport default function App() {\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#e6ebf2' }}>\n      <Pressable\n        accessibilityRole=\"button\"\n        accessibilityLabel=\"Play\"\n        style={({ pressed }) => ({\n          width: 120,\n          height: 120,\n          borderRadius: 32,\n          backgroundColor: '#e6ebf2',\n          justifyContent: 'center',\n          alignItems: 'center',\n          // When pressed, switch to inset shadows so it looks sunken.\n          boxShadow: pressed\n            ? 'inset 6 6 12 0 #b8c0cc, inset -6 -6 12 0 #ffffff'\n            : '8 8 16 0 #b8c0cc, -8 -8 16 0 #ffffff',\n        })}>\n        <Text style={{ fontSize: 40, color: '#33415c' }}>▶<\/Text>\n      <\/Pressable>\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "glow",
+ "cat": "design",
+ "en": "Glow",
+ "ko": "Glow",
+ "ios": "Glow",
+ "android": "Glow",
+ "diff": "The same boxShadow code works on both.",
+ "desc": "Colored light spreading around an element.",
+ "use": "Primary buttons on dark screens, games, selection highlights",
+ "note": "It shows best on dark backgrounds. Do not rely on glow alone to show selection.",
+ "web": "",
+ "cheat": [
+  [
+   "boxShadow: \"0 0 24 4 색\"",
+   "Blur with no offset"
+  ],
+  [
+   "textShadowRadius",
+   "Text glow"
+  ]
+ ],
+ "kw": "Glow Glow Glow glow neon 네온 발광",
+ "terms": [
+  [
+   "Android name",
+   "Glow"
+  ],
+  [
+   "iPhone name",
+   "Glow"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Glow Android\"><div class=\"pad center dk\"><div class=\"glow fxt\">ON<\/div><button type=\"button\" class=\"btn fxgo\">Toggle<\/button><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Glow iPhone\"><div class=\"pad center dk\"><div class=\"glow fxt\">ON<\/div><button type=\"button\" class=\"btn fxgo\">Toggle<\/button><\/div><\/div><\/figure><\/div>",
+ "code": "import { useState } from 'react';\nimport { Button, Text, View } from 'react-native';\n\nexport default function App() {\n  const [on, setOn] = useState(true);\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 48, backgroundColor: '#0e1a30' }}>\n      {/* With zero offset the light spreads evenly. */}\n      <View style={{ paddingHorizontal: 40, paddingVertical: 16, borderRadius: 999, borderWidth: 2, borderColor: '#8fd8a8', boxShadow: on ? '0 0 24 4 #8fd8a8' : 'none' }}>\n        <Text style={{ color: '#8fd8a8', fontSize: 24, textShadowColor: '#8fd8a8', textShadowRadius: on ? 12 : 0 }}>ON<\/Text>\n      <\/View>\n      <Button title=\"Toggle\" onPress={() => setOn(!on)} />\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "scrim",
+ "cat": "design",
+ "en": "Scrim (Dim)",
+ "ko": "Scrim",
+ "ios": "Dimming View",
+ "android": "Scrim",
+ "diff": "Often called \"dimming\". System dialogs add it for you on both platforms.",
+ "desc": "A translucent dark layer pushes the background back and brings the front forward.",
+ "use": "Behind dialogs and sheets, under text on photos",
+ "note": "For text on photos, check 4.5:1 contrast even on the brightest photo.",
+ "web": "",
+ "cheat": [
+  [
+   "#00000080",
+   "50% black"
+  ],
+  [
+   "linear-gradient(transparent, …)",
+   "Darkens only the bottom"
+  ]
+ ],
+ "kw": "Scrim Scrim Dimming View scrim dim 딤 오버레이 overlay 배경 어둡게",
+ "terms": [
+  [
+   "Android name",
+   "Scrim"
+  ],
+  [
+   "iPhone name",
+   "Dimming View"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Scrim (Dim) Android\"><div class=\"pad center\"><div class=\"scrim fxt\"><span>🏖️<\/span><b>Summer trip<\/b><\/div><button type=\"button\" class=\"btn fxgo\">Toggle scrim<\/button><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Scrim (Dim) iPhone\"><div class=\"pad center\"><div class=\"scrim fxt\"><span>🏖️<\/span><b>Summer trip<\/b><\/div><button type=\"button\" class=\"btn fxgo\">Toggle scrim<\/button><\/div><\/div><\/figure><\/div>",
+ "code": "import { useState } from 'react';\nimport { Button, Text, View } from 'react-native';\n\nexport default function App() {\n  const [on, setOn] = useState(true);\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', padding: 24, gap: 16 }}>\n      <View\n        style={{\n          height: 240,\n          borderRadius: 16,\n          justifyContent: 'flex-end',\n          padding: 16,\n          backgroundColor: '#bfe3ff',\n          // Darken only the bottom, where the text sits.\n          backgroundImage: on ? 'linear-gradient(180deg, transparent 40%, #000000cc)' : 'none',\n        }}>\n        <Text style={{ color: '#fff', fontSize: 24, fontWeight: '800' }}>Summer trip<\/Text>\n      <\/View>\n      <Button title=\"Toggle scrim\" onPress={() => setOn(!on)} />\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "squircle",
+ "cat": "design",
+ "en": "Squircle (borderCurve)",
+ "ko": "Squircle",
+ "ios": "Continuous Corner",
+ "android": "Rounded Corner",
+ "diff": "borderCurve: \"continuous\" applies only on iPhone; Android shows regular rounded corners.",
+ "desc": "A corner that eases more smoothly from straight edge to curve, like an iPhone app icon.",
+ "use": "Icon-style buttons, large cards",
+ "note": "The corner smoothing value from Figma cannot be copied over exactly.",
+ "web": "",
+ "cheat": [
+  [
+   "borderCurve: 'continuous'",
+   "Smooth curve (iPhone)"
+  ],
+  [
+   "borderCurve: 'circular'",
+   "Plain arc (default)"
+  ],
+  [
+   "borderRadius",
+   "Radius"
+  ]
+ ],
+ "kw": "Squircle Rounded Corner Continuous Corner squircle superellipse corner smoothing 모서리",
+ "terms": [
+  [
+   "Android name",
+   "Rounded Corner"
+  ],
+  [
+   "iPhone name",
+   "Continuous Corner"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Squircle (borderCurve) Android\"><div class=\"pad center\"><div class=\"sq fxt\"><\/div><button type=\"button\" class=\"btn fxgo\">Compare<\/button><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Squircle (borderCurve) iPhone\"><div class=\"pad center\"><div class=\"sq fxt\"><\/div><button type=\"button\" class=\"btn fxgo\">Compare<\/button><\/div><\/div><\/figure><\/div>",
+ "code": "import { Text, View, ViewStyle } from 'react-native';\n\nexport default function App() {\n  const box: ViewStyle = { width: 140, height: 140, borderRadius: 36, backgroundColor: '#1d4ed8' };\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 16 }}>\n      <View style={box} />\n      <Text>circular<\/Text>\n      {/* The difference shows only on iPhone. */}\n      <View style={[box, { borderCurve: 'continuous' }]} />\n      <Text>continuous<\/Text>\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "bento-grid",
+ "cat": "design",
+ "en": "Bento Grid",
+ "ko": "Bento grid",
+ "ios": "(—) Grid Layout",
+ "android": "(—) Grid Layout",
+ "diff": "A layout style, not a system component.",
+ "desc": "Cards of different sizes fitted together like a bento box.",
+ "use": "Home summaries, stats dashboards, feature showcases",
+ "note": "Check that the screen reader order matches the visual order.",
+ "web": "",
+ "cheat": [
+  [
+   "flexDirection: \"row\"",
+   "Split horizontally"
+  ],
+  [
+   "flex: 2 / flex: 1",
+   "Size ratio"
+  ],
+  [
+   "gap",
+   "Space between cells"
+  ]
+ ],
+ "kw": "Bento grid (—) Grid Layout (—) Grid Layout bento grid 벤토 대시보드 격자 카드",
+ "terms": [
+  [
+   "Android name",
+   "(—) Grid Layout"
+  ],
+  [
+   "iPhone name",
+   "(—) Grid Layout"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Bento Grid Android\"><div class=\"pad center\"><div class=\"bento\"><i>📈<\/i><i>🔔<\/i><i>🎁<\/i><i>⭐<\/i><\/div><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Bento Grid iPhone\"><div class=\"pad center\"><div class=\"bento\"><i>📈<\/i><i>🔔<\/i><i>🎁<\/i><i>⭐<\/i><\/div><\/div><\/div><\/figure><\/div>",
+ "code": "import { Text, View } from 'react-native';\n\nfunction Cell({ icon, flex = 1 }: { icon: string; flex?: number }) {\n  return (\n    <View style={{ flex, borderRadius: 20, backgroundColor: '#e0edf7', justifyContent: 'center', alignItems: 'center' }}>\n      <Text style={{ fontSize: 36 }}>{icon}<\/Text>\n    <\/View>\n  );\n}\n\nexport default function App() {\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', padding: 16 }}>\n      <View style={{ height: 360, gap: 12 }}>\n        {/* The first row has one large and one small cell. */}\n        <View style={{ flex: 2, flexDirection: 'row', gap: 12 }}>\n          <Cell icon=\"📈\" flex={2} />\n          <Cell icon=\"🔔\" />\n        <\/View>\n        <View style={{ flex: 1, flexDirection: 'row', gap: 12 }}>\n          <Cell icon=\"🎁\" />\n          <Cell icon=\"⭐\" flex={2} />\n        <\/View>\n      <\/View>\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "collapsing-header",
+ "cat": "design",
+ "en": "Collapsing Header",
+ "ko": "Collapsing large title",
+ "ios": "Large Title",
+ "android": "Collapsing Top App Bar",
+ "diff": "iPhone calls it Large Title; Android calls it a collapsing top app bar.",
+ "desc": "The title starts large and shrinks into the top bar as you scroll.",
+ "use": "Settings, inboxes, top-level lists",
+ "note": "With a native stack, iPhone can turn on large titles with just an option.",
+ "web": "sticky-header",
+ "cheat": [
+  [
+   "interpolate()",
+   "Maps scroll to height and size"
+  ],
+  [
+   "extrapolate: 'clamp'",
+   "Stops at the limits"
+  ]
+ ],
+ "kw": "Collapsing large title Collapsing Top App Bar Large Title large title collapsing toolbar 큰 제목 헤더 sticky",
+ "terms": [
+  [
+   "Android name",
+   "Collapsing Top App Bar"
+  ],
+  [
+   "iPhone name",
+   "Large Title"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Collapsing Header Android\"><div class=\"scroll lt\"><h4 class=\"ltitle\">Settings<\/h4><p class=\"row\">Item 1<\/p><p class=\"row\">Item 2<\/p><p class=\"row\">Item 3<\/p><p class=\"row\">Item 4<\/p><p class=\"row\">Item 5<\/p><p class=\"row\">Item 6<\/p><p class=\"row\">Item 7<\/p><p class=\"row\">Item 8<\/p><p class=\"row\">Item 9<\/p><p class=\"row\">Item 10<\/p><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Collapsing Header iPhone\"><div class=\"scroll lt\"><h4 class=\"ltitle\">Settings<\/h4><p class=\"row\">Item 1<\/p><p class=\"row\">Item 2<\/p><p class=\"row\">Item 3<\/p><p class=\"row\">Item 4<\/p><p class=\"row\">Item 5<\/p><p class=\"row\">Item 6<\/p><p class=\"row\">Item 7<\/p><p class=\"row\">Item 8<\/p><p class=\"row\">Item 9<\/p><p class=\"row\">Item 10<\/p><\/div><\/div><\/figure><\/div>",
+ "code": "import { useState } from 'react';\nimport { Animated, ScrollView, Text, View } from 'react-native';\n\nexport default function App() {\n  const [y] = useState(() => new Animated.Value(0));\n  // Height and text shrink over the first 60 of scrolling.\n  const height = y.interpolate({ inputRange: [0, 60], outputRange: [120, 60], extrapolate: 'clamp' });\n  const fontSize = y.interpolate({ inputRange: [0, 60], outputRange: [36, 18], extrapolate: 'clamp' });\n  return (\n    <View style={{ flex: 1 }}>\n      <Animated.View style={{ height, justifyContent: 'flex-end', padding: 16, backgroundColor: '#e0edf7' }}>\n        <Animated.Text style={{ fontSize, fontWeight: '800' }}>Settings<\/Animated.Text>\n      <\/Animated.View>\n      <ScrollView scrollEventThrottle={16} onScroll={Animated.event([{ nativeEvent: { contentOffset: { y } } }], { useNativeDriver: false })}>\n        {Array.from({ length: 20 }, (_, i) => (\n          <Text key={i} style={{ padding: 16 }}>Item {i + 1}<\/Text>\n        ))}\n      <\/ScrollView>\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "coach-mark",
+ "cat": "design",
+ "en": "Coach Mark",
+ "ko": "Coach mark",
+ "ios": "Tip (TipKit)",
+ "android": "Feature Discovery",
+ "diff": "iPhone has TipKit built in, but in React Native you usually build your own.",
+ "desc": "Dims the screen except one spot and explains how to use it.",
+ "use": "First-run guidance, new feature intros",
+ "note": "Show one at a time, make it skippable, and do not show it again once seen.",
+ "web": "tooltip-direction",
+ "cheat": [
+  [
+   "boxShadow: \"0 0 0 999 색\"",
+   "Dims everything except one spot"
+  ],
+  [
+   "position: \"absolute\"",
+   "Places the bubble"
+  ]
+ ],
+ "kw": "Coach mark Feature Discovery Tip (TipKit) coach mark spotlight tooltip onboarding 온보딩 툴팁 스포트라이트",
+ "terms": [
+  [
+   "Android name",
+   "Feature Discovery"
+  ],
+  [
+   "iPhone name",
+   "Tip (TipKit)"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Coach Mark Android\"><div class=\"pad center coachpad\"><div class=\"coach fxt on\"><i>＋<\/i><span>Write a new post here<\/span><\/div><button type=\"button\" class=\"btn fxgo\">Show or close<\/button><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Coach Mark iPhone\"><div class=\"pad center coachpad\"><div class=\"coach fxt on\"><i>＋<\/i><span>Write a new post here<\/span><\/div><button type=\"button\" class=\"btn fxgo\">Show or close<\/button><\/div><\/div><\/figure><\/div>",
+ "code": "import { useState } from 'react';\nimport { Pressable, Text, View } from 'react-native';\n\nexport default function App() {\n  const [guide, setGuide] = useState(true);\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', overflow: 'hidden' }}>\n      <Pressable\n        onPress={() => setGuide(!guide)}\n        accessibilityRole=\"button\"\n        accessibilityLabel=\"New post\"\n        style={{\n          width: 64,\n          height: 64,\n          borderRadius: 32,\n          backgroundColor: '#1d4ed8',\n          justifyContent: 'center',\n          alignItems: 'center',\n          // A very wide shadow spread dims the rest of the screen.\n          boxShadow: guide ? '0 0 0 1000 #000000b0' : 'none',\n        }}>\n        <Text style={{ color: '#fff', fontSize: 32 }}>＋<\/Text>\n      <\/Pressable>\n      {guide && (\n        <Text style={{ position: 'absolute', top: '62%', backgroundColor: '#fff', padding: 12, borderRadius: 12 }}>Write a new post here<\/Text>\n      )}\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "design-tokens",
+ "cat": "design",
+ "en": "Design Tokens",
+ "ko": "Design tokens",
+ "ios": "Semantic Colors · Text Styles",
+ "android": "Material Theme Tokens",
+ "diff": "Android calls them Material tokens; iPhone applies the same idea with semantic colors and text styles.",
+ "desc": "Names for values such as colors, spacing, and corners, managed in one place.",
+ "use": "The shared contract between design and code, theming",
+ "note": "Name by role (\"primary\", not \"blue\") so names still fit after a theme change.",
+ "web": "",
+ "cheat": [
+  [
+   "const tokens = { … }",
+   "Values in one place"
+  ],
+  [
+   "tokens.color.primary",
+   "Use by name"
+  ],
+  [
+   "useColorScheme()",
+   "Pick by light or dark"
+  ]
+ ],
+ "kw": "Design tokens Material Theme Tokens Semantic Colors · Text Styles design token theme 테마 색상 변수 spacing",
+ "terms": [
+  [
+   "Android name",
+   "Material Theme Tokens"
+  ],
+  [
+   "iPhone name",
+   "Semantic Colors · Text Styles"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Design Tokens Android\"><div class=\"pad center\"><div class=\"tok fxt\"><b>Primary button<\/b><small>color.primary<\/small><\/div><button type=\"button\" class=\"btn fxgo\">Change theme<\/button><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Design Tokens iPhone\"><div class=\"pad center\"><div class=\"tok fxt\"><b>Primary button<\/b><small>color.primary<\/small><\/div><button type=\"button\" class=\"btn fxgo\">Change theme<\/button><\/div><\/div><\/figure><\/div>",
+ "code": "import { Text, useColorScheme, View } from 'react-native';\n\n// Use the same names as the designer.\nconst tokens = {\n  space: { s: 8, m: 16 },\n  radius: { m: 12 },\n  color: {\n    light: { bg: '#ffffff', primary: '#ab2330', onPrimary: '#ffffff' },\n    dark: { bg: '#0e1a30', primary: '#ffb454', onPrimary: '#2c1700' },\n  },\n};\n\nexport default function App() {\n  const color = tokens.color[useColorScheme() === 'dark' ? 'dark' : 'light'];\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', padding: tokens.space.m, backgroundColor: color.bg }}>\n      <View style={{ backgroundColor: color.primary, borderRadius: tokens.radius.m, padding: tokens.space.m, alignItems: 'center' }}>\n        <Text style={{ color: color.onPrimary, fontWeight: '700' }}>Primary button<\/Text>\n      <\/View>\n    <\/View>\n  );\n}"
+},
+ {
   "id": "new-architecture",
   "cat": "latest",
   "en": "New Architecture",
@@ -4173,6 +4670,9 @@ function initPhone(p) {
     card.addEventListener('pointerup', drop);
     card.addEventListener('pointercancel', drop);
   }
+  // Collapsing title: shrink the title once the list is scrolled.
+  var lt = $('.lt');
+  if (lt) lt.addEventListener('scroll', function () { $('.ltitle').classList.toggle('small', lt.scrollTop > 30); });
   var plx = $('.plx');
   if (plx) plx.addEventListener('scroll', function () { $('.fx-hero').style.transform = 'translateY(' + plx.scrollTop / 2 + 'px)'; });
   // 진행 막대는 10%씩 늘리고, 상자 늘이기는 누를 때마다 바꿉니다.
@@ -4185,7 +4685,7 @@ function initPhone(p) {
   });
 }
 /* ───────── Page assembly and search ───────── */
-const CATS={"layout": "Screen structure", "content": "Text and media", "list": "Lists", "input": "Inputs and buttons", "nav": "Navigation and overlays", "state": "Status and feedback", "fx": "Screen Effects", "fun": "Fun Effects", "latest": "Latest terms"};
+const CATS={"layout": "Screen structure", "content": "Text and media", "list": "Lists", "input": "Inputs and buttons", "nav": "Navigation and overlays", "state": "Status and feedback", "fx": "Screen Effects", "fun": "Fun Effects", "design": "Designer Terms", "latest": "Latest terms"};
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -4285,6 +4785,7 @@ records.forEach(r=>spy.observe(r.art));
 
 /* Revision history: newest at the top. Add one line each time the page is changed (date as YYYY-MM-DD) */
 const HISTORY=[
+  ['2026-12-17',"Added a Designer Terms category with 12 terms (easing, stagger, neumorphism, scrim, bento grid, and more; 106 terms in 10 categories)"],
   ['2026-12-17',"Added a Fun Effects category with 12 terms (confetti, double-tap like, card flip, and more; 94 terms in 9 categories)"],
   ['2026-12-17',"Added a Screen Effects category with 12 terms (shadow, gradient, blur, fade, screen transitions, and more; 82 terms in 8 categories)"],
   ['2026-12-17',"Expanded to 50 common terms and added 20 latest terms (70 in total, 7 categories)"],

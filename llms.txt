@@ -31,7 +31,7 @@
 - [리스 개요](https://itsolvers.co.kr/insights/lease-overview): K-IFRS 제1116호 기준 리스의 정의, 분류, 종류
 - [리스 용어 정리](https://itsolvers.co.kr/insights/lease-terms): 잔존가치, 내재이자율, 리스료, 규정손해금 등 실무 용어
 - [리스 수익 인식 가이드](https://itsolvers.co.kr/insights/lease-revenue-recognition-guide): 금융리스·운용리스 수익 인식과 분개를 36개월 예시로 비교
-- [React Native UI 용어 사전](https://itsolvers.co.kr/insights/react-native-ui-glossary): 자주 쓰는 용어 50개, 화면·재미 효과 24개, 최신 용어 20개를 Android·iPhone 명칭으로 비교, 미리보기와 코드 제공
+- [React Native UI 용어 사전](https://itsolvers.co.kr/insights/react-native-ui-glossary): 자주 쓰는 용어 50개, 화면·재미 효과 24개, 디자이너 용어 12개, 최신 용어 20개를 Android·iPhone 명칭으로 비교, 미리보기와 코드 제공
 - [웹 UI 용어 사전](https://itsolvers.co.kr/insights/web-ui-glossary): UI 용어 105개를 한글·영어로 정리하고 직접 눌러 보는 예시와 코드 제공
 
 ## English pages
@@ -39,7 +39,7 @@
 - [SoundStaff – Turn MIDI and Audio into Sheet Music](https://itsolvers.co.kr/en/insights/soundstaff): free web app that turns MIDI files or audio into sheet music (PDF) and MusicXML; files are processed only in the browser with percussion staves and per-instrument parts; MusicXML can be edited in a notation program
 - [PaperKeeper (coming soon)](https://itsolvers.co.kr/en/insights/paperkeeper): Android app that scans books, scores, and papers into PDFs with text search and handwritten notes
 - [Lease Revenue Recognition Guide](https://itsolvers.co.kr/en/insights/lease-revenue-recognition-guide): finance lease vs. operating lease revenue recognition and journal entries
-- [React Native UI Glossary](https://itsolvers.co.kr/en/insights/react-native-ui-glossary): 50 common, 24 effect, and 20 latest terms, compared by Android and iPhone names, with previews and code
+- [React Native UI Glossary](https://itsolvers.co.kr/en/insights/react-native-ui-glossary): 50 common, 24 effect, 12 designer, and 20 latest terms, compared by Android and iPhone names, with previews and code
 - [Web UI Glossary](https://itsolvers.co.kr/en/insights/web-ui-glossary): 105 web UI terms with interactive examples and code
 
 ## Optional
