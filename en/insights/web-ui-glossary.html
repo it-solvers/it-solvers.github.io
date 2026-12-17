@@ -1074,7 +1074,7 @@ html.dark-mode .item{box-shadow:0 0 0 1px rgba(255,255,255,.04)}
     <h1>Web UI Glossary</h1>
     <p class="lead">Each term gets one card with a key-syntax table, a live example you can click, and code you can copy. Use the search box above whenever you need to find something, in Korean or English.</p>
     <p class="purpose"><b>This page is a glossary for reference while developing.</b> The small examples are for understanding the names, looks, and working principles of screen elements. Adjust them to your needs, and run accessibility checks and device testing before using them in a real service.</p>
-    <p class="purpose"><a href="react-native-ui-glossary">See the React Native (iPhone and Android) UI Glossary →</a></p>
+    <p class="purpose"><a href="react-native-ui-glossary">See the React Native (Android and iPhone) UI Glossary →</a></p>
     <details class="gloss hist-box">
       <summary>Revision history</summary>
       <ol class="hist" id="hist"></ol>
@@ -9201,7 +9201,7 @@ function fill(r){
     '<details class="code"><summary>Save the code</summary><p class="code-how"><b>How to use</b> Press the <b>Save as file</b> button below and a file named <code>'+esc(it.id)+'.html</code> is saved. Double-click the saved file and it opens in your browser exactly like the example above. The code below is the content of that file, and you can also copy and paste it.<div class="save-row"><button class="save-file" type="button">💾 Save '+esc(it.id)+'.html as a file</button><span class="save-st" role="status"></span></div><div class="code-wrap"><button class="copy" type="button">Copy</button><pre><code></code></pre></div></details>';
   art.querySelector('details.code').addEventListener('toggle',function(){if(this.open){const c=this.querySelector('pre code');if(!c.textContent)c.textContent=getCode(it)}});
   wire(art,it);
-  if(RN[it.id])$('.info',art).insertAdjacentHTML('beforeend','<p><a href="react-native-ui-glossary#'+RN[it.id]+'">In React Native? (iPhone vs. Android) →</a></p>');
+  if(RN[it.id])$('.info',art).insertAdjacentHTML('beforeend','<p><a href="react-native-ui-glossary#'+RN[it.id]+'">In React Native? (Android vs. iPhone) →</a></p>');
   try{if(it.init)it.init($('.stage',art))}catch(err){console.error(it.id,err)}
 }
 ITEMS.forEach((it,idx)=>{

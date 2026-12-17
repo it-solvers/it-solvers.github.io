@@ -48,7 +48,7 @@
   <meta property="og:image" content="https://itsolvers.co.kr/images/og/react-native-ui-glossary.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="React Native UI 용어 사전">
+  <meta property="og:image:alt" content="React Native UI 용어 사전: Android vs iPhone">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="React Native UI 용어 사전 | 안드로이드·아이폰 용어 비교">
   <meta name="twitter:description" content="React Native 화면 용어 20개를 iPhone 명칭과 Android 명칭으로 비교하고, 눌러 보는 미리보기와 복사해서 쓰는 코드로 정리했습니다.">
@@ -426,7 +426,7 @@ html.dark-mode .item{box-shadow:0 0 0 1px rgba(255,255,255,.04)}
   <header class="top">
     <p class="eyebrow" id="meta"></p>
     <h1>React Native UI 용어 사전</h1>
-    <p class="lead">용어마다 iPhone·Android 명칭 비교, 핵심 문법 표, 눌러 볼 수 있는 미리보기, 복사해서 쓰는 코드를 한 카드에 담았습니다.</p>
+    <p class="lead">용어마다 Android·iPhone 명칭 비교, 핵심 문법 표, 눌러 볼 수 있는 미리보기, 복사해서 쓰는 코드를 한 카드에 담았습니다.</p>
     <p class="purpose"><b>이 페이지는 개발할 때 참조하기 위한 용어 사전입니다.</b> 미리보기는 모양 차이를 보여 주려고 웹으로 흉내 낸 것이라 실제 기기와 다를 수 있습니다. 코드는 React Native 0.89 기준으로 타입 검사만 했으니 실제 기기에서 확인한 뒤 쓰세요.</p>
     <p class="purpose"><a href="web-ui-glossary">웹 UI 용어 사전 (105개) 보기 →</a></p>
     <details class="gloss hist-box">
@@ -434,14 +434,14 @@ html.dark-mode .item{box-shadow:0 0 0 1px rgba(255,255,255,.04)}
       <ol class="hist" id="hist"></ol>
     </details>
     <details class="gloss">
-      <summary>iPhone · Android 용어 비교표</summary>
-      <div class="cmp-wrap"><table class="cmp"><thead><tr><th>React Native</th><th>iPhone</th><th>Android</th></tr></thead><tbody><tr><td><a href="#safe-area">SafeAreaView</a></td><td>Safe Area</td><td>Window Insets (Edge-to-edge)</td></tr><tr><td><a href="#scrollview">ScrollView</a></td><td>Scroll View</td><td>ScrollView</td></tr><tr><td><a href="#flatlist">FlatList</a></td><td>List · Table View</td><td>RecyclerView · LazyColumn</td></tr><tr><td><a href="#section-list">SectionList</a></td><td>Section Header</td><td>Sticky Header</td></tr><tr><td><a href="#pull-to-refresh">RefreshControl</a></td><td>Refresh Control</td><td>Pull to Refresh</td></tr><tr><td><a href="#empty-state">ListEmptyComponent</a></td><td>Content Unavailable View</td><td>Empty State</td></tr><tr><td><a href="#swipe-actions">ReanimatedSwipeable</a></td><td>Swipe Actions</td><td>Swipe to Dismiss</td></tr><tr><td><a href="#pressable">Pressable</a></td><td>Button (Highlight)</td><td>Button (Ripple)</td></tr><tr><td><a href="#keyboard-avoiding">TextInput · KeyboardAvoidingView</a></td><td>Text Field · Keyboard</td><td>Text Field · IME (Soft Keyboard)</td></tr><tr><td><a href="#switch">Switch · useColorScheme</a></td><td>Toggle (Switch)</td><td>Switch</td></tr><tr><td><a href="#segmented-control">Segmented Control</a></td><td>Segmented Control</td><td>Segmented Button</td></tr><tr><td><a href="#fab">FAB (Floating Action Button)</a></td><td>Toolbar Button (+)</td><td>Floating Action Button</td></tr><tr><td><a href="#modal">Modal</a></td><td>Alert</td><td>Dialog</td></tr><tr><td><a href="#bottom-sheet">Bottom Sheet</a></td><td>Sheet</td><td>Bottom Sheet</td></tr><tr><td><a href="#bottom-tab">Bottom Tab Navigator</a></td><td>Tab Bar</td><td>Navigation Bar</td></tr><tr><td><a href="#stack">Stack Navigator</a></td><td>Navigation Bar</td><td>Top App Bar</td></tr><tr><td><a href="#drawer">Drawer Navigator</a></td><td>Sidebar</td><td>Navigation Drawer</td></tr><tr><td><a href="#activity-indicator">ActivityIndicator</a></td><td>Activity Indicator</td><td>Circular Progress Indicator</td></tr><tr><td><a href="#toast">Toast (Animated)</a></td><td>(기본 부품 없음) Banner</td><td>Toast · Snackbar</td></tr><tr><td><a href="#skeleton">Skeleton (Animated)</a></td><td>Placeholder (Redacted)</td><td>Placeholder · Shimmer</td></tr></tbody></table></div>
+      <summary>Android · iPhone 용어 비교표</summary>
+      <div class="cmp-wrap"><table class="cmp"><thead><tr><th>React Native</th><th>Android</th><th>iPhone</th></tr></thead><tbody><tr><td><a href="#safe-area">SafeAreaView</a></td><td>Window Insets (Edge-to-edge)</td><td>Safe Area</td></tr><tr><td><a href="#scrollview">ScrollView</a></td><td>ScrollView</td><td>Scroll View</td></tr><tr><td><a href="#flatlist">FlatList</a></td><td>RecyclerView · LazyColumn</td><td>List · Table View</td></tr><tr><td><a href="#section-list">SectionList</a></td><td>Sticky Header</td><td>Section Header</td></tr><tr><td><a href="#pull-to-refresh">RefreshControl</a></td><td>Pull to Refresh</td><td>Refresh Control</td></tr><tr><td><a href="#empty-state">ListEmptyComponent</a></td><td>Empty State</td><td>Content Unavailable View</td></tr><tr><td><a href="#swipe-actions">ReanimatedSwipeable</a></td><td>Swipe to Dismiss</td><td>Swipe Actions</td></tr><tr><td><a href="#pressable">Pressable</a></td><td>Button (Ripple)</td><td>Button (Highlight)</td></tr><tr><td><a href="#keyboard-avoiding">TextInput · KeyboardAvoidingView</a></td><td>Text Field · IME (Soft Keyboard)</td><td>Text Field · Keyboard</td></tr><tr><td><a href="#switch">Switch · useColorScheme</a></td><td>Switch</td><td>Toggle (Switch)</td></tr><tr><td><a href="#segmented-control">Segmented Control</a></td><td>Segmented Button</td><td>Segmented Control</td></tr><tr><td><a href="#fab">FAB (Floating Action Button)</a></td><td>Floating Action Button</td><td>Toolbar Button (+)</td></tr><tr><td><a href="#modal">Modal</a></td><td>Dialog</td><td>Alert</td></tr><tr><td><a href="#bottom-sheet">Bottom Sheet</a></td><td>Bottom Sheet</td><td>Sheet</td></tr><tr><td><a href="#bottom-tab">Bottom Tab Navigator</a></td><td>Navigation Bar</td><td>Tab Bar</td></tr><tr><td><a href="#stack">Stack Navigator</a></td><td>Top App Bar</td><td>Navigation Bar</td></tr><tr><td><a href="#drawer">Drawer Navigator</a></td><td>Navigation Drawer</td><td>Sidebar</td></tr><tr><td><a href="#activity-indicator">ActivityIndicator</a></td><td>Circular Progress Indicator</td><td>Activity Indicator</td></tr><tr><td><a href="#toast">Toast (Animated)</a></td><td>Toast · Snackbar</td><td>(기본 부품 없음) Banner</td></tr><tr><td><a href="#skeleton">Skeleton (Animated)</a></td><td>Placeholder · Shimmer</td><td>Placeholder (Redacted)</td></tr></tbody></table></div>
     </details>
     <details class="gloss">
       <summary>공통 용어 보기</summary>
       <dl>
         <dt>UI</dt><dd>User Interface, 사용자가 눈으로 보고 누르는 화면 구성</dd>
-        <dt>React Native</dt><dd>자바스크립트·타입스크립트로 iPhone과 Android 앱을 함께 만드는 도구</dd>
+        <dt>React Native</dt><dd>자바스크립트·타입스크립트로 Android와 iPhone 앱을 함께 만드는 도구</dd>
         <dt>TSX</dt><dd>TypeScript와 화면 태그를 함께 쓰는 파일 형식</dd>
         <dt>Expo</dt><dd>React Native 앱을 쉽게 시작하게 해 주는 도구 모음</dd>
       </dl>
@@ -470,7 +470,7 @@ const ITEMS=[
   "ko": "안전 영역",
   "ios": "Safe Area",
   "android": "Window Insets (Edge-to-edge)",
-  "diff": "iPhone은 다이내믹 아일랜드와 홈 표시줄을, Android는 상태 표시줄·내비게이션 바·카메라 구멍을 피합니다. Android 15를 대상으로 하는 앱은 화면 끝까지 그리는 방식이 기본이라 여백 처리가 꼭 필요합니다.",
+  "diff": "Android는 상태 표시줄·내비게이션 바·카메라 구멍을, iPhone은 다이내믹 아일랜드와 홈 표시줄을 피합니다. Android 15를 대상으로 하는 앱은 화면 끝까지 그리는 방식이 기본이라 여백 처리가 꼭 필요합니다.",
   "desc": "노치, 다이내믹 아일랜드, 홈 표시줄에 화면 내용이 가려지지 않도록 안쪽 여백을 주는 영역입니다.",
   "use": "거의 모든 화면의 가장 바깥 상자",
   "note": "react-native 에 들어 있는 SafeAreaView 는 사용 중단 예정이라, react-native-safe-area-context 패키지를 씁니다.",
@@ -489,18 +489,18 @@ const ITEMS=[
     "여백을 줄 방향을 고름"
    ]
   ],
-  "kw": "안전 영역 Safe Area Window Insets (Edge-to-edge)",
+  "kw": "안전 영역 Window Insets (Edge-to-edge) Safe Area",
   "terms": [
-   [
-    "iPhone 명칭",
-    "Safe Area"
-   ],
    [
     "Android 명칭",
     "Window Insets (Edge-to-edge)"
+   ],
+   [
+    "iPhone 명칭",
+    "Safe Area"
    ]
   ],
-  "demo": "<div class=\"phones\"><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"SafeAreaView iPhone\"><div class=\"notch\"><\/div><div class=\"pad sa\"><b>내 주문<\/b><p>점선 안이 안전 영역입니다.<\/p><\/div><div class=\"homebar\"><\/div><\/div><\/figure><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"SafeAreaView Android\"><div class=\"notch\"><\/div><div class=\"pad sa\"><b>내 주문<\/b><p>점선 안이 안전 영역입니다.<\/p><\/div><div class=\"homebar\"><\/div><\/div><\/figure><\/div>",
+  "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"SafeAreaView Android\"><div class=\"notch\"><\/div><div class=\"pad sa\"><b>내 주문<\/b><p>점선 안이 안전 영역입니다.<\/p><\/div><div class=\"homebar\"><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"SafeAreaView iPhone\"><div class=\"notch\"><\/div><div class=\"pad sa\"><b>내 주문<\/b><p>점선 안이 안전 영역입니다.<\/p><\/div><div class=\"homebar\"><\/div><\/div><\/figure><\/div>",
   "code": "import { Text } from 'react-native';\nimport { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';\n\nexport default function App() {\n  return (\n    // Provider 는 앱 맨 바깥에 한 번만 둡니다.\n    <SafeAreaProvider>\n      {/* flex: 1 은 남는 공간을 모두 채운다는 뜻입니다. */}\n      <SafeAreaView style={{ flex: 1, padding: 16 }}>\n        <Text>내 주문<\/Text>\n      <\/SafeAreaView>\n    <\/SafeAreaProvider>\n  );\n}"
  },
  {
@@ -510,7 +510,7 @@ const ITEMS=[
   "ko": "스크롤 화면",
   "ios": "Scroll View",
   "android": "ScrollView",
-  "diff": "iPhone은 끝에서 튕기는 효과, Android는 끝에서 늘어나는 효과가 나타납니다.",
+  "diff": "Android는 끝에서 늘어나는 효과, iPhone은 끝에서 튕기는 효과가 나타납니다.",
   "desc": "화면보다 긴 내용을 밀어서 볼 수 있게 해 주는 상자입니다. 안의 내용을 한 번에 모두 그립니다.",
   "use": "약관, 상세 설명, 짧은 입력 화면",
   "note": "항목이 많은 목록은 ScrollView 대신 FlatList 를 씁니다.",
@@ -529,18 +529,18 @@ const ITEMS=[
     "키보드가 열린 채 누르기"
    ]
   ],
-  "kw": "스크롤 화면 Scroll View ScrollView",
+  "kw": "스크롤 화면 ScrollView Scroll View",
   "terms": [
-   [
-    "iPhone 명칭",
-    "Scroll View"
-   ],
    [
     "Android 명칭",
     "ScrollView"
+   ],
+   [
+    "iPhone 명칭",
+    "Scroll View"
    ]
   ],
-  "demo": "<div class=\"phones\"><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"ScrollView iPhone\"><div class=\"scroll pad\"><b>이용 안내<\/b><p>위아래로 밀어 보세요.<\/p><p>1. 주문은 앱에서 합니다.<\/p><p>2. 결제 후 준비를 시작합니다.<\/p><p>3. 준비되면 알려 드립니다.<\/p><p>4. 매장에서 받아 가세요.<\/p><p>5. 영수증은 앱에 남습니다.<\/p><\/div><\/div><\/figure><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"ScrollView Android\"><div class=\"scroll pad\"><b>이용 안내<\/b><p>위아래로 밀어 보세요.<\/p><p>1. 주문은 앱에서 합니다.<\/p><p>2. 결제 후 준비를 시작합니다.<\/p><p>3. 준비되면 알려 드립니다.<\/p><p>4. 매장에서 받아 가세요.<\/p><p>5. 영수증은 앱에 남습니다.<\/p><\/div><\/div><\/figure><\/div>",
+  "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"ScrollView Android\"><div class=\"scroll pad\"><b>이용 안내<\/b><p>위아래로 밀어 보세요.<\/p><p>1. 주문은 앱에서 합니다.<\/p><p>2. 결제 후 준비를 시작합니다.<\/p><p>3. 준비되면 알려 드립니다.<\/p><p>4. 매장에서 받아 가세요.<\/p><p>5. 영수증은 앱에 남습니다.<\/p><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"ScrollView iPhone\"><div class=\"scroll pad\"><b>이용 안내<\/b><p>위아래로 밀어 보세요.<\/p><p>1. 주문은 앱에서 합니다.<\/p><p>2. 결제 후 준비를 시작합니다.<\/p><p>3. 준비되면 알려 드립니다.<\/p><p>4. 매장에서 받아 가세요.<\/p><p>5. 영수증은 앱에 남습니다.<\/p><\/div><\/div><\/figure><\/div>",
   "code": "import { ScrollView, Text } from 'react-native';\n\nexport default function App() {\n  return (\n    // contentContainerStyle 은 스크롤되는 안쪽 내용의 모양입니다.\n    <ScrollView contentContainerStyle={{ padding: 16, gap: 12 }}>\n      {Array.from({ length: 30 }, (_, i) => (\n        <Text key={i}>안내 문장 {i + 1}<\/Text>\n      ))}\n    <\/ScrollView>\n  );\n}"
  },
  {
@@ -573,18 +573,18 @@ const ITEMS=[
     "끝에 가까워지면 실행"
    ]
   ],
-  "kw": "긴 목록 List · Table View RecyclerView · LazyColumn",
+  "kw": "긴 목록 RecyclerView · LazyColumn List · Table View",
   "terms": [
-   [
-    "iPhone 명칭",
-    "List · Table View"
-   ],
    [
     "Android 명칭",
     "RecyclerView · LazyColumn"
+   ],
+   [
+    "iPhone 명칭",
+    "List · Table View"
    ]
   ],
-  "demo": "<div class=\"phones\"><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"FlatList iPhone\"><div class=\"scroll more\" data-label=\"상품\"><\/div><\/div><\/figure><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"FlatList Android\"><div class=\"scroll more\" data-label=\"상품\"><\/div><\/div><\/figure><\/div>",
+  "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"FlatList Android\"><div class=\"scroll more\" data-label=\"상품\"><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"FlatList iPhone\"><div class=\"scroll more\" data-label=\"상품\"><\/div><\/div><\/figure><\/div>",
   "code": "import { useState } from 'react';\nimport { FlatList, Text } from 'react-native';\n\n// 번호 start 부터 20개의 예시 데이터를 만듭니다.\nconst make = (start: number) =>\n  Array.from({ length: 20 }, (_, i) => ({ id: String(start + i), title: '상품 ' + (start + i) }));\n\nexport default function App() {\n  const [data, setData] = useState(make(1));\n  return (\n    <FlatList\n      data={data}\n      // 각 줄을 구별하는 고유한 값입니다.\n      keyExtractor={(item) => item.id}\n      renderItem={({ item }) => <Text style={{ padding: 16 }}>{item.title}<\/Text>}\n      // 끝에 가까워지면 20개를 더 붙입니다.\n      onEndReached={() => setData((d) => [...d, ...make(d.length + 1)])}\n      onEndReachedThreshold={0.5}\n    />\n  );\n}"
  },
  {
@@ -594,10 +594,10 @@ const ITEMS=[
   "ko": "구역 목록",
   "ios": "Section Header",
   "android": "Sticky Header",
-  "diff": "iPhone은 구역 제목이 기본으로 붙고, Android는 stickySectionHeadersEnabled를 켜야 붙습니다.",
+  "diff": "Android는 stickySectionHeadersEnabled를 켜야 구역 제목이 붙고, iPhone은 기본으로 붙습니다.",
   "desc": "목록을 구역으로 나누고 구역 제목을 스크롤하는 동안 위에 붙여 두는 목록입니다.",
   "use": "연락처, 날짜별 거래 내역, 설정 화면",
-  "note": "제목 고정은 iOS 에서 기본으로 켜져 있고 Android 는 stickySectionHeadersEnabled 를 지정해야 합니다.",
+  "note": "제목 고정을 Android 에서 쓰려면 stickySectionHeadersEnabled 를 지정해야 하고, iOS 는 기본으로 켜져 있습니다.",
   "web": "sticky-header",
   "cheat": [
    [
@@ -613,18 +613,18 @@ const ITEMS=[
     "제목을 위에 붙여 둠"
    ]
   ],
-  "kw": "구역 목록 Section Header Sticky Header",
+  "kw": "구역 목록 Sticky Header Section Header",
   "terms": [
-   [
-    "iPhone 명칭",
-    "Section Header"
-   ],
    [
     "Android 명칭",
     "Sticky Header"
+   ],
+   [
+    "iPhone 명칭",
+    "Section Header"
    ]
   ],
-  "demo": "<div class=\"phones\"><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"SectionList iPhone\"><div class=\"scroll\"><div class=\"sec\"><h5>12월 17일<\/h5><p>커피 4,500<\/p><p>점심 9,000<\/p><p>교통 1,500<\/p><\/div><div class=\"sec\"><h5>12월 16일<\/h5><p>서점 15,000<\/p><p>저녁 12,000<\/p><p>택시 8,200<\/p><\/div><div class=\"sec\"><h5>12월 15일<\/h5><p>마트 32,000<\/p><p>커피 4,500<\/p><p>영화 14,000<\/p><\/div><\/div><\/div><\/figure><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"SectionList Android\"><div class=\"scroll\"><div class=\"sec\"><h5>12월 17일<\/h5><p>커피 4,500<\/p><p>점심 9,000<\/p><p>교통 1,500<\/p><\/div><div class=\"sec\"><h5>12월 16일<\/h5><p>서점 15,000<\/p><p>저녁 12,000<\/p><p>택시 8,200<\/p><\/div><div class=\"sec\"><h5>12월 15일<\/h5><p>마트 32,000<\/p><p>커피 4,500<\/p><p>영화 14,000<\/p><\/div><\/div><\/div><\/figure><\/div>",
+  "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"SectionList Android\"><div class=\"scroll\"><div class=\"sec\"><h5>12월 17일<\/h5><p>커피 4,500<\/p><p>점심 9,000<\/p><p>교통 1,500<\/p><\/div><div class=\"sec\"><h5>12월 16일<\/h5><p>서점 15,000<\/p><p>저녁 12,000<\/p><p>택시 8,200<\/p><\/div><div class=\"sec\"><h5>12월 15일<\/h5><p>마트 32,000<\/p><p>커피 4,500<\/p><p>영화 14,000<\/p><\/div><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"SectionList iPhone\"><div class=\"scroll\"><div class=\"sec\"><h5>12월 17일<\/h5><p>커피 4,500<\/p><p>점심 9,000<\/p><p>교통 1,500<\/p><\/div><div class=\"sec\"><h5>12월 16일<\/h5><p>서점 15,000<\/p><p>저녁 12,000<\/p><p>택시 8,200<\/p><\/div><div class=\"sec\"><h5>12월 15일<\/h5><p>마트 32,000<\/p><p>커피 4,500<\/p><p>영화 14,000<\/p><\/div><\/div><\/div><\/figure><\/div>",
   "code": "import { SectionList, Text } from 'react-native';\n\nconst sections = [\n  { title: '12월 17일', data: ['커피', '점심', '교통'] },\n  { title: '12월 16일', data: ['서점', '저녁', '택시'] },\n];\n\nexport default function App() {\n  return (\n    <SectionList\n      sections={sections}\n      keyExtractor={(item, index) => item + index}\n      // 구역 제목 모양\n      renderSectionHeader={({ section }) => (\n        <Text style={{ padding: 8, backgroundColor: '#eee', fontWeight: '700' }}>{section.title}<\/Text>\n      )}\n      renderItem={({ item }) => <Text style={{ padding: 16 }}>{item}<\/Text>}\n      stickySectionHeadersEnabled\n    />\n  );\n}"
  },
  {
@@ -634,7 +634,7 @@ const ITEMS=[
   "ko": "당겨서 새로고침",
   "ios": "Refresh Control",
   "android": "Pull to Refresh",
-  "diff": "iPhone은 목록이 내려가며 위에 표시가 생기고, Android는 둥근 표시가 목록 위에 겹쳐 내려옵니다.",
+  "diff": "Android는 둥근 표시가 목록 위에 겹쳐 내려오고, iPhone은 목록이 내려가며 위에 표시가 생깁니다.",
   "desc": "목록 맨 위에서 아래로 당기면 새로 불러옵니다.",
   "use": "새 글, 새 알림이 생기는 목록",
   "note": "당기는 동작을 모르는 사람을 위해 다른 새로고침 방법도 두면 좋습니다. 웹 미리보기는 버튼으로 흉내 냅니다.",
@@ -653,18 +653,18 @@ const ITEMS=[
     "당겼을 때 실행"
    ]
   ],
-  "kw": "당겨서 새로고침 Refresh Control Pull to Refresh",
+  "kw": "당겨서 새로고침 Pull to Refresh Refresh Control",
   "terms": [
-   [
-    "iPhone 명칭",
-    "Refresh Control"
-   ],
    [
     "Android 명칭",
     "Pull to Refresh"
+   ],
+   [
+    "iPhone 명칭",
+    "Refresh Control"
    ]
   ],
-  "demo": "<div class=\"phones\"><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"RefreshControl iPhone\"><div class=\"pad\"><button type=\"button\" class=\"btn refresh\">↓ 당기기 흉내<\/button><div class=\"spin\" hidden><\/div><ul class=\"feed\" data-label=\"새 알림\"><li>알림 1<\/li><\/ul><\/div><\/div><\/figure><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"RefreshControl Android\"><div class=\"pad\"><button type=\"button\" class=\"btn refresh\">↓ 당기기 흉내<\/button><div class=\"spin\" hidden><\/div><ul class=\"feed\" data-label=\"새 알림\"><li>알림 1<\/li><\/ul><\/div><\/div><\/figure><\/div>",
+  "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"RefreshControl Android\"><div class=\"pad\"><button type=\"button\" class=\"btn refresh\">↓ 당기기 흉내<\/button><div class=\"spin\" hidden><\/div><ul class=\"feed\" data-label=\"새 알림\"><li>알림 1<\/li><\/ul><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"RefreshControl iPhone\"><div class=\"pad\"><button type=\"button\" class=\"btn refresh\">↓ 당기기 흉내<\/button><div class=\"spin\" hidden><\/div><ul class=\"feed\" data-label=\"새 알림\"><li>알림 1<\/li><\/ul><\/div><\/div><\/figure><\/div>",
   "code": "import { useState } from 'react';\nimport { FlatList, RefreshControl, Text } from 'react-native';\n\nexport default function App() {\n  const [items, setItems] = useState(['알림 1']);\n  const [refreshing, setRefreshing] = useState(false);\n  const refresh = () => {\n    setRefreshing(true);\n    setTimeout(() => {\n      // 새 항목을 맨 앞에 넣습니다.\n      setItems((list) => ['알림 ' + (list.length + 1), ...list]);\n      setRefreshing(false);\n    }, 1000);\n  };\n  return (\n    <FlatList\n      data={items}\n      keyExtractor={(item) => item}\n      renderItem={({ item }) => <Text style={{ padding: 16 }}>{item}<\/Text>}\n      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} />}\n    />\n  );\n}"
  },
  {
@@ -674,7 +674,7 @@ const ITEMS=[
   "ko": "빈 화면",
   "ios": "Content Unavailable View",
   "android": "Empty State",
-  "diff": "iPhone은 iOS 17부터 전용 화면(ContentUnavailableView)이 있고, Android는 Empty State라는 디자인 용어로 부릅니다.",
+  "diff": "Android는 Empty State라는 디자인 용어로 부르고, iPhone은 iOS 17부터 전용 화면(ContentUnavailableView)이 있습니다.",
   "desc": "목록에 아무것도 없을 때 이유와 다음에 할 일을 알려 줍니다.",
   "use": "첫 사용, 검색 결과 없음, 비운 장바구니",
   "note": "불러오는 중과 결과 없음을 구분해서 보여 줍니다.",
@@ -689,18 +689,18 @@ const ITEMS=[
     "빈 배열"
    ]
   ],
-  "kw": "빈 화면 Content Unavailable View Empty State",
+  "kw": "빈 화면 Empty State Content Unavailable View",
   "terms": [
-   [
-    "iPhone 명칭",
-    "Content Unavailable View"
-   ],
    [
     "Android 명칭",
     "Empty State"
+   ],
+   [
+    "iPhone 명칭",
+    "Content Unavailable View"
    ]
   ],
-  "demo": "<div class=\"phones\"><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"ListEmptyComponent iPhone\"><div class=\"pad center\"><p class=\"empty\">🛒<br>장바구니가 비었어요<\/p><button type=\"button\" class=\"btn fill\" data-item=\"식빵\">담기<\/button><\/div><\/div><\/figure><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"ListEmptyComponent Android\"><div class=\"pad center\"><p class=\"empty\">🛒<br>장바구니가 비었어요<\/p><button type=\"button\" class=\"btn fill\" data-item=\"식빵\">담기<\/button><\/div><\/div><\/figure><\/div>",
+  "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"ListEmptyComponent Android\"><div class=\"pad center\"><p class=\"empty\">🛒<br>장바구니가 비었어요<\/p><button type=\"button\" class=\"btn fill\" data-item=\"식빵\">담기<\/button><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"ListEmptyComponent iPhone\"><div class=\"pad center\"><p class=\"empty\">🛒<br>장바구니가 비었어요<\/p><button type=\"button\" class=\"btn fill\" data-item=\"식빵\">담기<\/button><\/div><\/div><\/figure><\/div>",
   "code": "import { useState } from 'react';\nimport { Button, FlatList, Text, View } from 'react-native';\n\nexport default function App() {\n  const [cart, setCart] = useState<string[]>([]);\n  return (\n    <FlatList\n      data={cart}\n      keyExtractor={(_, index) => String(index)}\n      renderItem={({ item }) => <Text style={{ padding: 16 }}>{item}<\/Text>}\n      // data 가 빈 배열일 때만 보입니다.\n      ListEmptyComponent={\n        <View style={{ alignItems: 'center', padding: 48, gap: 12 }}>\n          <Text>장바구니가 비었어요<\/Text>\n          <Button title=\"담기\" onPress={() => setCart(['식빵'])} />\n        <\/View>\n      }\n    />\n  );\n}"
  },
  {
@@ -710,7 +710,7 @@ const ITEMS=[
   "ko": "밀어서 삭제",
   "ios": "Swipe Actions",
   "android": "Swipe to Dismiss",
-  "diff": "iPhone은 밀면 버튼이 드러나는 방식, Android는 밀어서 바로 치우고 실행 취소를 보여 주는 방식이 흔합니다.",
+  "diff": "Android는 밀어서 바로 치우고 실행 취소를 보여 주는 방식, iPhone은 밀면 버튼이 드러나는 방식이 흔합니다.",
   "desc": "목록의 한 줄을 옆으로 밀면 삭제 같은 동작 버튼이 나옵니다.",
   "use": "메일, 알림, 할 일 목록",
   "note": "react-native-gesture-handler 와 react-native-reanimated 가 필요합니다. 밀기를 못 하는 사람을 위해 다른 삭제 방법도 둡니다.",
@@ -725,18 +725,18 @@ const ITEMS=[
     "제스처를 쓰는 앱의 바깥 상자"
    ]
   ],
-  "kw": "밀어서 삭제 Swipe Actions Swipe to Dismiss",
+  "kw": "밀어서 삭제 Swipe to Dismiss Swipe Actions",
   "terms": [
-   [
-    "iPhone 명칭",
-    "Swipe Actions"
-   ],
    [
     "Android 명칭",
     "Swipe to Dismiss"
+   ],
+   [
+    "iPhone 명칭",
+    "Swipe Actions"
    ]
   ],
-  "demo": "<div class=\"phones\"><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"ReanimatedSwipeable iPhone\"><div class=\"pad\"><div class=\"swipe\"><span>회의 자료 보내기<\/span><button type=\"button\" class=\"del\">삭제<\/button><\/div><button type=\"button\" class=\"btn slide\">← 밀기 흉내<\/button><\/div><\/div><\/figure><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"ReanimatedSwipeable Android\"><div class=\"pad\"><div class=\"swipe\"><span>회의 자료 보내기<\/span><button type=\"button\" class=\"del\">삭제<\/button><\/div><button type=\"button\" class=\"btn slide\">← 밀기 흉내<\/button><\/div><\/div><\/figure><\/div>",
+  "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"ReanimatedSwipeable Android\"><div class=\"pad\"><div class=\"swipe\"><span>회의 자료 보내기<\/span><button type=\"button\" class=\"del\">삭제<\/button><\/div><button type=\"button\" class=\"btn slide\">← 밀기 흉내<\/button><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"ReanimatedSwipeable iPhone\"><div class=\"pad\"><div class=\"swipe\"><span>회의 자료 보내기<\/span><button type=\"button\" class=\"del\">삭제<\/button><\/div><button type=\"button\" class=\"btn slide\">← 밀기 흉내<\/button><\/div><\/div><\/figure><\/div>",
   "code": "import { useState } from 'react';\nimport { Pressable, Text, View } from 'react-native';\nimport { GestureHandlerRootView } from 'react-native-gesture-handler';\nimport ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';\n\nexport default function App() {\n  const [visible, setVisible] = useState(true);\n  return (\n    // 제스처를 쓰는 앱은 맨 바깥을 이 컴포넌트로 감쌉니다.\n    <GestureHandlerRootView style={{ flex: 1, paddingTop: 80 }}>\n      {visible && (\n        <ReanimatedSwipeable\n          // 왼쪽으로 밀면 오른쪽에 나타나는 버튼\n          renderRightActions={() => (\n            <Pressable onPress={() => setVisible(false)} style={{ backgroundColor: '#ab2330', justifyContent: 'center', paddingHorizontal: 24 }}>\n              <Text style={{ color: '#fff' }}>삭제<\/Text>\n            <\/Pressable>\n          )}>\n          <View style={{ padding: 20, backgroundColor: '#fff' }}>\n            <Text>회의 자료 보내기<\/Text>\n          <\/View>\n        <\/ReanimatedSwipeable>\n      )}\n    <\/GestureHandlerRootView>\n  );\n}"
  },
  {
@@ -746,7 +746,7 @@ const ITEMS=[
   "ko": "누르는 버튼",
   "ios": "Button (Highlight)",
   "android": "Button (Ripple)",
-  "diff": "iPhone은 누르면 흐려지고, Android는 누른 곳에서 물결이 퍼집니다(android_ripple).",
+  "diff": "Android는 누른 곳에서 물결이 퍼지고(android_ripple), iPhone은 누르면 흐려집니다.",
   "desc": "누르고 있는 상태를 알 수 있는 터치 영역입니다. 누르는 동안 모양을 바꿔 눌렸다는 것을 알려 줍니다.",
   "use": "버튼, 눌리는 카드, 목록의 한 줄",
   "note": "손가락으로 누르기 쉽게 44~48 정도 이상의 크기를 확보합니다. android_ripple 은 Android 에서만 보입니다.",
@@ -769,18 +769,18 @@ const ITEMS=[
     "눌리는 범위를 넓힘"
    ]
   ],
-  "kw": "누르는 버튼 Button (Highlight) Button (Ripple)",
+  "kw": "누르는 버튼 Button (Ripple) Button (Highlight)",
   "terms": [
-   [
-    "iPhone 명칭",
-    "Button (Highlight)"
-   ],
    [
     "Android 명칭",
     "Button (Ripple)"
+   ],
+   [
+    "iPhone 명칭",
+    "Button (Highlight)"
    ]
   ],
-  "demo": "<div class=\"phones\"><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Pressable iPhone\"><div class=\"pad center\"><button type=\"button\" class=\"btn press\">주문하기<\/button><p class=\"out\">0<\/p><\/div><\/div><\/figure><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Pressable Android\"><div class=\"pad center\"><button type=\"button\" class=\"btn press\">주문하기<\/button><p class=\"out\">0<\/p><\/div><\/div><\/figure><\/div>",
+  "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Pressable Android\"><div class=\"pad center\"><button type=\"button\" class=\"btn press\">주문하기<\/button><p class=\"out\">0<\/p><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Pressable iPhone\"><div class=\"pad center\"><button type=\"button\" class=\"btn press\">주문하기<\/button><p class=\"out\">0<\/p><\/div><\/div><\/figure><\/div>",
   "code": "import { useState } from 'react';\nimport { Pressable, Text, View } from 'react-native';\n\nexport default function App() {\n  const [count, setCount] = useState(0);\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 12 }}>\n      <Pressable\n        onPress={() => setCount(count + 1)}\n        android_ripple={{ color: '#ffffff55' }}\n        accessibilityRole=\"button\"\n        // pressed 가 true 인 동안 살짝 흐리고 작게 보입니다.\n        style={({ pressed }) => ({\n          backgroundColor: '#ab2330',\n          paddingHorizontal: 32,\n          paddingVertical: 14,\n          borderRadius: 999,\n          opacity: pressed ? 0.7 : 1,\n          transform: [{ scale: pressed ? 0.96 : 1 }],\n        })}>\n        <Text style={{ color: '#fff', fontWeight: '700' }}>주문하기<\/Text>\n      <\/Pressable>\n      <Text>{count}<\/Text>\n    <\/View>\n  );\n}"
  },
  {
@@ -790,10 +790,10 @@ const ITEMS=[
   "ko": "입력칸과 키보드 가림 처리",
   "ios": "Text Field · Keyboard",
   "android": "Text Field · IME (Soft Keyboard)",
-  "diff": "키보드가 올라올 때 화면이 반응하는 방식이 달라 behavior 값을 나눠 줍니다. 여러 줄이 아닌 입력에서 iPhone 키보드의 확인 키는 return, Android는 완료 표시 등으로 보입니다.",
+  "diff": "키보드가 올라올 때 화면이 반응하는 방식이 달라 behavior 값을 나눠 줍니다. 여러 줄이 아닌 입력에서 Android 키보드의 확인 키는 완료 표시 등으로, iPhone은 return으로 보입니다.",
   "desc": "키보드가 올라와도 입력칸과 버튼이 가려지지 않게 화면을 밀어 올립니다.",
   "use": "로그인, 회원가입, 채팅 입력줄",
-  "note": "iOS 와 Android 의 동작이 달라 behavior 를 나눠 주고 두 기기에서 모두 확인합니다. 헤더가 있으면 keyboardVerticalOffset 도 필요할 수 있습니다.",
+  "note": "Android 와 iOS 의 동작이 달라 behavior 를 나눠 주고 두 기기에서 모두 확인합니다. 헤더가 있으면 keyboardVerticalOffset 도 필요할 수 있습니다.",
   "web": "inline-validation",
   "cheat": [
    [
@@ -813,18 +813,18 @@ const ITEMS=[
     "글자가 바뀔 때 실행"
    ]
   ],
-  "kw": "입력칸과 키보드 가림 처리 Text Field · Keyboard Text Field · IME (Soft Keyboard)",
+  "kw": "입력칸과 키보드 가림 처리 Text Field · IME (Soft Keyboard) Text Field · Keyboard",
   "terms": [
-   [
-    "iPhone 명칭",
-    "Text Field · Keyboard"
-   ],
    [
     "Android 명칭",
     "Text Field · IME (Soft Keyboard)"
+   ],
+   [
+    "iPhone 명칭",
+    "Text Field · Keyboard"
    ]
   ],
-  "demo": "<div class=\"phones\"><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"TextInput · KeyboardAvoidingView iPhone\"><div class=\"kb\"><div class=\"pad\"><label>이메일<input type=\"text\" class=\"field kbin\" placeholder=\"눌러서 입력\" autocomplete=\"off\"><\/label><p class=\"out\"><\/p><\/div><div class=\"keys\" aria-hidden=\"true\">QWERTYUIOP<br>ASDFGHJKL<br>ZXCVBNM<\/div><\/div><\/div><\/figure><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"TextInput · KeyboardAvoidingView Android\"><div class=\"kb\"><div class=\"pad\"><label>이메일<input type=\"text\" class=\"field kbin\" placeholder=\"눌러서 입력\" autocomplete=\"off\"><\/label><p class=\"out\"><\/p><\/div><div class=\"keys\" aria-hidden=\"true\">QWERTYUIOP<br>ASDFGHJKL<br>ZXCVBNM<\/div><\/div><\/div><\/figure><\/div>",
+  "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"TextInput · KeyboardAvoidingView Android\"><div class=\"kb\"><div class=\"pad\"><label>이메일<input type=\"text\" class=\"field kbin\" placeholder=\"눌러서 입력\" autocomplete=\"off\"><\/label><p class=\"out\"><\/p><\/div><div class=\"keys\" aria-hidden=\"true\">QWERTYUIOP<br>ASDFGHJKL<br>ZXCVBNM<\/div><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"TextInput · KeyboardAvoidingView iPhone\"><div class=\"kb\"><div class=\"pad\"><label>이메일<input type=\"text\" class=\"field kbin\" placeholder=\"눌러서 입력\" autocomplete=\"off\"><\/label><p class=\"out\"><\/p><\/div><div class=\"keys\" aria-hidden=\"true\">QWERTYUIOP<br>ASDFGHJKL<br>ZXCVBNM<\/div><\/div><\/div><\/figure><\/div>",
   "code": "import { useState } from 'react';\nimport { KeyboardAvoidingView, Platform, Text, TextInput, View } from 'react-native';\n\nexport default function App() {\n  const [email, setEmail] = useState('');\n  return (\n    <KeyboardAvoidingView\n      style={{ flex: 1 }}\n      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>\n      {/* 입력칸을 화면 아래쪽에 둡니다. */}\n      <View style={{ flex: 1, justifyContent: 'flex-end', padding: 16, gap: 8 }}>\n        <TextInput\n          value={email}\n          onChangeText={setEmail}\n          placeholder=\"이메일\"\n          keyboardType=\"email-address\"\n          autoCapitalize=\"none\"\n          style={{ borderWidth: 1, borderColor: '#999', borderRadius: 8, padding: 12 }}\n        />\n        {/* @ 가 없으면 안내 문구를 보여 줍니다. */}\n        {email !== '' && !email.includes('@') && <Text style={{ color: '#ab2330' }}>@ 를 넣어 주세요.<\/Text>}\n      <\/View>\n    <\/KeyboardAvoidingView>\n  );\n}"
  },
  {
@@ -853,18 +853,18 @@ const ITEMS=[
     "기기 설정 'light' | 'dark'"
    ]
   ],
-  "kw": "스위치와 다크 모드 Toggle (Switch) Switch",
+  "kw": "스위치와 다크 모드 Switch Toggle (Switch)",
   "terms": [
-   [
-    "iPhone 명칭",
-    "Toggle (Switch)"
-   ],
    [
     "Android 명칭",
     "Switch"
+   ],
+   [
+    "iPhone 명칭",
+    "Toggle (Switch)"
    ]
   ],
-  "demo": "<div class=\"phones\"><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Switch · useColorScheme iPhone\"><div class=\"pad theme\"><label class=\"sw\">다크 모드<input type=\"checkbox\" role=\"switch\"><\/label><\/div><\/div><\/figure><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Switch · useColorScheme Android\"><div class=\"pad theme\"><label class=\"sw\">다크 모드<input type=\"checkbox\" role=\"switch\"><\/label><\/div><\/div><\/figure><\/div>",
+  "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Switch · useColorScheme Android\"><div class=\"pad theme\"><label class=\"sw\">다크 모드<input type=\"checkbox\" role=\"switch\"><\/label><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Switch · useColorScheme iPhone\"><div class=\"pad theme\"><label class=\"sw\">다크 모드<input type=\"checkbox\" role=\"switch\"><\/label><\/div><\/div><\/figure><\/div>",
   "code": "import { useState } from 'react';\nimport { Switch, Text, useColorScheme, View } from 'react-native';\n\nexport default function App() {\n  const system = useColorScheme(); // 'light' | 'dark'\n  const [dark, setDark] = useState(system === 'dark');\n  const color = dark ? '#fff4e2' : '#3a2418';\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', padding: 24, backgroundColor: dark ? '#0e1a30' : '#eef5fb' }}>\n      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>\n        <Text style={{ color }}>다크 모드<\/Text>\n        <Switch value={dark} onValueChange={setDark} accessibilityLabel=\"다크 모드\" />\n      <\/View>\n    <\/View>\n  );\n}"
  },
  {
@@ -874,7 +874,7 @@ const ITEMS=[
   "ko": "구간 선택 버튼",
   "ios": "Segmented Control",
   "android": "Segmented Button",
-  "diff": "iPhone은 회색 바탕 위를 흰 칸이 옮겨 다니고, Android(Material 3)는 테두리 버튼을 이어 붙입니다.",
+  "diff": "Android(Material 3)는 테두리 버튼을 이어 붙이고, iPhone은 회색 바탕 위를 흰 칸이 옮겨 다닙니다.",
   "desc": "2~4개 중 하나를 고르는 붙어 있는 버튼 묶음입니다.",
   "use": "일·주·월 보기 바꾸기",
   "note": "React Native 기본 구성 요소에는 없어 Pressable 로 만들거나 @react-native-segmented-control/segmented-control 을 씁니다.",
@@ -893,18 +893,18 @@ const ITEMS=[
     "선택 상태를 낭독기에 알림"
    ]
   ],
-  "kw": "구간 선택 버튼 Segmented Control Segmented Button",
+  "kw": "구간 선택 버튼 Segmented Button Segmented Control",
   "terms": [
-   [
-    "iPhone 명칭",
-    "Segmented Control"
-   ],
    [
     "Android 명칭",
     "Segmented Button"
+   ],
+   [
+    "iPhone 명칭",
+    "Segmented Control"
    ]
   ],
-  "demo": "<div class=\"phones\"><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Segmented Control iPhone\"><div class=\"pad\"><div class=\"seg\"><button type=\"button\" aria-pressed=\"true\">일<\/button><button type=\"button\" aria-pressed=\"false\">주<\/button><button type=\"button\" aria-pressed=\"false\">월<\/button><\/div><\/div><\/div><\/figure><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Segmented Control Android\"><div class=\"pad\"><div class=\"seg\"><button type=\"button\" aria-pressed=\"true\">일<\/button><button type=\"button\" aria-pressed=\"false\">주<\/button><button type=\"button\" aria-pressed=\"false\">월<\/button><\/div><\/div><\/div><\/figure><\/div>",
+  "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Segmented Control Android\"><div class=\"pad\"><div class=\"seg\"><button type=\"button\" aria-pressed=\"true\">일<\/button><button type=\"button\" aria-pressed=\"false\">주<\/button><button type=\"button\" aria-pressed=\"false\">월<\/button><\/div><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Segmented Control iPhone\"><div class=\"pad\"><div class=\"seg\"><button type=\"button\" aria-pressed=\"true\">일<\/button><button type=\"button\" aria-pressed=\"false\">주<\/button><button type=\"button\" aria-pressed=\"false\">월<\/button><\/div><\/div><\/div><\/figure><\/div>",
   "code": "import { useState } from 'react';\nimport { Pressable, Text, View } from 'react-native';\n\nconst options = ['일', '주', '월'];\n\nexport default function App() {\n  const [selected, setSelected] = useState(options[0]);\n  return (\n    <View style={{ flexDirection: 'row', margin: 24, marginTop: 80, borderWidth: 1, borderColor: '#ab2330', borderRadius: 10, overflow: 'hidden' }}>\n      {options.map((option) => {\n        const on = option === selected;\n        return (\n          <Pressable\n            key={option}\n            onPress={() => setSelected(option)}\n            accessibilityRole=\"button\"\n            accessibilityState={{ selected: on }}\n            style={{ flex: 1, padding: 12, alignItems: 'center', backgroundColor: on ? '#ab2330' : '#fff' }}>\n            <Text style={{ color: on ? '#fff' : '#ab2330' }}>{option}<\/Text>\n          <\/Pressable>\n        );\n      })}\n    <\/View>\n  );\n}"
  },
  {
@@ -937,18 +937,18 @@ const ITEMS=[
     "낭독기가 읽는 이름"
    ]
   ],
-  "kw": "떠 있는 버튼 Toolbar Button (+) Floating Action Button",
+  "kw": "떠 있는 버튼 Floating Action Button Toolbar Button (+)",
   "terms": [
-   [
-    "iPhone 명칭",
-    "Toolbar Button (+)"
-   ],
    [
     "Android 명칭",
     "Floating Action Button"
+   ],
+   [
+    "iPhone 명칭",
+    "Toolbar Button (+)"
    ]
   ],
-  "demo": "<div class=\"phones\"><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"FAB (Floating Action Button) iPhone\"><div class=\"pad\"><p class=\"out\" data-label=\"새 글\">0<\/p><\/div><button type=\"button\" class=\"fab\" aria-label=\"새 글 쓰기\">＋<\/button><\/div><\/figure><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"FAB (Floating Action Button) Android\"><div class=\"pad\"><p class=\"out\" data-label=\"새 글\">0<\/p><\/div><button type=\"button\" class=\"fab\" aria-label=\"새 글 쓰기\">＋<\/button><\/div><\/figure><\/div>",
+  "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"FAB (Floating Action Button) Android\"><div class=\"pad\"><p class=\"out\" data-label=\"새 글\">0<\/p><\/div><button type=\"button\" class=\"fab\" aria-label=\"새 글 쓰기\">＋<\/button><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"FAB (Floating Action Button) iPhone\"><div class=\"pad\"><p class=\"out\" data-label=\"새 글\">0<\/p><\/div><button type=\"button\" class=\"fab\" aria-label=\"새 글 쓰기\">＋<\/button><\/div><\/figure><\/div>",
   "code": "import { useState } from 'react';\nimport { Pressable, Text, View } from 'react-native';\n\nexport default function App() {\n  const [count, setCount] = useState(0);\n  return (\n    <View style={{ flex: 1, padding: 24 }}>\n      <Text>새 글 {count}<\/Text>\n      {/* position: 'absolute' 로 다른 내용 위에 띄웁니다. */}\n      <Pressable\n        onPress={() => setCount(count + 1)}\n        accessibilityRole=\"button\"\n        accessibilityLabel=\"새 글 쓰기\"\n        style={{ position: 'absolute', right: 20, bottom: 32, width: 56, height: 56, borderRadius: 28, backgroundColor: '#ab2330', alignItems: 'center', justifyContent: 'center', elevation: 4 }}>\n        <Text style={{ color: '#fff', fontSize: 28 }}>+<\/Text>\n      <\/Pressable>\n    <\/View>\n  );\n}"
  },
  {
@@ -958,7 +958,7 @@ const ITEMS=[
   "ko": "모달 창",
   "ios": "Alert",
   "android": "Dialog",
-  "diff": "iPhone 경고창은 가운데 정렬에 버튼이 선으로 나뉘고, Android 대화상자는 왼쪽 정렬에 오른쪽 아래 글자 버튼이 일반적입니다. Android는 뒤로 가기로도 닫혀야 합니다.",
+  "diff": "Android 대화상자는 왼쪽 정렬에 오른쪽 아래 글자 버튼이, iPhone 경고창은 가운데 정렬에 선으로 나뉜 버튼이 일반적입니다. Android는 뒤로 가기로도 닫혀야 합니다.",
   "desc": "지금 화면 위에 창을 띄워, 닫기 전에는 뒤 화면을 쓰지 못하게 합니다.",
   "use": "삭제 확인, 간단한 선택, 안내",
   "note": "Android 뒤로 가기 버튼으로 닫히도록 onRequestClose 를 꼭 넣습니다.",
@@ -981,18 +981,18 @@ const ITEMS=[
     "Android 뒤로 가기로 닫기"
    ]
   ],
-  "kw": "모달 창 Alert Dialog",
+  "kw": "모달 창 Dialog Alert",
   "terms": [
-   [
-    "iPhone 명칭",
-    "Alert"
-   ],
    [
     "Android 명칭",
     "Dialog"
+   ],
+   [
+    "iPhone 명칭",
+    "Alert"
    ]
   ],
-  "demo": "<div class=\"phones\"><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Modal iPhone\"><div class=\"pad center\"><button type=\"button\" class=\"btn open\">삭제<\/button><\/div><div class=\"layer mid\" hidden><div class=\"dlg\" role=\"dialog\" aria-label=\"삭제 확인\"><b>삭제할까요?<\/b><button type=\"button\" class=\"btn close\">닫기<\/button><\/div><\/div><\/div><\/figure><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Modal Android\"><div class=\"pad center\"><button type=\"button\" class=\"btn open\">삭제<\/button><\/div><div class=\"layer mid\" hidden><div class=\"dlg\" role=\"dialog\" aria-label=\"삭제 확인\"><b>삭제할까요?<\/b><button type=\"button\" class=\"btn close\">닫기<\/button><\/div><\/div><\/div><\/figure><\/div>",
+  "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Modal Android\"><div class=\"pad center\"><button type=\"button\" class=\"btn open\">삭제<\/button><\/div><div class=\"layer mid\" hidden><div class=\"dlg\" role=\"dialog\" aria-label=\"삭제 확인\"><b>삭제할까요?<\/b><button type=\"button\" class=\"btn close\">닫기<\/button><\/div><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Modal iPhone\"><div class=\"pad center\"><button type=\"button\" class=\"btn open\">삭제<\/button><\/div><div class=\"layer mid\" hidden><div class=\"dlg\" role=\"dialog\" aria-label=\"삭제 확인\"><b>삭제할까요?<\/b><button type=\"button\" class=\"btn close\">닫기<\/button><\/div><\/div><\/div><\/figure><\/div>",
   "code": "import { useState } from 'react';\nimport { Button, Modal, Text, View } from 'react-native';\n\nexport default function App() {\n  const [open, setOpen] = useState(false);\n  return (\n    <View style={{ flex: 1, justifyContent: 'center' }}>\n      <Button title=\"삭제\" onPress={() => setOpen(true)} />\n      <Modal visible={open} transparent animationType=\"fade\" onRequestClose={() => setOpen(false)}>\n        {/* 반투명한 검은 배경 */}\n        <View style={{ flex: 1, justifyContent: 'center', padding: 32, backgroundColor: '#0008' }}>\n          <View style={{ backgroundColor: '#fff', borderRadius: 16, padding: 20, gap: 12 }}>\n            <Text>삭제할까요?<\/Text>\n            <Button title=\"닫기\" onPress={() => setOpen(false)} />\n          <\/View>\n        <\/View>\n      <\/Modal>\n    <\/View>\n  );\n}"
  },
  {
@@ -1021,18 +1021,18 @@ const ITEMS=[
     "위쪽 모서리 둥글게"
    ]
   ],
-  "kw": "바텀 시트 Sheet Bottom Sheet",
+  "kw": "바텀 시트 Bottom Sheet Sheet",
   "terms": [
-   [
-    "iPhone 명칭",
-    "Sheet"
-   ],
    [
     "Android 명칭",
     "Bottom Sheet"
+   ],
+   [
+    "iPhone 명칭",
+    "Sheet"
    ]
   ],
-  "demo": "<div class=\"phones\"><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Bottom Sheet iPhone\"><div class=\"pad center\"><button type=\"button\" class=\"btn open\">정렬<\/button><\/div><div class=\"layer end\" hidden><div class=\"sheet\"><button type=\"button\" class=\"row close\">최신순<\/button><button type=\"button\" class=\"row close\">가격순<\/button><\/div><\/div><\/div><\/figure><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Bottom Sheet Android\"><div class=\"pad center\"><button type=\"button\" class=\"btn open\">정렬<\/button><\/div><div class=\"layer end\" hidden><div class=\"sheet\"><button type=\"button\" class=\"row close\">최신순<\/button><button type=\"button\" class=\"row close\">가격순<\/button><\/div><\/div><\/div><\/figure><\/div>",
+  "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Bottom Sheet Android\"><div class=\"pad center\"><button type=\"button\" class=\"btn open\">정렬<\/button><\/div><div class=\"layer end\" hidden><div class=\"sheet\"><button type=\"button\" class=\"row close\">최신순<\/button><button type=\"button\" class=\"row close\">가격순<\/button><\/div><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Bottom Sheet iPhone\"><div class=\"pad center\"><button type=\"button\" class=\"btn open\">정렬<\/button><\/div><div class=\"layer end\" hidden><div class=\"sheet\"><button type=\"button\" class=\"row close\">최신순<\/button><button type=\"button\" class=\"row close\">가격순<\/button><\/div><\/div><\/div><\/figure><\/div>",
   "code": "import { useState } from 'react';\nimport { Button, Modal, Pressable, Text, View } from 'react-native';\n\nexport default function App() {\n  const [open, setOpen] = useState(false);\n  const close = () => setOpen(false);\n  return (\n    <View style={{ flex: 1, justifyContent: 'center' }}>\n      <Button title=\"정렬\" onPress={() => setOpen(true)} />\n      <Modal visible={open} transparent animationType=\"slide\" onRequestClose={close}>\n        {/* 위쪽 빈 곳을 누르면 닫힙니다. */}\n        <Pressable style={{ flex: 1 }} onPress={close} accessibilityLabel=\"닫기\" />\n        <View style={{ backgroundColor: '#fff', padding: 24, borderTopLeftRadius: 20, borderTopRightRadius: 20 }}>\n          {['최신순', '가격순'].map((label) => (\n            <Pressable key={label} onPress={close} style={{ paddingVertical: 14 }}>\n              <Text>{label}<\/Text>\n            <\/Pressable>\n          ))}\n        <\/View>\n      <\/Modal>\n    <\/View>\n  );\n}"
  },
  {
@@ -1061,18 +1061,18 @@ const ITEMS=[
     "내비게이션의 바깥 상자"
    ]
   ],
-  "kw": "하단 탭 Tab Bar Navigation Bar",
+  "kw": "하단 탭 Navigation Bar Tab Bar",
   "terms": [
-   [
-    "iPhone 명칭",
-    "Tab Bar"
-   ],
    [
     "Android 명칭",
     "Navigation Bar"
+   ],
+   [
+    "iPhone 명칭",
+    "Tab Bar"
    ]
   ],
-  "demo": "<div class=\"phones\"><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Bottom Tab Navigator iPhone\"><div class=\"tabs\"><div class=\"pane\"><b>홈<\/b><\/div><div class=\"tabnav\"><button type=\"button\" aria-pressed=\"true\">홈<\/button><button type=\"button\" aria-pressed=\"false\">검색<\/button><button type=\"button\" aria-pressed=\"false\">내 정보<\/button><\/div><\/div><\/div><\/figure><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Bottom Tab Navigator Android\"><div class=\"tabs\"><div class=\"pane\"><b>홈<\/b><\/div><div class=\"tabnav\"><button type=\"button\" aria-pressed=\"true\">홈<\/button><button type=\"button\" aria-pressed=\"false\">검색<\/button><button type=\"button\" aria-pressed=\"false\">내 정보<\/button><\/div><\/div><\/div><\/figure><\/div>",
+  "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Bottom Tab Navigator Android\"><div class=\"tabs\"><div class=\"pane\"><b>홈<\/b><\/div><div class=\"tabnav\"><button type=\"button\" aria-pressed=\"true\">홈<\/button><button type=\"button\" aria-pressed=\"false\">검색<\/button><button type=\"button\" aria-pressed=\"false\">내 정보<\/button><\/div><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Bottom Tab Navigator iPhone\"><div class=\"tabs\"><div class=\"pane\"><b>홈<\/b><\/div><div class=\"tabnav\"><button type=\"button\" aria-pressed=\"true\">홈<\/button><button type=\"button\" aria-pressed=\"false\">검색<\/button><button type=\"button\" aria-pressed=\"false\">내 정보<\/button><\/div><\/div><\/div><\/figure><\/div>",
   "code": "import { Text, View } from 'react-native';\nimport { NavigationContainer } from '@react-navigation/native';\nimport { createBottomTabNavigator } from '@react-navigation/bottom-tabs';\n\nconst Tab = createBottomTabNavigator();\n\n// 예시용으로 가운데에 글자만 보여 주는 화면입니다.\nfunction Screen({ route }: { route: { name: string } }) {\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>\n      <Text>{route.name}<\/Text>\n    <\/View>\n  );\n}\n\nexport default function App() {\n  return (\n    <NavigationContainer>\n      <Tab.Navigator>\n        <Tab.Screen name=\"홈\" component={Screen} />\n        <Tab.Screen name=\"검색\" component={Screen} />\n        <Tab.Screen name=\"내 정보\" component={Screen} />\n      <\/Tab.Navigator>\n    <\/NavigationContainer>\n  );\n}"
  },
  {
@@ -1082,7 +1082,7 @@ const ITEMS=[
   "ko": "화면 쌓기 이동",
   "ios": "Navigation Bar",
   "android": "Top App Bar",
-  "diff": "iPhone은 화면 왼쪽 끝에서 밀어 뒤로 가고, Android는 시스템 뒤로 가기 버튼·제스처를 씁니다. 제목은 iPhone이 가운데, Android가 왼쪽인 경우가 많습니다.",
+  "diff": "Android는 시스템 뒤로 가기 버튼·제스처를 쓰고, iPhone은 화면 왼쪽 끝에서 밀어 뒤로 갑니다. 제목은 Android가 왼쪽, iPhone이 가운데인 경우가 많습니다.",
   "desc": "새 화면을 위에 쌓고 뒤로 가면 걷어 내는 이동 방식입니다. 헤더와 뒤로 가기 버튼이 함께 생깁니다.",
   "use": "목록에서 상세 화면으로 들어가기",
   "note": "@react-navigation/native-stack 과 react-native-screens 설치가 필요합니다.",
@@ -1105,18 +1105,18 @@ const ITEMS=[
     "헤더 제목"
    ]
   ],
-  "kw": "화면 쌓기 이동 Navigation Bar Top App Bar",
+  "kw": "화면 쌓기 이동 Top App Bar Navigation Bar",
   "terms": [
-   [
-    "iPhone 명칭",
-    "Navigation Bar"
-   ],
    [
     "Android 명칭",
     "Top App Bar"
+   ],
+   [
+    "iPhone 명칭",
+    "Navigation Bar"
    ]
   ],
-  "demo": "<div class=\"phones\"><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Stack Navigator iPhone\"><div class=\"stack\"><div class=\"bar\"><button type=\"button\" class=\"back\" hidden>‹ 뒤로<\/button><b>목록<\/b><\/div><button type=\"button\" class=\"row go\">아메리카노 ›<\/button><div class=\"detail\"><p>아메리카노 상세 화면<\/p><\/div><\/div><\/div><\/figure><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Stack Navigator Android\"><div class=\"stack\"><div class=\"bar\"><button type=\"button\" class=\"back\" hidden>‹ 뒤로<\/button><b>목록<\/b><\/div><button type=\"button\" class=\"row go\">아메리카노 ›<\/button><div class=\"detail\"><p>아메리카노 상세 화면<\/p><\/div><\/div><\/div><\/figure><\/div>",
+  "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Stack Navigator Android\"><div class=\"stack\"><div class=\"bar\"><button type=\"button\" class=\"back\" hidden>‹ 뒤로<\/button><b>목록<\/b><\/div><button type=\"button\" class=\"row go\">아메리카노 ›<\/button><div class=\"detail\"><p>아메리카노 상세 화면<\/p><\/div><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Stack Navigator iPhone\"><div class=\"stack\"><div class=\"bar\"><button type=\"button\" class=\"back\" hidden>‹ 뒤로<\/button><b>목록<\/b><\/div><button type=\"button\" class=\"row go\">아메리카노 ›<\/button><div class=\"detail\"><p>아메리카노 상세 화면<\/p><\/div><\/div><\/div><\/figure><\/div>",
   "code": "import { Button, Text, View } from 'react-native';\nimport { NavigationContainer } from '@react-navigation/native';\nimport { createNativeStackNavigator, NativeStackScreenProps } from '@react-navigation/native-stack';\n\n// 화면 이름과 전달할 값을 적어 둡니다.\ntype Pages = { List: undefined; Detail: { menu: string } };\nconst Stack = createNativeStackNavigator<Pages>();\n\nfunction List({ navigation }: NativeStackScreenProps<Pages, 'List'>) {\n  return <Button title=\"아메리카노\" onPress={() => navigation.navigate('Detail', { menu: '아메리카노' })} />;\n}\n\nfunction Detail({ route }: NativeStackScreenProps<Pages, 'Detail'>) {\n  return (\n    <View style={{ padding: 16 }}>\n      <Text>{route.params.menu}<\/Text>\n    <\/View>\n  );\n}\n\nexport default function App() {\n  return (\n    <NavigationContainer>\n      <Stack.Navigator>\n        <Stack.Screen name=\"List\" component={List} options={{ title: '목록' }} />\n        <Stack.Screen name=\"Detail\" component={Detail} options={{ title: '상세' }} />\n      <\/Stack.Navigator>\n    <\/NavigationContainer>\n  );\n}"
  },
  {
@@ -1126,7 +1126,7 @@ const ITEMS=[
   "ko": "서랍 메뉴",
   "ios": "Sidebar",
   "android": "Navigation Drawer",
-  "diff": "iPhone 앱은 서랍 메뉴보다 탭을 주로 쓰고, 사이드바는 iPad처럼 넓은 화면에서 씁니다. Android에서는 서랍 메뉴가 익숙합니다.",
+  "diff": "Android에서는 서랍 메뉴가 익숙합니다. iPhone 앱은 서랍 메뉴보다 탭을 주로 쓰고, 사이드바는 iPad처럼 넓은 화면에서 씁니다.",
   "desc": "화면 옆에서 밀려 나오는 메뉴입니다.",
   "use": "메뉴가 많은 업무용 앱, 설정 모음",
   "note": "@react-navigation/drawer 와 함께 react-native-gesture-handler, react-native-reanimated 설치와 설정이 필요합니다.",
@@ -1145,18 +1145,18 @@ const ITEMS=[
     "메뉴 한 줄과 화면"
    ]
   ],
-  "kw": "서랍 메뉴 Sidebar Navigation Drawer",
+  "kw": "서랍 메뉴 Navigation Drawer Sidebar",
   "terms": [
-   [
-    "iPhone 명칭",
-    "Sidebar"
-   ],
    [
     "Android 명칭",
     "Navigation Drawer"
+   ],
+   [
+    "iPhone 명칭",
+    "Sidebar"
    ]
   ],
-  "demo": "<div class=\"phones\"><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Drawer Navigator iPhone\"><div class=\"pad\"><button type=\"button\" class=\"btn open\">☰ 메뉴<\/button><\/div><div class=\"layer side\" hidden><div class=\"drawer\"><button type=\"button\" class=\"row close\">주문 내역<\/button><button type=\"button\" class=\"row close\">설정<\/button><\/div><\/div><\/div><\/figure><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Drawer Navigator Android\"><div class=\"pad\"><button type=\"button\" class=\"btn open\">☰ 메뉴<\/button><\/div><div class=\"layer side\" hidden><div class=\"drawer\"><button type=\"button\" class=\"row close\">주문 내역<\/button><button type=\"button\" class=\"row close\">설정<\/button><\/div><\/div><\/div><\/figure><\/div>",
+  "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Drawer Navigator Android\"><div class=\"pad\"><button type=\"button\" class=\"btn open\">☰ 메뉴<\/button><\/div><div class=\"layer side\" hidden><div class=\"drawer\"><button type=\"button\" class=\"row close\">주문 내역<\/button><button type=\"button\" class=\"row close\">설정<\/button><\/div><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Drawer Navigator iPhone\"><div class=\"pad\"><button type=\"button\" class=\"btn open\">☰ 메뉴<\/button><\/div><div class=\"layer side\" hidden><div class=\"drawer\"><button type=\"button\" class=\"row close\">주문 내역<\/button><button type=\"button\" class=\"row close\">설정<\/button><\/div><\/div><\/div><\/figure><\/div>",
   "code": "import { Button, View } from 'react-native';\nimport { NavigationContainer } from '@react-navigation/native';\nimport { createDrawerNavigator, DrawerScreenProps } from '@react-navigation/drawer';\n\ntype Pages = { Orders: undefined; Settings: undefined };\nconst Drawer = createDrawerNavigator<Pages>();\n\nfunction Screen({ navigation }: DrawerScreenProps<Pages>) {\n  return (\n    <View style={{ padding: 16 }}>\n      <Button title=\"메뉴 열기\" onPress={() => navigation.openDrawer()} />\n    <\/View>\n  );\n}\n\nexport default function App() {\n  return (\n    <NavigationContainer>\n      <Drawer.Navigator>\n        <Drawer.Screen name=\"Orders\" component={Screen} options={{ title: '주문 내역' }} />\n        <Drawer.Screen name=\"Settings\" component={Screen} options={{ title: '설정' }} />\n      <\/Drawer.Navigator>\n    <\/NavigationContainer>\n  );\n}"
  },
  {
@@ -1166,7 +1166,7 @@ const ITEMS=[
   "ko": "로딩 표시",
   "ios": "Activity Indicator",
   "android": "Circular Progress Indicator",
-  "diff": "iPhone은 살이 여러 개인 바퀴 모양, Android는 둥근 호가 도는 모양입니다.",
+  "diff": "Android는 둥근 호가 도는 모양, iPhone은 살이 여러 개인 바퀴 모양입니다.",
   "desc": "기다리는 중임을 알리는 돌아가는 표시입니다. 실패했을 때의 안내와 다시 시도 버튼도 함께 준비합니다.",
   "use": "서버에서 내용을 불러올 때, 결제 처리 중",
   "note": "표시만 돌고 끝나지 않는 일이 없도록 실패와 시간 초과를 처리합니다.",
@@ -1185,18 +1185,18 @@ const ITEMS=[
     "돌지 여부"
    ]
   ],
-  "kw": "로딩 표시 Activity Indicator Circular Progress Indicator",
+  "kw": "로딩 표시 Circular Progress Indicator Activity Indicator",
   "terms": [
-   [
-    "iPhone 명칭",
-    "Activity Indicator"
-   ],
    [
     "Android 명칭",
     "Circular Progress Indicator"
+   ],
+   [
+    "iPhone 명칭",
+    "Activity Indicator"
    ]
   ],
-  "demo": "<div class=\"phones\"><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"ActivityIndicator iPhone\"><div class=\"pad center\"><button type=\"button\" class=\"btn load\">불러오기<\/button><div class=\"spin\" hidden role=\"img\" aria-label=\"불러오는 중\"><\/div><p class=\"out\" data-done=\"주문 2건\"><\/p><\/div><\/div><\/figure><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"ActivityIndicator Android\"><div class=\"pad center\"><button type=\"button\" class=\"btn load\">불러오기<\/button><div class=\"spin\" hidden role=\"img\" aria-label=\"불러오는 중\"><\/div><p class=\"out\" data-done=\"주문 2건\"><\/p><\/div><\/div><\/figure><\/div>",
+  "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"ActivityIndicator Android\"><div class=\"pad center\"><button type=\"button\" class=\"btn load\">불러오기<\/button><div class=\"spin\" hidden role=\"img\" aria-label=\"불러오는 중\"><\/div><p class=\"out\" data-done=\"주문 2건\"><\/p><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"ActivityIndicator iPhone\"><div class=\"pad center\"><button type=\"button\" class=\"btn load\">불러오기<\/button><div class=\"spin\" hidden role=\"img\" aria-label=\"불러오는 중\"><\/div><p class=\"out\" data-done=\"주문 2건\"><\/p><\/div><\/div><\/figure><\/div>",
   "code": "import { useState } from 'react';\nimport { ActivityIndicator, Button, Text, View } from 'react-native';\n\nexport default function App() {\n  const [loading, setLoading] = useState(false);\n  const [result, setResult] = useState('');\n  const load = () => {\n    setLoading(true);\n    setResult('');\n    // 실제로는 여기서 서버에 요청합니다. 지금은 1.5초 기다립니다.\n    setTimeout(() => {\n      setLoading(false);\n      setResult('주문 2건');\n    }, 1500);\n  };\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', gap: 12 }}>\n      <Button title=\"불러오기\" onPress={load} disabled={loading} />\n      {loading ? <ActivityIndicator size=\"large\" /> : <Text style={{ textAlign: 'center' }}>{result}<\/Text>}\n    <\/View>\n  );\n}"
  },
  {
@@ -1229,18 +1229,18 @@ const ITEMS=[
     "네이티브에서 부드럽게"
    ]
   ],
-  "kw": "토스트 알림 (기본 부품 없음) Banner Toast · Snackbar",
+  "kw": "토스트 알림 Toast · Snackbar (기본 부품 없음) Banner",
   "terms": [
-   [
-    "iPhone 명칭",
-    "(기본 부품 없음) Banner"
-   ],
    [
     "Android 명칭",
     "Toast · Snackbar"
+   ],
+   [
+    "iPhone 명칭",
+    "(기본 부품 없음) Banner"
    ]
   ],
-  "demo": "<div class=\"phones\"><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Toast (Animated) iPhone\"><div class=\"pad center\"><button type=\"button\" class=\"btn toastbtn\">저장<\/button><\/div><div class=\"toast\" role=\"status\" data-msg=\"저장했어요\"><\/div><\/div><\/figure><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Toast (Animated) Android\"><div class=\"pad center\"><button type=\"button\" class=\"btn toastbtn\">저장<\/button><\/div><div class=\"toast\" role=\"status\" data-msg=\"저장했어요\"><\/div><\/div><\/figure><\/div>",
+  "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Toast (Animated) Android\"><div class=\"pad center\"><button type=\"button\" class=\"btn toastbtn\">저장<\/button><\/div><div class=\"toast\" role=\"status\" data-msg=\"저장했어요\"><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Toast (Animated) iPhone\"><div class=\"pad center\"><button type=\"button\" class=\"btn toastbtn\">저장<\/button><\/div><div class=\"toast\" role=\"status\" data-msg=\"저장했어요\"><\/div><\/div><\/figure><\/div>",
   "code": "import { useState } from 'react';\nimport { Animated, Button, Text, View } from 'react-native';\n\nexport default function App() {\n  // 투명도 값: 0 은 안 보임, 1 은 다 보임\n  const [opacity] = useState(() => new Animated.Value(0));\n  const show = () => {\n    Animated.sequence([\n      Animated.timing(opacity, { toValue: 1, duration: 200, useNativeDriver: true }),\n      Animated.delay(1500),\n      Animated.timing(opacity, { toValue: 0, duration: 300, useNativeDriver: true }),\n    ]).start();\n  };\n  return (\n    <View style={{ flex: 1, justifyContent: 'center' }}>\n      <Button title=\"저장\" onPress={show} />\n      <Animated.View\n        accessibilityLiveRegion=\"polite\"\n        style={{ position: 'absolute', bottom: 48, alignSelf: 'center', backgroundColor: '#222', borderRadius: 999, paddingHorizontal: 20, paddingVertical: 12, opacity }}>\n        <Text style={{ color: '#fff' }}>저장했어요<\/Text>\n      <\/Animated.View>\n    <\/View>\n  );\n}"
  },
  {
@@ -1269,18 +1269,18 @@ const ITEMS=[
     "흐림과 진함을 오감"
    ]
   ],
-  "kw": "스켈레톤 로딩 Placeholder (Redacted) Placeholder · Shimmer",
+  "kw": "스켈레톤 로딩 Placeholder · Shimmer Placeholder (Redacted)",
   "terms": [
-   [
-    "iPhone 명칭",
-    "Placeholder (Redacted)"
-   ],
    [
     "Android 명칭",
     "Placeholder · Shimmer"
+   ],
+   [
+    "iPhone 명칭",
+    "Placeholder (Redacted)"
    ]
   ],
-  "demo": "<div class=\"phones\"><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Skeleton (Animated) iPhone\"><div class=\"pad\"><div class=\"sk av\"><\/div><div class=\"sk\"><\/div><div class=\"sk short\"><\/div><\/div><\/div><\/figure><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Skeleton (Animated) Android\"><div class=\"pad\"><div class=\"sk av\"><\/div><div class=\"sk\"><\/div><div class=\"sk short\"><\/div><\/div><\/div><\/figure><\/div>",
+  "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Skeleton (Animated) Android\"><div class=\"pad\"><div class=\"sk av\"><\/div><div class=\"sk\"><\/div><div class=\"sk short\"><\/div><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Skeleton (Animated) iPhone\"><div class=\"pad\"><div class=\"sk av\"><\/div><div class=\"sk\"><\/div><div class=\"sk short\"><\/div><\/div><\/div><\/figure><\/div>",
   "code": "import { useEffect, useState } from 'react';\nimport { Animated, View } from 'react-native';\n\nexport default function App() {\n  const [opacity] = useState(() => new Animated.Value(0.3));\n  useEffect(() => {\n    // 흐려졌다 진해지기를 계속 반복합니다.\n    const loop = Animated.loop(\n      Animated.sequence([\n        Animated.timing(opacity, { toValue: 1, duration: 700, useNativeDriver: true }),\n        Animated.timing(opacity, { toValue: 0.3, duration: 700, useNativeDriver: true }),\n      ]),\n    );\n    loop.start();\n    return () => loop.stop();\n  }, [opacity]);\n\n  return (\n    <View style={{ padding: 24, gap: 12 }}>\n      <Animated.View style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: '#ccc', opacity }} />\n      <Animated.View style={{ height: 16, borderRadius: 8, backgroundColor: '#ccc', opacity }} />\n      <Animated.View style={{ height: 16, width: '60%', borderRadius: 8, backgroundColor: '#ccc', opacity }} />\n    <\/View>\n  );\n}"
  }
 ];
@@ -1414,7 +1414,7 @@ function fill(r){
     '<div class="item-grid"><div class="info">'+
       '<p class="desc">'+esc(it.desc)+'</p>'+
       '<p class="use"><b>'+S.use+'</b>'+esc(it.use)+'</p>'+
-      '<div class="pair"><div class="os"><small>'+S.io+'</small><b>'+esc(it.ios)+'</b></div><div class="os"><small>'+S.an+'</small><b>'+esc(it.android)+'</b></div></div>'+
+      '<div class="pair"><div class="os"><small>'+S.an+'</small><b>'+esc(it.android)+'</b></div><div class="os"><small>'+S.io+'</small><b>'+esc(it.ios)+'</b></div></div>'+
       '<p class="use"><b>'+S.diff+'</b>'+esc(it.diff)+'</p>'+
       '<table class="cheat"><caption>'+S.cheat+'</caption><tbody>'+it.cheat.map(c=>'<tr><td><code>'+esc(c[0])+'</code></td><td>'+esc(c[1])+'</td></tr>').join('')+'</tbody></table>'+
       '<p class="note"><b>'+S.note+'</b>'+esc(it.note)+'</p>'+
@@ -1476,7 +1476,7 @@ records.forEach(r=>spy.observe(r.art));
 
 /* 수정 이력: 맨 위가 최신. 새로 고칠 때마다 한 줄 추가 (날짜는 YYYY-MM-DD) */
 const HISTORY=[
-  ['2026-12-17',"최초 작성 (20개 용어, 5개 분류, iPhone·Android 비교, 웹 UI 용어 사전과 상호 링크)"]
+  ['2026-12-17',"최초 작성 (20개 용어, 5개 분류, Android·iPhone 비교, 웹 UI 용어 사전과 상호 링크)"]
 ];
 (function(){
   const first=HISTORY[HISTORY.length-1][0],last=HISTORY[0][0];

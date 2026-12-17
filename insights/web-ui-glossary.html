@@ -1182,7 +1182,7 @@ html.dark-mode .item{box-shadow:0 0 0 1px rgba(255,255,255,.04)}
     <h1>웹 UI 용어 사전</h1>
     <p class="lead">용어마다 핵심 문법 표, 직접 눌러 볼 수 있는 예시, 복사해서 쓰는 코드를 한 카드에 담았습니다. 필요할 때 위의 검색창에 한글이나 영어로 입력해 찾으세요.</p>
     <p class="purpose"><b>이 페이지는 개발할 때 참조하기 위한 용어 사전입니다.</b> 화면 요소의 이름과 모양, 동작 원리를 이해하는 용도의 작은 예시이며, 실제 서비스에 쓸 때는 필요에 맞게 고치고 접근성 검사와 기기별 시험을 거쳐 사용하세요.</p>
-    <p class="purpose"><a href="react-native-ui-glossary">React Native(iPhone · Android) UI 용어 사전 보기 →</a></p>
+    <p class="purpose"><a href="react-native-ui-glossary">React Native(Android · iPhone) UI 용어 사전 보기 →</a></p>
     <details class="gloss hist-box">
       <summary>수정 이력</summary>
       <ol class="hist" id="hist"></ol>
@@ -9311,7 +9311,7 @@ function fill(r){
     '<details class="code"><summary>코드 저장하기</summary><p class="code-how"><b>사용법</b> 아래 <b>파일로 저장</b> 버튼을 누르면 <code>'+esc(it.id)+'.html</code> 파일이 저장됩니다. 저장한 파일을 더블클릭하면 브라우저에서 위 예시와 똑같이 열립니다. 아래 코드는 그 파일의 내용이며, 복사해서 붙여넣어도 됩니다.</p><div class="save-row"><button class="save-file" type="button">💾 '+esc(it.id)+'.html 파일로 저장</button><span class="save-st" role="status"></span></div><div class="code-wrap"><button class="copy" type="button">복사</button><pre><code></code></pre></div></details>';
   art.querySelector('details.code').addEventListener('toggle',function(){if(this.open){const c=this.querySelector('pre code');if(!c.textContent)c.textContent=getCode(it)}});
   wire(art,it);
-  if(RN[it.id])$('.info',art).insertAdjacentHTML('beforeend','<p><a href="react-native-ui-glossary#'+RN[it.id]+'">React Native에서는? (iPhone · Android 비교) →</a></p>');
+  if(RN[it.id])$('.info',art).insertAdjacentHTML('beforeend','<p><a href="react-native-ui-glossary#'+RN[it.id]+'">React Native에서는? (Android · iPhone 비교) →</a></p>');
   try{if(it.init)it.init($('.stage',art))}catch(err){console.error(it.id,err)}
 }
 ITEMS.forEach((it,idx)=>{
