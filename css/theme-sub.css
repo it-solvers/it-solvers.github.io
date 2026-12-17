@@ -205,13 +205,13 @@ html.dark-mode .lease-overview .benefit p { color: #c4d0e4; }
 
 
 /* ===== 모양: 산세리프 굵은 제목, 헤더 아래 연한 선, 둥근 카드와 부드러운 그림자 ===== */
-:root { --t-mono: ui-monospace, "SF Mono", Menlo, Consolas, "D2Coding", "Apple SD Gothic Neo", monospace; --t-font: var(--t-mono); } /* 터미널 테마: 제목은 코드 글꼴 */
+:root { --t-mono: ui-monospace, "SF Mono", Menlo, Consolas, "D2Coding", monospace; --t-font: -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Segoe UI","Malgun Gothic",sans-serif; } /* 제목은 메인과 같은 산세리프 */
 html.dark-mode header, html:not(.dark-mode) header {
   position: sticky; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid #cfdfec !important;
 }
 html.dark-mode header { border-bottom-color: #2c4166 !important; }
 html:not(.dark-mode) header img { mix-blend-mode: multiply; }
-h1, h2, h3 { font-family: var(--t-font); font-weight: 700; letter-spacing: -0.03em; word-break: keep-all; }
+h1, h2, h3 { font-family: var(--t-font); font-weight: 800; letter-spacing: -0.03em; word-break: keep-all; }
 header h1, header h2 { font-family: inherit; }
 .page-date { font-variant-numeric: tabular-nums; }
 .card, .calculator-card, .lease-overview .card, .lease-overview .lease-item, .lease-overview .flow-step, .lease-overview .benefit, .lease-overview .type-panel, details { border-radius: 14px; }
