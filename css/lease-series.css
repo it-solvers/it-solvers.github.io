@@ -142,3 +142,11 @@ html.dark-mode .article .body mark{background-image:linear-gradient(104deg,trans
 .lease-overview.article .copy svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lease-overview.article .copy:hover{color:var(--a-red)!important}
 .lease-overview.article .copy:focus-visible{outline:2px solid var(--a-red);outline-offset:-4px}
+/* 옛날 스타일 코드: 접어 두고 누르면 펼친다 */
+.lease-overview.article details.old{margin:-8px 0 20px}
+.lease-overview.article details.old>summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid var(--a-rule);border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;list-style:none;touch-action:manipulation}
+.lease-overview.article details.old>summary::-webkit-details-marker{display:none}
+.lease-overview.article details.old>summary::before{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
+.lease-overview.article details.old[open]>summary::before{transform:rotate(45deg)}
+.lease-overview.article details.old>summary:hover{color:var(--a-red)}
+.lease-overview.article details.old>summary:focus-visible{outline:2px solid var(--a-red);outline-offset:2px}
