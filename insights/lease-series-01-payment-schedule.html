@@ -151,7 +151,7 @@
   <link rel="stylesheet" href="../css/dark.css">
   <link rel="stylesheet" href="../css/theme-sub.css?v=20261127-1">
   <link rel="stylesheet" href="../css/effects.css?v=20261108-8">
-  <link rel="stylesheet" href="../css/lease-series.css?v=20261217-9">
+  <link rel="stylesheet" href="../css/lease-series.css?v=20261217-10">
   <script src="../js/effects.js?v=20261125-1" defer></script>
   <script src="../js/theme.js"></script>
   <link rel="stylesheet" href="../css/toc-float.css?v=20261217-1">
@@ -177,9 +177,10 @@
   <p class="sub">후불·선불, 잔존가치, 끝전 조정, 원금균등, 거치, 불균등</p>
 </div>
 <details class="side" open>
-  <summary>목차</summary>
+  <summary>이 글의 목차</summary>
   <ul><li><a href="#s1">예제 조건</a></li><li><a href="#s2">리스료 공식</a></li><li><a href="#s3">스케줄 규칙</a></li><li><a href="#s4">후불과 선불</a></li><li><a href="#s5">잔존가치</a></li><li><a href="#s6">원금균등</a></li><li><a href="#s7">거치기간</a></li><li><a href="#s8">불균등 상환</a></li><li><a href="#s9">개발 확인 사항</a></li><li><a href="#s10">자주 묻는 질문</a></li><li><a href="#s11">코드</a></li><li><a href="#s12">절사 단위와 끝전</a></li><li><a href="#s13">함께 볼 글</a></li><li><a href="#s14">근거 자료</a></li></ul>
 </details>
+<script>(function(){var d=document.currentScript.previousElementSibling;if(!matchMedia('(max-width:860px)').matches)return;d.open=false;d.addEventListener('click',function(e){if(e.target.closest('a'))d.open=false})})();</script>
 <div class="body">
 <div class="brief"><strong>세 줄 요약</strong><ul><li>원리금균등 리스료는 대출과 같은 연금 현가 공식으로 구하고, 선불은 후불 리스료를 (1 + 회차 이자율)로 나눕니다.</li><li>스케줄은 회차마다 이자, 원금, 미회수원금 순서로 계산하고, 마지막 회차만 원금을 먼저 확정합니다.</li><li>리스료를 절사하면서 생긴 끝전은 마지막 회차 이자에 흡수시켜 잔액을 정확히 0으로 맞춥니다.</li></ul></div>
 <p>리스료 계산기는 매달 낼 금액 하나를 알려 줍니다. 실무와 시스템 개발에서는 그 금액이 회차마다 이자와 원금으로 어떻게 나뉘는지, 마지막 회차에서 남는 끝전을 어디에 넣는지까지 정해야 합니다. 이 글은 하나의 예제로 리스료 상환 스케줄을 직접 만들어 봅니다.</p>

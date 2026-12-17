@@ -126,7 +126,7 @@
   <link rel="stylesheet" href="../css/dark.css">
   <link rel="stylesheet" href="../css/theme-sub.css?v=20261127-1">
   <link rel="stylesheet" href="../css/effects.css?v=20261108-8">
-  <link rel="stylesheet" href="../css/lease-series.css?v=20261217-9">
+  <link rel="stylesheet" href="../css/lease-series.css?v=20261217-10">
   <script src="../js/effects.js?v=20261125-1" defer></script>
   <script src="../js/theme.js"></script>
   <link rel="stylesheet" href="../css/toc-float.css?v=20261217-1">
@@ -152,9 +152,10 @@
   <p class="sub">규정손해금과 금융·운용리스 정산 예제</p>
 </div>
 <details class="side" open>
-  <summary>목차</summary>
+  <summary>이 글의 목차</summary>
   <ul><li><a href="#s1">다섯 가지 설정</a></li><li><a href="#s2">예제 1 보증RV 현가</a></li><li><a href="#s3">예제 2 대상 기준</a></li><li><a href="#s4">예제 3 금융리스</a></li><li><a href="#s5">예제 4 운용리스</a></li><li><a href="#s6">정산의 차이</a></li><li><a href="#s7">개발자 체크리스트</a></li><li><a href="#s8">자주 묻는 질문</a></li><li><a href="#s9">계산 순서</a></li><li><a href="#s10">자주 틀리는 두 가지</a></li><li><a href="#s11">함께 볼 글</a></li><li><a href="#s12">근거 자료</a></li></ul>
 </details>
+<script>(function(){var d=document.currentScript.previousElementSibling;if(!matchMedia('(max-width:860px)').matches)return;d.open=false;d.addEventListener('click',function(e){if(e.target.closest('a'))d.open=false})})();</script>
 <div class="body">
 <div class="brief"><strong>세 줄 요약</strong><ul><li>규정손해금은 ((대상금액 × 적용율) + 잔가금액) × 가산율로 구하며, 대상금액과 잔가를 무엇으로 잡느냐에 따라 금액이 크게 달라집니다.</li><li>금융리스는 남은 채권을 없애는 정산이고, 운용리스는 리스자산을 처분하는 정산이라 분개가 다릅니다.</li><li>개발할 때는 기준 회차와 보증RV(보증잔존가치) 현가의 할인 기간을 가장 자주 틀립니다.</li></ul></div>
 <p>리스 계약을 만기 전에 끝내면 리스회사는 남은 채권을 한 번에 회수해야 합니다. 이때 쓰는 금액이 <mark>규정손해금(Stipulated Loss Value</mark>, 계약서에 미리 정해 둔 중도해지 손해배상 기준금액)과 <mark>중도해지 정산금</mark>입니다. 기존 리스 용어 글에서는 규정손해금의 뜻만 소개했으므로, 이번 글에서는 계산 설정값과 실제 정산 예제를 다룹니다.</p>

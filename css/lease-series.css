@@ -46,13 +46,19 @@ html.dark-mode .lease-overview.article{--a-ink:#fff4e2;--a-muted:#c4d0e4;--a-rul
   .article .art-head,.article .body,.article .side{grid-column:1;grid-row:auto}
   .article .art-head{order:-2}
   .article .side{order:-1;position:static}
-  .lease-overview.article .side{margin-bottom:24px;border-bottom:1px solid var(--a-rule);padding-bottom:8px}
+  .lease-overview.article .side{margin-bottom:24px}
   .lease-overview.article table.journal{min-width:0;font-size:12px}
   .lease-overview.article table.journal :is(th,td){padding:6px 3px}
   .lease-overview.article table.journal :is(th,td):nth-child(3){padding-left:7px}
-  .article .side summary{border-top:2px solid var(--a-ink);padding-top:8px}
-  .article .side summary::after{content:" ▾"}
-  .article .side ul{border-top:0;padding-top:0}
+  /* 폰 목차: 아코디언 */
+  .lease-overview.article .side{border:1px solid var(--a-rule);border-radius:12px;padding:0 14px}
+  .article .side summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0;font-size:15px}
+  .article .side summary::after{content:"";width:9px;height:9px;margin-right:4px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+  .article .side[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+  .article .side ul{border-top:1px solid var(--a-rule);padding:4px 0 8px}
+  .article .side li{padding:0}
+  .article .side li a{display:flex;align-items:center;min-height:44px}
+  @media (prefers-reduced-motion:reduce){.article .side summary::after{transition:none}}
   .article .brief{border-top:0;padding-top:0}
 }
 /* 용어 사전: 목차 없이 표를 넓게 */
