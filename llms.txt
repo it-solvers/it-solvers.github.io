@@ -36,8 +36,19 @@
 
 ## English pages
 
+- [About IT Solvers](https://itsolvers.co.kr/en/about): software, web, and mobile app development, system maintenance, IT asset supply, process, and track record
+- [Contact](https://itsolvers.co.kr/en/contact): development, maintenance, IT asset, content correction, and partnership inquiries
+- [Privacy Policy](https://itsolvers.co.kr/en/privacy): what personal information is collected, why, how long it is kept, and your rights
 - [SoundStaff – Turn MIDI and Audio into Sheet Music](https://itsolvers.co.kr/en/insights/soundstaff): free web app that turns MIDI files or audio into sheet music (PDF) and MusicXML; files are processed only in the browser with percussion staves and per-instrument parts; MusicXML can be edited in a notation program
 - [PaperKeeper (coming soon)](https://itsolvers.co.kr/en/insights/paperkeeper): Android app that scans books, scores, and papers into PDFs with text search and handwritten notes
+- [E-Contract Signing Without a Subscription](https://itsolvers.co.kr/en/insights/e-contract): self-installed e-contract and e-signature service; upload a PDF, send one link, and the other party signs on a phone without an account or app
+- [Get a Lease Estimate (in progress)](https://itsolvers.co.kr/en/insights/lease-estimate): learning tool that builds a lease estimate from vehicle, term, and interest rate; supports Hyundai passenger cars only and is available in Korean only
+- [Accounting for Developers – Account Title Quiz](https://itsolvers.co.kr/en/insights/account-quiz): quiz-based tool for developers to learn basic accounting and account titles
+- [Lease Payment Calculator](https://itsolvers.co.kr/en/insights/lease-payment-calculator): monthly lease payment (PMT) from vehicle price, term, annual rate, and residual value
+- [Lease Cash-Flow IRR Calculator](https://itsolvers.co.kr/en/insights/lease-cashflow-irr-calculator): annualized cash-flow IRR from lease payments, residual value, insurance, vehicle tax, and payment timing
+- [Back-Solve a Lease Payment from a Target IRR](https://itsolvers.co.kr/en/insights/irr-to-rate-calculator): finds the monthly payment that matches a target IRR using a bisection search
+- [Lease Overview](https://itsolvers.co.kr/en/insights/lease-overview): definition, accounting, classification, modifications, and types of leases under K-IFRS 1116
+- [Lease Terminology](https://itsolvers.co.kr/en/insights/lease-terms): 13 lease terms, including residual value, IRR, and purchase option, explained with examples
 - [Lease Revenue Recognition Guide](https://itsolvers.co.kr/en/insights/lease-revenue-recognition-guide): finance lease vs. operating lease revenue recognition and journal entries
 - [React Native UI Glossary](https://itsolvers.co.kr/en/insights/react-native-ui-glossary): 50 common, 24 effect, 12 designer, and 20 latest terms, compared by Android and iPhone names, with previews and code
 - [Web UI Glossary](https://itsolvers.co.kr/en/insights/web-ui-glossary): 105 web UI terms with interactive examples and code
