@@ -17,7 +17,7 @@
 - [K캡처](https://itsolvers.co.kr/insights/kcapture): 맥(Mac)에서 스크롤 캡처 지원, 화면 캡처·화면 녹화 데스크톱 프로그램. Mac(Apple Silicon)·Windows용, 비상업적 용도 무료, 광고·회원가입·네트워크 통신 없음
 - [모아모아 플레이어](https://itsolvers.co.kr/insights/justgrab-player): 영상 링크를 MP3·MP4로 저장하고 재생목록으로 듣는 무료 데스크톱 프로그램. Windows·Mac·Linux용, 광고·회원가입 없음
 - [SoundStaff – MIDI·음원을 악보로](https://itsolvers.co.kr/insights/soundstaff): MIDI 파일이나 음원을 악보(PDF)와 MusicXML로 바꿔 주는 무료 웹앱. 파일은 브라우저 안에서만 처리되고 타악기·파트보를 지원하며 MusicXML을 악보 프로그램에서 열어 고칠 수 있음
-- [PaperKeeper (출시 예정)](https://itsolvers.co.kr/insights/paperkeeper): 책·악보·문서를 폰으로 스캔해 PDF로 만들고 글자 검색과 손글씨 메모를 지원하는 안드로이드 앱. 회원가입·서버·광고 없이 폰 안에서만 동작
+- [PaperKeeper](https://itsolvers.co.kr/insights/paperkeeper): 책·악보·문서를 폰으로 스캔해 PDF로 만들고 글자 검색과 손글씨 메모를 지원하는 안드로이드 앱. 회원가입·서버·광고 없이 폰 안에서만 동작
 - [구독 없는 전자계약서·전자서명](https://itsolvers.co.kr/insights/e-contract): 구독료 없이 직접 설치해 쓰는 전자계약서. PDF 업로드, 링크 전송, 휴대폰 서명, 서명 이력과 문서 지문
 - [리스 견적 내기 (진행중)](https://itsolvers.co.kr/insights/lease-estimate): 차량·기간·금리 조건으로 리스 견적을 내 보는 학습용 웹 도구. 개발 중
 - [개발자를 위한 회계 – 계정과목 퀴즈](https://itsolvers.co.kr/insights/account-quiz): 계정과목을 퀴즈로 익히는 개발자용 회계 기초 학습 도구
@@ -45,7 +45,7 @@
 - [Contact](https://itsolvers.co.kr/en/contact): development, maintenance, IT asset, content correction, and partnership inquiries
 - [Privacy Policy](https://itsolvers.co.kr/en/privacy): what personal information is collected, why, how long it is kept, and your rights
 - [SoundStaff – Turn MIDI and Audio into Sheet Music](https://itsolvers.co.kr/en/insights/soundstaff): free web app that turns MIDI files or audio into sheet music (PDF) and MusicXML; files are processed only in the browser with percussion staves and per-instrument parts; MusicXML can be edited in a notation program
-- [PaperKeeper (coming soon)](https://itsolvers.co.kr/en/insights/paperkeeper): Android app that scans books, scores, and papers into PDFs with text search and handwritten notes
+- [PaperKeeper](https://itsolvers.co.kr/en/insights/paperkeeper): Android app that scans books, scores, and papers into PDFs with text search and handwritten notes
 - [E-Contract Signing Without a Subscription](https://itsolvers.co.kr/en/insights/e-contract): self-installed e-contract and e-signature service; upload a PDF, send one link, and the other party signs on a phone without an account or app
 - [Get a Lease Estimate (in progress)](https://itsolvers.co.kr/en/insights/lease-estimate): learning tool that builds a lease estimate from vehicle, term, and interest rate; supports Hyundai passenger cars only and is available in Korean only
 - [Accounting for Developers – Account Title Quiz](https://itsolvers.co.kr/en/insights/account-quiz): quiz-based tool for developers to learn basic accounting and account titles
