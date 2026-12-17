@@ -86,9 +86,20 @@
     .lease-overview .card ol.how.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); max-width: 640px; }
     .points { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 12px 0 20px; font-weight: 800; font-size: 18px; }
     .points a { display: inline-block; padding: 8px 0; }
-    .facts { width: 100%; border-collapse: collapse; }
-    .facts th, .facts td { padding: 8px 10px 8px 0; border-bottom: 1px solid rgba(128, 128, 128, .3); text-align: left; vertical-align: top; }
-    .facts th { width: 34%; }
+    .lease-overview .card ul.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0; padding: 0; list-style: none; }
+    .lease-overview .card .stats li { margin: 0; padding: 16px 10px; border-radius: 16px; background: rgba(171, 35, 48, .07); text-align: center; }
+    .stats b { display: block; font-size: clamp(26px, 8vw, 36px); line-height: 1.15; font-weight: 800; color: #ab2330; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .stats small { font-size: .5em; margin-left: 2px; }
+    .stats span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.45; word-break: keep-all; }
+    .info { margin: 0; }
+    .info div { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 12px; align-content: start; padding: 14px 0; border-top: 1px solid rgba(128, 128, 128, .25); }
+    .info svg { width: 24px; height: 24px; grid-row: span 2; fill: none; stroke: #ab2330; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .info dt { font-weight: 800; }
+    .info dd { margin: 0; }
+    html.dark-mode .stats li { background: rgba(255, 180, 84, .1); }
+    html.dark-mode .stats b { color: #ffb454; }
+    html.dark-mode .info svg { stroke: #ffb454; }
+    @media (min-width: 760px) { .lease-overview .card ul.stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } .info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 24px; } }
     #faq h3 { margin: 18px 0 4px; font-size: 17px; }
     #faq p { margin: 0; }
   </style>
@@ -279,16 +290,17 @@
     <section class="card" id="summary">
       <h2>방구석 Gym 한눈에 보기</h2>
       <p><strong>방구석 Gym은 집에서 맨몸 운동을 할 때 루틴을 만들어 주고 횟수를 말로 세어 주는 무료 홈트 웹앱이에요.</strong> 아이티해결단이 만들었어요.</p>
-      <table class="facts">
-        <tbody>
-          <tr><th scope="row">비용</th><td>무료, 회원가입 없음</td></tr>
-          <tr><th scope="row">쓰는 곳</th><td>아이폰 Safari, 안드로이드 Chrome, PC 브라우저</td></tr>
-          <tr><th scope="row">운동</th><td>프로그램 18개, 운동 41개, 직접 등록 가능</td></tr>
-          <tr><th scope="row">한 번 운동 시간</th><td>20분, 30분, 45분 중에서 설정</td></tr>
-          <tr><th scope="row">기록 저장</th><td>쓰는 브라우저 안에만</td></tr>
-          <tr><th scope="row">안드로이드 앱</th><td>준비 중</td></tr>
-        </tbody>
-      </table>
+      <ul class="stats">
+        <li><b>0<small>원</small></b><span>회원가입 없이 무료</span></li>
+        <li><b>18<small>개</small></b><span>운동 프로그램</span></li>
+        <li><b>41<small>개</small></b><span>운동, 직접 등록도 가능</span></li>
+        <li><b>20~45<small>분</small></b><span>20·30·45분 중 선택</span></li>
+      </ul>
+      <dl class="info">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18h3"/></svg><dt>쓰는 곳</dt><dd>아이폰 Safari, 안드로이드 Chrome, PC 브라우저</dd></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><dt>기록 저장</dt><dd>쓰는 브라우저 안에만 저장해요</dd></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg><dt>안드로이드 앱</dt><dd>준비 중이에요. 내 목소리 녹음은 앱에서 돼요</dd></div>
+      </dl>
     </section>
 
     <section class="card feature" id="make">
