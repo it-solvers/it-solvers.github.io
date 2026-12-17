@@ -31,7 +31,7 @@
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="React Native 자주 쓰는 용어 50개와 최신 용어 20개를 Android·iPhone 명칭 비교와 함께 정리하고, 눌러 보는 미리보기와 복사해서 쓰는 코드를 담았습니다.">
+  <meta name="description" content="React Native 자주 쓰는 용어 50개, 화면 효과 12개, 재미있는 효과 12개, 최신 용어 20개를 Android·iPhone 명칭 비교와 함께 정리하고, 눌러 보는 미리보기와 복사해서 쓰는 코드를 담았습니다.">
   <title>React Native UI 용어 사전 | 안드로이드·아이폰 용어 비교 | 아이티해결단</title>
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://itsolvers.co.kr/insights/react-native-ui-glossary">
@@ -43,7 +43,7 @@
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="아이티해결단 (IT Solvers)">
   <meta property="og:title" content="React Native UI 용어 사전 | 안드로이드·아이폰 용어 비교">
-  <meta property="og:description" content="React Native 자주 쓰는 용어 50개와 최신 용어 20개를 Android·iPhone 명칭 비교와 함께 정리하고, 눌러 보는 미리보기와 복사해서 쓰는 코드를 담았습니다.">
+  <meta property="og:description" content="React Native 자주 쓰는 용어 50개, 화면 효과 12개, 재미있는 효과 12개, 최신 용어 20개를 Android·iPhone 명칭 비교와 함께 정리하고, 눌러 보는 미리보기와 복사해서 쓰는 코드를 담았습니다.">
   <meta property="og:url" content="https://itsolvers.co.kr/insights/react-native-ui-glossary">
   <meta property="og:image" content="https://itsolvers.co.kr/images/og/react-native-ui-glossary.png">
   <meta property="og:image:width" content="1200">
@@ -51,7 +51,7 @@
   <meta property="og:image:alt" content="React Native UI 용어 사전: Android vs iPhone">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="React Native UI 용어 사전 | 안드로이드·아이폰 용어 비교">
-  <meta name="twitter:description" content="React Native 자주 쓰는 용어 50개와 최신 용어 20개를 Android·iPhone 명칭 비교와 함께 정리하고, 눌러 보는 미리보기와 복사해서 쓰는 코드를 담았습니다.">
+  <meta name="twitter:description" content="React Native 자주 쓰는 용어 50개, 화면 효과 12개, 재미있는 효과 12개, 최신 용어 20개를 Android·iPhone 명칭 비교와 함께 정리하고, 눌러 보는 미리보기와 복사해서 쓰는 코드를 담았습니다.">
   <meta name="twitter:image" content="https://itsolvers.co.kr/images/og/react-native-ui-glossary.png">
   <script type="application/ld+json">
 {
@@ -59,7 +59,7 @@
   "@type": "Article",
   "headline": "React Native UI 용어 사전",
   "inLanguage": "ko-KR",
-  "description": "React Native 자주 쓰는 용어 50개와 최신 용어 20개를 Android·iPhone 명칭 비교와 함께 정리하고, 눌러 보는 미리보기와 복사해서 쓰는 코드를 담았습니다.",
+  "description": "React Native 자주 쓰는 용어 50개, 화면 효과 12개, 재미있는 효과 12개, 최신 용어 20개를 Android·iPhone 명칭 비교와 함께 정리하고, 눌러 보는 미리보기와 복사해서 쓰는 코드를 담았습니다.",
   "url": "https://itsolvers.co.kr/insights/react-native-ui-glossary",
   "mainEntityOfPage": "https://itsolvers.co.kr/insights/react-native-ui-glossary",
   "image": "https://itsolvers.co.kr/images/og/react-native-ui-glossary.png",
@@ -458,6 +458,55 @@ html.dark-mode .item{box-shadow:0 0 0 1px rgba(255,255,255,.04)}
 .phone .pb .over{inset:30px 0 0 0;background:#fff;box-shadow:0 0 16px #0005;transition:transform .2s}
 .phone.android .pb .over{transform:translateX(30%) scale(.86);border-radius:20px}
 .phone.ios .pb .over{transform:translateX(40%)}
+.phone .fx-shadow{box-shadow:0 calc(var(--s,10px)/2) var(--s,10px) #0005;padding:22px}
+.phone .fx-grad{width:150px;height:110px;border-radius:16px;display:grid;place-items:center;color:#fff;font:800 24px/1 sans-serif;background:linear-gradient(135deg,#1d4ed8,#15803d)}
+.phone .fx-grad.on{background:linear-gradient(0deg,#1d4ed8,#15803d)}
+.phone .fx-blur{position:relative;padding:10px;font-weight:700}
+.phone .fx-glass{position:absolute;inset:0;background:#fff3;backdrop-filter:blur(var(--b,4px));-webkit-backdrop-filter:blur(var(--b,4px));border-radius:10px}
+.phone .fx-op{opacity:calc(var(--o,60%))}
+.phone .fx-tf{transform:rotate(var(--r,30deg))}
+.phone .fx-flt{transition:filter .3s}
+.phone.android .fx-flt.on{filter:grayscale(1)}
+.phone.ios .fx-flt.on{filter:brightness(.5)}
+.phone .fx-fade{transition:opacity .4s}
+.phone .fx-fade.on{opacity:0}
+.phone .fx-spring.on{animation:fxspring .6s ease-out}
+@keyframes fxspring{0%{transform:scale(.6)}40%{transform:scale(1.25)}65%{transform:scale(.92)}100%{transform:scale(1)}}
+.phone .fx-enter{opacity:0;transform:translateY(-24px);transition:opacity .3s,transform .3s}
+.phone .fx-enter.on{opacity:1;transform:none}
+.phone .fx-hero{height:130px;display:grid;place-items:center;background:#e0edf7;font-size:56px}
+.phone .plx{padding:0}
+.phone .fx-body{position:relative;background:#fff;padding:0 12px}
+.phone.android .stack.tr .detail{transform:translateY(40px);opacity:0;pointer-events:none;transition:transform .3s,opacity .3s}
+.phone.android .stack.tr.on .detail{transform:none;opacity:1;pointer-events:auto}
+.phone .burst,.phone .float{position:relative}
+.phone .bit{position:absolute;left:50%;top:50%;width:7px;height:11px;pointer-events:none;animation:fxbit .9s ease-out forwards}
+@keyframes fxbit{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+.phone .hrt{position:absolute;left:50%;bottom:50%;pointer-events:none;animation:fxrise 1.5s linear forwards}
+@keyframes fxrise{50%{transform:translate(var(--x),-60px)}to{transform:translate(0,-130px);opacity:0}}
+.phone .dbl{position:relative;width:130px;height:130px;border-radius:16px;background:#e0edf7;font-size:56px;touch-action:manipulation;user-select:none}
+.phone .bigheart{position:absolute;inset:0;display:grid;place-items:center;font-size:72px;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.8,.6,1)}
+.phone .dbl.on .bigheart{transform:scale(1)}
+.phone .fx-shake.on{animation:fxshake .35s}
+@keyframes fxshake{20%,60%{transform:translateX(10px)}40%,80%{transform:translateX(-10px)}}
+.phone .fx-pulse{width:44px;height:44px;border-radius:50%;background:#ab2330;color:#fff;display:grid;place-items:center;animation:fxpulse 1.2s infinite}
+@keyframes fxpulse{from{box-shadow:0 0 0 0 #ab233099}to{box-shadow:0 0 0 26px #ab233000}}
+.phone .flip{width:110px;height:150px;border-radius:14px;background:#1d4ed8;color:#fff;font:800 20px sans-serif;transition:transform .5s,background 0s .25s}
+.phone .flip:after{content:"Apple"}
+.phone .flip.on{transform:rotateY(180deg);background:#1d6444}
+.phone .flip.on:after{content:"🍎";display:inline-block;transform:scaleX(-1);font-size:44px}
+.phone .drag{width:130px;height:160px;border-radius:18px;background:#e0edf7;display:grid;place-items:center;font-size:56px;cursor:grab;touch-action:none;user-select:none;transition:transform .2s}
+.phone .dots{display:flex;gap:6px;padding:14px 16px;border-radius:24px;background:#eee}
+.phone .dots i{width:10px;height:10px;border-radius:50%;background:#666;animation:fxdot .9s infinite}
+.phone .dots i:nth-child(2){animation-delay:.15s}
+.phone .dots i:nth-child(3){animation-delay:.3s}
+@keyframes fxdot{30%{transform:translateY(-8px)}60%{transform:none}}
+.phone .shim{height:48px;border-radius:12px;margin-top:14px;background:linear-gradient(90deg,#ddd 30%,#f6f6f6 50%,#ddd 70%) 0 0/300% 100%;animation:fxshim 1.2s linear infinite}
+@keyframes fxshim{from{background-position:100% 0}to{background-position:0 0}}
+.phone .fx-buzz{font-size:44px}
+.phone .fx-buzz.on{animation:fxshake .2s 2}
+.phone .fx-lot{font-size:72px}
+.phone .fx-lot.on{animation:fxspring .7s ease-out}
 .flow{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0}
 .flow b{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 16px;font:600 13px var(--mono);text-align:center;max-width:100%;overflow-wrap:anywhere}
 .flow span{color:var(--accent)}
@@ -491,7 +540,7 @@ html.dark-mode .item{box-shadow:0 0 0 1px rgba(255,255,255,.04)}
     </details>
     <details class="gloss">
       <summary>Android · iPhone 용어 비교표</summary>
-      <div class="cmp-wrap"><table class="cmp"><thead><tr><th>React Native</th><th>Android</th><th>iPhone</th></tr></thead><tbody><tr><td><a href="#safe-area">SafeAreaView</a></td><td>Window Insets (Edge-to-edge)</td><td>Safe Area</td></tr><tr><td><a href="#scrollview">ScrollView</a></td><td>ScrollView</td><td>Scroll View</td></tr><tr><td><a href="#view">View</a></td><td>ViewGroup · Box</td><td>UIView · Stack</td></tr><tr><td><a href="#status-bar">StatusBar</a></td><td>Status Bar</td><td>Status Bar</td></tr><tr><td><a href="#text">Text</a></td><td>TextView · Text</td><td>Label · Text</td></tr><tr><td><a href="#image">Image</a></td><td>ImageView · Image</td><td>UIImageView · Image</td></tr><tr><td><a href="#card">Card</a></td><td>Card</td><td>Card (GroupBox)</td></tr><tr><td><a href="#chip">Chip</a></td><td>Chip</td><td>(—) Capsule Button</td></tr><tr><td><a href="#badge">Badge</a></td><td>Badge</td><td>Badge</td></tr><tr><td><a href="#icon">Icon</a></td><td>Material Symbols</td><td>SF Symbols</td></tr><tr><td><a href="#webview">WebView</a></td><td>WebView</td><td>WKWebView · SFSafariViewController</td></tr><tr><td><a href="#flatlist">FlatList</a></td><td>RecyclerView · LazyColumn</td><td>List · Table View</td></tr><tr><td><a href="#section-list">SectionList</a></td><td>Sticky Header</td><td>Section Header</td></tr><tr><td><a href="#pull-to-refresh">RefreshControl</a></td><td>Pull to Refresh</td><td>Refresh Control</td></tr><tr><td><a href="#empty-state">ListEmptyComponent</a></td><td>Empty State</td><td>Content Unavailable View</td></tr><tr><td><a href="#swipe-actions">ReanimatedSwipeable</a></td><td>Swipe to Dismiss</td><td>Swipe Actions</td></tr><tr><td><a href="#divider">ItemSeparatorComponent</a></td><td>Divider</td><td>Separator</td></tr><tr><td><a href="#carousel">Carousel</a></td><td>Carousel · Pager</td><td>Page View</td></tr><tr><td><a href="#accordion">Accordion</a></td><td>Expandable List</td><td>Disclosure Group</td></tr><tr><td><a href="#pressable">Pressable</a></td><td>Button (Ripple)</td><td>Button (Highlight)</td></tr><tr><td><a href="#keyboard-avoiding">KeyboardAvoidingView</a></td><td>Text Field · IME (Soft Keyboard)</td><td>Text Field · Keyboard</td></tr><tr><td><a href="#switch">Switch · useColorScheme</a></td><td>Switch</td><td>Toggle (Switch)</td></tr><tr><td><a href="#segmented-control">Segmented Control</a></td><td>Segmented Button</td><td>Segmented Control</td></tr><tr><td><a href="#fab">FAB (Floating Action Button)</a></td><td>Floating Action Button</td><td>Toolbar Button (+)</td></tr><tr><td><a href="#button">Button</a></td><td>Button</td><td>UIButton</td></tr><tr><td><a href="#text-input">TextInput</a></td><td>EditText · Text Field</td><td>UITextField · Text Field</td></tr><tr><td><a href="#checkbox">Checkbox</a></td><td>Checkbox</td><td>(—) Toggle · Checkmark</td></tr><tr><td><a href="#radio">Radio Button</a></td><td>RadioButton</td><td>(—) Picker · Checkmark</td></tr><tr><td><a href="#slider">Slider</a></td><td>Slider · SeekBar</td><td>Slider</td></tr><tr><td><a href="#picker">Picker</a></td><td>Dropdown Menu · Spinner</td><td>Picker (Wheel · Menu)</td></tr><tr><td><a href="#date-picker">DateTimePicker</a></td><td>Date Picker · Time Picker</td><td>Date Picker</td></tr><tr><td><a href="#search-bar">Search Bar</a></td><td>Search Bar · SearchView</td><td>Search Bar</td></tr><tr><td><a href="#modal">Modal</a></td><td>Dialog</td><td>Modal Presentation</td></tr><tr><td><a href="#bottom-sheet">Bottom Sheet</a></td><td>Bottom Sheet</td><td>Sheet</td></tr><tr><td><a href="#bottom-tab">Bottom Tab Navigator</a></td><td>Navigation Bar</td><td>Tab Bar</td></tr><tr><td><a href="#stack">Stack Navigator</a></td><td>Top App Bar</td><td>Navigation Bar</td></tr><tr><td><a href="#drawer">Drawer Navigator</a></td><td>Navigation Drawer</td><td>Sidebar</td></tr><tr><td><a href="#alert">Alert</a></td><td>AlertDialog</td><td>Alert</td></tr><tr><td><a href="#action-sheet">ActionSheetIOS</a></td><td>Bottom Sheet (Menu)</td><td>Action Sheet</td></tr><tr><td><a href="#top-tabs">Material Top Tabs</a></td><td>Tabs (Primary · Secondary)</td><td>Segmented Control</td></tr><tr><td><a href="#activity-indicator">ActivityIndicator</a></td><td>Circular Progress Indicator</td><td>Activity Indicator</td></tr><tr><td><a href="#toast">Toast (Animated)</a></td><td>Toast · Snackbar</td><td>(기본 부품 없음) Banner</td></tr><tr><td><a href="#skeleton">Skeleton (Animated)</a></td><td>Placeholder · Shimmer</td><td>Placeholder (Redacted)</td></tr><tr><td><a href="#progress-bar">Progress Bar</a></td><td>Linear Progress Indicator</td><td>Progress View</td></tr><tr><td><a href="#splash">Splash Screen</a></td><td>Splash Screen</td><td>Launch Screen</td></tr><tr><td><a href="#expo-ui">Expo UI</a></td><td>Jetpack Compose</td><td>SwiftUI</td></tr><tr><td><a href="#liquid-glass">Liquid Glass</a></td><td>(—) Blur · Tonal Surface</td><td>Liquid Glass</td></tr><tr><td><a href="#material-expressive">Material 3 Expressive</a></td><td>Material 3 Expressive</td><td>(—)</td></tr><tr><td><a href="#predictive-back">Predictive Back</a></td><td>Predictive Back</td><td>Swipe Back</td></tr></tbody></table></div>
+      <div class="cmp-wrap"><table class="cmp"><thead><tr><th>React Native</th><th>Android</th><th>iPhone</th></tr></thead><tbody><tr><td><a href="#safe-area">SafeAreaView</a></td><td>Window Insets (Edge-to-edge)</td><td>Safe Area</td></tr><tr><td><a href="#scrollview">ScrollView</a></td><td>ScrollView</td><td>Scroll View</td></tr><tr><td><a href="#view">View</a></td><td>ViewGroup · Box</td><td>UIView · Stack</td></tr><tr><td><a href="#status-bar">StatusBar</a></td><td>Status Bar</td><td>Status Bar</td></tr><tr><td><a href="#text">Text</a></td><td>TextView · Text</td><td>Label · Text</td></tr><tr><td><a href="#image">Image</a></td><td>ImageView · Image</td><td>UIImageView · Image</td></tr><tr><td><a href="#card">Card</a></td><td>Card</td><td>Card (GroupBox)</td></tr><tr><td><a href="#chip">Chip</a></td><td>Chip</td><td>(—) Capsule Button</td></tr><tr><td><a href="#badge">Badge</a></td><td>Badge</td><td>Badge</td></tr><tr><td><a href="#icon">Icon</a></td><td>Material Symbols</td><td>SF Symbols</td></tr><tr><td><a href="#webview">WebView</a></td><td>WebView</td><td>WKWebView · SFSafariViewController</td></tr><tr><td><a href="#flatlist">FlatList</a></td><td>RecyclerView · LazyColumn</td><td>List · Table View</td></tr><tr><td><a href="#section-list">SectionList</a></td><td>Sticky Header</td><td>Section Header</td></tr><tr><td><a href="#pull-to-refresh">RefreshControl</a></td><td>Pull to Refresh</td><td>Refresh Control</td></tr><tr><td><a href="#empty-state">ListEmptyComponent</a></td><td>Empty State</td><td>Content Unavailable View</td></tr><tr><td><a href="#swipe-actions">ReanimatedSwipeable</a></td><td>Swipe to Dismiss</td><td>Swipe Actions</td></tr><tr><td><a href="#divider">ItemSeparatorComponent</a></td><td>Divider</td><td>Separator</td></tr><tr><td><a href="#carousel">Carousel</a></td><td>Carousel · Pager</td><td>Page View</td></tr><tr><td><a href="#accordion">Accordion</a></td><td>Expandable List</td><td>Disclosure Group</td></tr><tr><td><a href="#pressable">Pressable</a></td><td>Button (Ripple)</td><td>Button (Highlight)</td></tr><tr><td><a href="#keyboard-avoiding">KeyboardAvoidingView</a></td><td>Text Field · IME (Soft Keyboard)</td><td>Text Field · Keyboard</td></tr><tr><td><a href="#switch">Switch · useColorScheme</a></td><td>Switch</td><td>Toggle (Switch)</td></tr><tr><td><a href="#segmented-control">Segmented Control</a></td><td>Segmented Button</td><td>Segmented Control</td></tr><tr><td><a href="#fab">FAB (Floating Action Button)</a></td><td>Floating Action Button</td><td>Toolbar Button (+)</td></tr><tr><td><a href="#button">Button</a></td><td>Button</td><td>UIButton</td></tr><tr><td><a href="#text-input">TextInput</a></td><td>EditText · Text Field</td><td>UITextField · Text Field</td></tr><tr><td><a href="#checkbox">Checkbox</a></td><td>Checkbox</td><td>(—) Toggle · Checkmark</td></tr><tr><td><a href="#radio">Radio Button</a></td><td>RadioButton</td><td>(—) Picker · Checkmark</td></tr><tr><td><a href="#slider">Slider</a></td><td>Slider · SeekBar</td><td>Slider</td></tr><tr><td><a href="#picker">Picker</a></td><td>Dropdown Menu · Spinner</td><td>Picker (Wheel · Menu)</td></tr><tr><td><a href="#date-picker">DateTimePicker</a></td><td>Date Picker · Time Picker</td><td>Date Picker</td></tr><tr><td><a href="#search-bar">Search Bar</a></td><td>Search Bar · SearchView</td><td>Search Bar</td></tr><tr><td><a href="#modal">Modal</a></td><td>Dialog</td><td>Modal Presentation</td></tr><tr><td><a href="#bottom-sheet">Bottom Sheet</a></td><td>Bottom Sheet</td><td>Sheet</td></tr><tr><td><a href="#bottom-tab">Bottom Tab Navigator</a></td><td>Navigation Bar</td><td>Tab Bar</td></tr><tr><td><a href="#stack">Stack Navigator</a></td><td>Top App Bar</td><td>Navigation Bar</td></tr><tr><td><a href="#drawer">Drawer Navigator</a></td><td>Navigation Drawer</td><td>Sidebar</td></tr><tr><td><a href="#alert">Alert</a></td><td>AlertDialog</td><td>Alert</td></tr><tr><td><a href="#action-sheet">ActionSheetIOS</a></td><td>Bottom Sheet (Menu)</td><td>Action Sheet</td></tr><tr><td><a href="#top-tabs">Material Top Tabs</a></td><td>Tabs (Primary · Secondary)</td><td>Segmented Control</td></tr><tr><td><a href="#activity-indicator">ActivityIndicator</a></td><td>Circular Progress Indicator</td><td>Activity Indicator</td></tr><tr><td><a href="#toast">Toast (Animated)</a></td><td>Toast · Snackbar</td><td>(기본 부품 없음) Banner</td></tr><tr><td><a href="#skeleton">Skeleton (Animated)</a></td><td>Placeholder · Shimmer</td><td>Placeholder (Redacted)</td></tr><tr><td><a href="#progress-bar">Progress Bar</a></td><td>Linear Progress Indicator</td><td>Progress View</td></tr><tr><td><a href="#splash">Splash Screen</a></td><td>Splash Screen</td><td>Launch Screen</td></tr><tr><td><a href="#expo-ui">Expo UI</a></td><td>Jetpack Compose</td><td>SwiftUI</td></tr><tr><td><a href="#box-shadow">boxShadow</a></td><td>Elevation · Shadow</td><td>Shadow</td></tr><tr><td><a href="#gradient">backgroundImage (linear-gradient)</a></td><td>Gradient (Brush)</td><td>Gradient</td></tr><tr><td><a href="#blur">BlurView (expo-blur)</a></td><td>RenderEffect Blur</td><td>Blur · Material</td></tr><tr><td><a href="#opacity">opacity</a></td><td>alpha</td><td>Opacity (alpha)</td></tr><tr><td><a href="#transform">transform</a></td><td>graphicsLayer · View Property</td><td>Transform</td></tr><tr><td><a href="#filter">filter</a></td><td>RenderEffect · ColorFilter</td><td>Filter (Core Image)</td></tr><tr><td><a href="#android-ripple">android_ripple</a></td><td>Ripple</td><td>Highlight</td></tr><tr><td><a href="#fade">Animated.timing (Fade)</a></td><td>Fade</td><td>Cross Dissolve · Fade</td></tr><tr><td><a href="#spring">Animated.spring</a></td><td>Spring (Physics-based)</td><td>Spring Animation</td></tr><tr><td><a href="#entering-exiting">entering · exiting (Reanimated)</a></td><td>Enter · Exit Transition</td><td>Transition</td></tr><tr><td><a href="#parallax">Animated.event (Parallax)</a></td><td>Collapsing Toolbar (Parallax)</td><td>Stretchy Header · Parallax</td></tr><tr><td><a href="#screen-transition">animation (Native Stack)</a></td><td>Activity · Fragment Transition</td><td>Push · Modal Presentation</td></tr><tr><td><a href="#confetti">Confetti</a></td><td>(—) Particle Animation</td><td>(—) CAEmitterLayer</td></tr><tr><td><a href="#double-tap-like">Double Tap Like</a></td><td>Double Tap</td><td>Double Tap</td></tr><tr><td><a href="#floating-reactions">Floating Reactions</a></td><td>(—)</td><td>(—)</td></tr><tr><td><a href="#shake">Shake</a></td><td>(—) Shake Animation</td><td>Shake</td></tr><tr><td><a href="#pulse">Animated.loop (Pulse)</a></td><td>(—) Infinite Animation</td><td>Pulse · Breathing</td></tr><tr><td><a href="#card-flip">Card Flip (rotateY)</a></td><td>(—) Flip Animation</td><td>Flip Transition</td></tr><tr><td><a href="#swipe-card">PanResponder (Swipe Card)</a></td><td>Swipe Gesture</td><td>Swipe Gesture</td></tr><tr><td><a href="#count-up">Count Up</a></td><td>(—) ValueAnimator</td><td>Numeric Text Transition</td></tr><tr><td><a href="#typing-indicator">Typing Indicator</a></td><td>(—) Typing Indicator</td><td>Typing Indicator</td></tr><tr><td><a href="#shimmer">Shimmer</a></td><td>Shimmer</td><td>Shimmer · Redacted</td></tr><tr><td><a href="#haptics">Haptics (expo-haptics)</a></td><td>Haptic Feedback</td><td>Haptics (Taptic Engine)</td></tr><tr><td><a href="#lottie">LottieView (lottie-react-native)</a></td><td>Lottie</td><td>Lottie</td></tr><tr><td><a href="#liquid-glass">Liquid Glass</a></td><td>(—) Blur · Tonal Surface</td><td>Liquid Glass</td></tr><tr><td><a href="#material-expressive">Material 3 Expressive</a></td><td>Material 3 Expressive</td><td>(—)</td></tr><tr><td><a href="#predictive-back">Predictive Back</a></td><td>Predictive Back</td><td>Swipe Back</td></tr></tbody></table></div>
     </details>
     <details class="gloss">
       <summary>공통 용어 보기</summary>
@@ -2435,6 +2484,982 @@ const ITEMS=[
   "code": "import { useEffect, useState } from 'react';\nimport { Text, View } from 'react-native';\nimport * as SplashScreen from 'expo-splash-screen';\n\n// 준비가 끝날 때까지 시작 화면을 붙잡아 둡니다.\nSplashScreen.preventAutoHideAsync();\n\nexport default function App() {\n  const [ready, setReady] = useState(false);\n  useEffect(() => {\n    const timer = setTimeout(() => setReady(true), 500);\n    return () => clearTimeout(timer);\n  }, []);\n  if (!ready) return null;\n  return (\n    <View style={{ flex: 1, justifyContent: 'center' }} onLayout={() => SplashScreen.hide()}>\n      <Text>준비 완료<\/Text>\n    <\/View>\n  );\n}"
  },
  {
+ "id": "box-shadow",
+ "cat": "fx",
+ "en": "boxShadow",
+ "ko": "그림자",
+ "ios": "Shadow",
+ "android": "Elevation · Shadow",
+ "diff": "Android는 높이(elevation)로 그림자를 만드는 방식에, iPhone은 shadow 속성으로 색·번짐을 정하는 방식에 익숙합니다. boxShadow 는 두 곳을 같은 문법으로 씁니다.",
+ "desc": "상자 아래에 그림자를 깔아 떠 있는 것처럼 보이게 합니다.",
+ "use": "카드, 떠 있는 버튼, 창",
+ "note": "boxShadow 는 새 아키텍처에서 동작하며, Android 는 9(API 28) 이상이 필요합니다(inset 은 10 이상).",
+ "web": "",
+ "cheat": [
+  [
+   "boxShadow: \"0 8 16 0 #0004\"",
+   "가로 · 세로 · 번짐 · 퍼짐 · 색"
+  ],
+  [
+   "inset",
+   "안쪽 그림자"
+  ],
+  [
+   "elevation",
+   "Android 전용 옛 방식"
+  ]
+ ],
+ "kw": "그림자 Elevation · Shadow Shadow elevation shadowColor shadow 그림자",
+ "terms": [
+  [
+   "Android 명칭",
+   "Elevation · Shadow"
+  ],
+  [
+   "iPhone 명칭",
+   "Shadow"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"boxShadow Android\"><div class=\"pad center\"><div class=\"card2 fxt fx-shadow\"><b>오늘의 빵<\/b><\/div><label class=\"ck\"><input type=\"range\" min=\"0\" max=\"30\" value=\"10\" data-var=\"--s\" data-unit=\"px\" aria-label=\"그림자 크기\"><span class=\"val\">10<\/span><\/label><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"boxShadow iPhone\"><div class=\"pad center\"><div class=\"card2 fxt fx-shadow\"><b>오늘의 빵<\/b><\/div><label class=\"ck\"><input type=\"range\" min=\"0\" max=\"30\" value=\"10\" data-var=\"--s\" data-unit=\"px\" aria-label=\"그림자 크기\"><span class=\"val\">10<\/span><\/label><\/div><\/div><\/figure><\/div>",
+ "code": "import { useState } from 'react';\nimport { Button, Text, View } from 'react-native';\n\nexport default function App() {\n  const [high, setHigh] = useState(false);\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', padding: 32, gap: 24 }}>\n      <View\n        style={{\n          backgroundColor: '#fff',\n          borderRadius: 16,\n          padding: 24,\n          // 가로, 세로, 번짐, 퍼짐, 색 순서입니다.\n          boxShadow: high ? '0 16 32 0 #00000040' : '0 4 8 0 #00000030',\n        }}>\n        <Text>오늘의 빵<\/Text>\n      <\/View>\n      <Button title=\"그림자 바꾸기\" onPress={() => setHigh(!high)} />\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "gradient",
+ "cat": "fx",
+ "en": "backgroundImage (linear-gradient)",
+ "ko": "그라디언트",
+ "ios": "Gradient",
+ "android": "Gradient (Brush)",
+ "diff": "두 운영체제에서 같은 문법으로 쓰며 보이는 결과도 거의 같습니다.",
+ "desc": "색이 서서히 다른 색으로 바뀌는 배경입니다.",
+ "use": "머리 영역, 버튼, 사진 위 어둡게 덮기",
+ "note": "backgroundImage 는 새 아키텍처 기능입니다. 지원하지 않는 버전에서는 expo-linear-gradient 를 씁니다. 글자를 올릴 때는 모든 위치에서 대비를 확인합니다.",
+ "web": "",
+ "cheat": [
+  [
+   "linear-gradient(135deg, …)",
+   "방향과 색을 지정"
+  ],
+  [
+   "radial-gradient(…)",
+   "가운데에서 퍼지는 모양"
+  ],
+  [
+   "transparent",
+   "투명하게 사라지기"
+  ]
+ ],
+ "kw": "그라디언트 Gradient (Brush) Gradient linear gradient 그라데이션 그라디언트 LinearGradient",
+ "terms": [
+  [
+   "Android 명칭",
+   "Gradient (Brush)"
+  ],
+  [
+   "iPhone 명칭",
+   "Gradient"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"backgroundImage (linear-gradient) Android\"><div class=\"pad center\"><div class=\"fxt fx-grad\">Sale<\/div><button type=\"button\" class=\"btn fxgo\">방향 바꾸기<\/button><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"backgroundImage (linear-gradient) iPhone\"><div class=\"pad center\"><div class=\"fxt fx-grad\">Sale<\/div><button type=\"button\" class=\"btn fxgo\">방향 바꾸기<\/button><\/div><\/div><\/figure><\/div>",
+ "code": "import { Text, View } from 'react-native';\n\nexport default function App() {\n  return (\n    <View\n      style={{\n        flex: 1,\n        justifyContent: 'center',\n        alignItems: 'center',\n        // 135도 방향으로 파랑에서 초록으로 바뀝니다.\n        backgroundImage: 'linear-gradient(135deg, #1d4ed8, #15803d)',\n      }}>\n      <Text style={{ color: '#fff', fontSize: 32, fontWeight: '800' }}>Sale<\/Text>\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "blur",
+ "cat": "fx",
+ "en": "BlurView (expo-blur)",
+ "ko": "블러(흐림)",
+ "ios": "Blur · Material",
+ "android": "RenderEffect Blur",
+ "diff": "iPhone은 뒤 화면을 바로 흐리게 합니다. Android는 흐리게 할 대상을 BlurTargetView 로 감싸 알려 줘야 합니다.",
+ "desc": "뒤에 있는 화면을 흐리게 해서 앞의 내용을 돋보이게 합니다.",
+ "use": "상단 바, 창 뒤 배경, 가려야 하는 정보",
+ "note": "expo-blur 설치가 필요합니다. Android 의 blurMethod 를 지정하지 않으면 흐림 없이 반투명하게만 보입니다. 흐림은 성능을 쓰므로 넓은 영역에 겹쳐 쓰지 않습니다.",
+ "web": "glassmorphism",
+ "cheat": [
+  [
+   "intensity",
+   "흐림 세기(1~100)"
+  ],
+  [
+   "tint",
+   "밝게·어둡게 색 입히기"
+  ],
+  [
+   "blurTarget",
+   "Android 에서 흐릴 대상"
+  ],
+  [
+   "blurMethod",
+   "Android 흐림 방식"
+  ]
+ ],
+ "kw": "블러(흐림) RenderEffect Blur Blur · Material BlurView 흐림 블러 유리 RenderEffect",
+ "terms": [
+  [
+   "Android 명칭",
+   "RenderEffect Blur"
+  ],
+  [
+   "iPhone 명칭",
+   "Blur · Material"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"BlurView (expo-blur) Android\"><div class=\"pad center\"><div class=\"fx-blur\"><p>잔액 1,234,000원<\/p><div class=\"fxt fx-glass\"><\/div><\/div><label class=\"ck\"><input type=\"range\" min=\"0\" max=\"10\" value=\"4\" data-var=\"--b\" data-unit=\"px\" aria-label=\"흐림 세기\"><span class=\"val\">4<\/span><\/label><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"BlurView (expo-blur) iPhone\"><div class=\"pad center\"><div class=\"fx-blur\"><p>잔액 1,234,000원<\/p><div class=\"fxt fx-glass\"><\/div><\/div><label class=\"ck\"><input type=\"range\" min=\"0\" max=\"10\" value=\"4\" data-var=\"--b\" data-unit=\"px\" aria-label=\"흐림 세기\"><span class=\"val\">4<\/span><\/label><\/div><\/div><\/figure><\/div>",
+ "code": "import { ComponentRef, useRef, useState } from 'react';\nimport { Button, Text, View } from 'react-native';\nimport { BlurTargetView, BlurView } from 'expo-blur';\n\nexport default function App() {\n  const [hidden, setHidden] = useState(true);\n  const target = useRef<ComponentRef<typeof View>>(null);\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', padding: 24, gap: 16 }}>\n      <View>\n        {/* 흐리게 할 내용을 BlurTargetView 로 감쌉니다(Android 에 필요). */}\n        <BlurTargetView ref={target}>\n          <Text style={{ fontSize: 28, padding: 24 }}>잔액 1,234,000원<\/Text>\n        <\/BlurTargetView>\n        {hidden && (\n          <BlurView\n            intensity={40}\n            tint=\"light\"\n            blurTarget={target}\n            blurMethod=\"dimezisBlurView\"\n            style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }}\n          />\n        )}\n      <\/View>\n      <Button title={hidden ? '보기' : '가리기'} onPress={() => setHidden(!hidden)} />\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "opacity",
+ "cat": "fx",
+ "en": "opacity",
+ "ko": "투명도",
+ "ios": "Opacity (alpha)",
+ "android": "alpha",
+ "diff": "속성과 결과가 두 운영체제에서 같습니다.",
+ "desc": "부품이 얼마나 비쳐 보이는지 0에서 1 사이 값으로 정합니다.",
+ "use": "비활성 상태, 배경 덮개, 누르는 동안의 표시",
+ "note": "opacity 0 은 안 보여도 눌릴 수 있습니다. 누르지 못하게 하려면 pointerEvents 도 함께 지정합니다.",
+ "web": "",
+ "cheat": [
+  [
+   "opacity: 0.5",
+   "반쯤 비침"
+  ],
+  [
+   "#00000080",
+   "배경색만 반투명하게"
+  ],
+  [
+   "pointerEvents: \"none\"",
+   "터치를 통과시킴"
+  ]
+ ],
+ "kw": "투명도 alpha Opacity (alpha) alpha 투명 반투명",
+ "terms": [
+  [
+   "Android 명칭",
+   "alpha"
+  ],
+  [
+   "iPhone 명칭",
+   "Opacity (alpha)"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"opacity Android\"><div class=\"pad center\"><div class=\"pic fxt fx-op\">🍞<\/div><label class=\"ck\"><input type=\"range\" min=\"0\" max=\"100\" value=\"60\" data-var=\"--o\" data-unit=\"%\" aria-label=\"투명도(%)\"><span class=\"val\">60<\/span><\/label><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"opacity iPhone\"><div class=\"pad center\"><div class=\"pic fxt fx-op\">🍞<\/div><label class=\"ck\"><input type=\"range\" min=\"0\" max=\"100\" value=\"60\" data-var=\"--o\" data-unit=\"%\" aria-label=\"투명도(%)\"><span class=\"val\">60<\/span><\/label><\/div><\/div><\/figure><\/div>",
+ "code": "import { useState } from 'react';\nimport { Button, Text, View } from 'react-native';\n\nexport default function App() {\n  const [dim, setDim] = useState(false);\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 24 }}>\n      {/* opacity 는 안에 든 글자까지 함께 흐려집니다. */}\n      <View style={{ backgroundColor: '#1d6444', borderRadius: 16, padding: 32, opacity: dim ? 0.3 : 1 }}>\n        <Text style={{ color: '#fff' }}>상품 카드<\/Text>\n      <\/View>\n      <Button title={dim ? '또렷하게' : '흐리게'} onPress={() => setDim(!dim)} />\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "transform",
+ "cat": "fx",
+ "en": "transform",
+ "ko": "변형(이동·확대·회전)",
+ "ios": "Transform",
+ "android": "graphicsLayer · View Property",
+ "diff": "같은 문법으로 쓰며, 3D 회전의 원근감은 perspective 값에 따라 달라 보입니다.",
+ "desc": "주변 배치는 그대로 두고 부품만 옮기거나, 키우거나, 돌립니다.",
+ "use": "눌림 표시, 화살표 돌리기, 카드 뒤집기",
+ "note": "배열에 적은 순서대로 계산되므로 순서를 바꾸면 결과가 달라집니다.",
+ "web": "scale",
+ "cheat": [
+  [
+   "{ scale: 1.2 }",
+   "1.2배 크게"
+  ],
+  [
+   "{ rotate: \"45deg\" }",
+   "45도 회전"
+  ],
+  [
+   "{ translateY: -8 }",
+   "위로 8 이동"
+  ],
+  [
+   "{ rotateY: \"180deg\" }",
+   "좌우로 뒤집기"
+  ]
+ ],
+ "kw": "변형(이동·확대·회전) graphicsLayer · View Property Transform scale rotate translate 확대 회전 이동",
+ "terms": [
+  [
+   "Android 명칭",
+   "graphicsLayer · View Property"
+  ],
+  [
+   "iPhone 명칭",
+   "Transform"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"transform Android\"><div class=\"pad center\"><div class=\"pic fxt fx-tf\">⭐<\/div><label class=\"ck\"><input type=\"range\" min=\"0\" max=\"360\" value=\"30\" data-var=\"--r\" data-unit=\"deg\" aria-label=\"회전 각도\"><span class=\"val\">30<\/span><\/label><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"transform iPhone\"><div class=\"pad center\"><div class=\"pic fxt fx-tf\">⭐<\/div><label class=\"ck\"><input type=\"range\" min=\"0\" max=\"360\" value=\"30\" data-var=\"--r\" data-unit=\"deg\" aria-label=\"회전 각도\"><span class=\"val\">30<\/span><\/label><\/div><\/div><\/figure><\/div>",
+ "code": "import { useState } from 'react';\nimport { Button, Text, View } from 'react-native';\n\nexport default function App() {\n  const [turned, setTurned] = useState(false);\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 48 }}>\n      <View\n        style={{\n          width: 100,\n          height: 100,\n          borderRadius: 16,\n          backgroundColor: '#1d4ed8',\n          justifyContent: 'center',\n          alignItems: 'center',\n          // 적은 순서대로 적용됩니다.\n          transform: [{ rotate: turned ? '45deg' : '0deg' }, { scale: turned ? 1.3 : 1 }],\n        }}>\n        <Text style={{ fontSize: 40 }}>⭐<\/Text>\n      <\/View>\n      <Button title=\"돌리기\" onPress={() => setTurned(!turned)} />\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "filter",
+ "cat": "fx",
+ "en": "filter",
+ "ko": "필터(흑백·밝기)",
+ "ios": "Filter (Core Image)",
+ "android": "RenderEffect · ColorFilter",
+ "diff": "Android는 흑백·채도·밝기 등 여러 필터를 쓸 수 있지만, iPhone은 brightness 와 opacity 만 동작합니다.",
+ "desc": "부품 전체에 흑백, 밝기 같은 색 효과를 입힙니다.",
+ "use": "품절 상품 흑백 처리, 눌림 표시",
+ "note": "filter 는 새 아키텍처 기능입니다. iPhone 에서도 흑백이 필요하면 흑백 그림을 따로 준비하거나 Skia 같은 라이브러리를 씁니다.",
+ "web": "",
+ "cheat": [
+  [
+   "filter: [{ brightness: 1.2 }]",
+   "밝게(두 운영체제)"
+  ],
+  [
+   "{ grayscale: 1 }",
+   "흑백(Android)"
+  ],
+  [
+   "{ blur: 4 }",
+   "흐림(Android 12 이상)"
+  ]
+ ],
+ "kw": "필터(흑백·밝기) RenderEffect · ColorFilter Filter (Core Image) grayscale brightness 흑백 밝기 필터",
+ "terms": [
+  [
+   "Android 명칭",
+   "RenderEffect · ColorFilter"
+  ],
+  [
+   "iPhone 명칭",
+   "Filter (Core Image)"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"filter Android\"><div class=\"pad center\"><div class=\"pic fxt fx-flt\">🍓<\/div><button type=\"button\" class=\"btn fxgo\">필터 켜기·끄기<\/button><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"filter iPhone\"><div class=\"pad center\"><div class=\"pic fxt fx-flt\">🍓<\/div><button type=\"button\" class=\"btn fxgo\">필터 켜기·끄기<\/button><\/div><\/div><\/figure><\/div>",
+ "code": "import { useState } from 'react';\nimport { Button, Platform, Text, View } from 'react-native';\n\nexport default function App() {\n  const [on, setOn] = useState(false);\n  // iPhone 은 brightness 와 opacity 만 동작하므로 나눠서 적습니다.\n  const effect = Platform.OS === 'android' ? [{ grayscale: 1 }] : [{ brightness: 0.5 }];\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 24 }}>\n      <View style={{ backgroundColor: '#ab2330', borderRadius: 16, padding: 32, filter: on ? effect : [] }}>\n        <Text style={{ color: '#fff' }}>품절 상품<\/Text>\n      <\/View>\n      <Button title=\"필터 켜기·끄기\" onPress={() => setOn(!on)} />\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "android-ripple",
+ "cat": "fx",
+ "en": "android_ripple",
+ "ko": "물결 효과",
+ "ios": "Highlight",
+ "android": "Ripple",
+ "diff": "물결은 Android의 표현입니다. iPhone에는 물결이 없으므로 누르는 동안 흐리게 하거나 바탕색을 바꿉니다.",
+ "desc": "누른 지점에서 원이 퍼져 나가며 눌렸음을 알려 줍니다.",
+ "use": "목록의 한 줄, 버튼, 눌리는 카드",
+ "note": "모서리가 둥근 버튼은 바깥 View 에 overflow: \"hidden\" 을 줘야 물결이 밖으로 새지 않습니다.",
+ "web": "ripple-effect",
+ "cheat": [
+  [
+   "android_ripple={{ color }}",
+   "물결 색"
+  ],
+  [
+   "borderless",
+   "테두리 밖까지 퍼짐"
+  ],
+  [
+   "foreground",
+   "내용 위에 그림"
+  ]
+ ],
+ "kw": "물결 효과 Ripple Highlight ripple 리플 물결 터치 피드백",
+ "terms": [
+  [
+   "Android 명칭",
+   "Ripple"
+  ],
+  [
+   "iPhone 명칭",
+   "Highlight"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"android_ripple Android\"><div class=\"pad center\"><button type=\"button\" class=\"btn press\">담기<\/button><p class=\"out\">0<\/p><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"android_ripple iPhone\"><div class=\"pad center\"><button type=\"button\" class=\"btn press\">담기<\/button><p class=\"out\">0<\/p><\/div><\/div><\/figure><\/div>",
+ "code": "import { Platform, Pressable, Text, View } from 'react-native';\n\nexport default function App() {\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', padding: 24 }}>\n      {/* 둥근 모서리 밖으로 물결이 나가지 않게 감쌉니다. */}\n      <View style={{ borderRadius: 999, overflow: 'hidden' }}>\n        <Pressable\n          android_ripple={{ color: '#ffffff66' }}\n          accessibilityRole=\"button\"\n          style={({ pressed }) => ({\n            backgroundColor: '#1d6444',\n            padding: 16,\n            alignItems: 'center',\n            // iPhone 은 물결 대신 흐리게 표시합니다.\n            opacity: Platform.OS === 'ios' && pressed ? 0.6 : 1,\n          })}>\n          <Text style={{ color: '#fff', fontWeight: '700' }}>담기<\/Text>\n        <\/Pressable>\n      <\/View>\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "fade",
+ "cat": "fx",
+ "en": "Animated.timing (Fade)",
+ "ko": "페이드 인·아웃",
+ "ios": "Cross Dissolve · Fade",
+ "android": "Fade",
+ "diff": "같은 코드로 두 운영체제에서 똑같이 동작합니다.",
+ "desc": "내용이 서서히 나타나거나 사라지게 합니다.",
+ "use": "화면에 새 내용이 나타날 때, 안내 문구",
+ "note": "움직임을 줄이는 설정을 켠 사용자에게는 AccessibilityInfo.isReduceMotionEnabled() 로 확인해 효과를 빼 줍니다.",
+ "web": "fade",
+ "cheat": [
+  [
+   "Animated.timing()",
+   "정한 시간 동안 값 바꾸기"
+  ],
+  [
+   "duration",
+   "걸리는 시간(ms)"
+  ],
+  [
+   "useNativeDriver: true",
+   "네이티브에서 부드럽게"
+  ]
+ ],
+ "kw": "페이드 인·아웃 Fade Cross Dissolve · Fade fade 페이드 나타나기 Animated",
+ "terms": [
+  [
+   "Android 명칭",
+   "Fade"
+  ],
+  [
+   "iPhone 명칭",
+   "Cross Dissolve · Fade"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Animated.timing (Fade) Android\"><div class=\"pad center\"><div class=\"pic fxt fx-fade\">🎁<\/div><button type=\"button\" class=\"btn fxgo\">보이기·숨기기<\/button><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Animated.timing (Fade) iPhone\"><div class=\"pad center\"><div class=\"pic fxt fx-fade\">🎁<\/div><button type=\"button\" class=\"btn fxgo\">보이기·숨기기<\/button><\/div><\/div><\/figure><\/div>",
+ "code": "import { useState } from 'react';\nimport { Animated, Button, Text, View } from 'react-native';\n\nexport default function App() {\n  const [shown, setShown] = useState(true);\n  const [opacity] = useState(() => new Animated.Value(1));\n  const toggle = () => {\n    // 0.4초 동안 투명도를 바꿉니다.\n    Animated.timing(opacity, { toValue: shown ? 0 : 1, duration: 400, useNativeDriver: true }).start();\n    setShown(!shown);\n  };\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 24 }}>\n      <Animated.View style={{ opacity }}>\n        <Text style={{ fontSize: 64 }}>🎁<\/Text>\n      <\/Animated.View>\n      <Button title=\"보이기·숨기기\" onPress={toggle} />\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "spring",
+ "cat": "fx",
+ "en": "Animated.spring",
+ "ko": "스프링(튕김) 효과",
+ "ios": "Spring Animation",
+ "android": "Spring (Physics-based)",
+ "diff": "같은 코드로 동작합니다. 튕김 정도는 각 운영체제의 기본 움직임에 맞춰 조절합니다.",
+ "desc": "용수철처럼 살짝 넘쳤다가 제자리로 돌아오는 움직임입니다.",
+ "use": "좋아요 버튼, 담기 확인, 끌었다 놓기",
+ "note": "자주 반복되는 동작에 크게 튕기면 산만합니다.",
+ "web": "spring",
+ "cheat": [
+  [
+   "friction",
+   "작을수록 더 많이 튕김"
+  ],
+  [
+   "tension",
+   "클수록 빠름"
+  ],
+  [
+   "toValue",
+   "도착할 값"
+  ]
+ ],
+ "kw": "스프링(튕김) 효과 Spring (Physics-based) Spring Animation spring 스프링 튕김 바운스",
+ "terms": [
+  [
+   "Android 명칭",
+   "Spring (Physics-based)"
+  ],
+  [
+   "iPhone 명칭",
+   "Spring Animation"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Animated.spring Android\"><div class=\"pad center\"><div class=\"pic fxt fx-spring\">❤️<\/div><button type=\"button\" class=\"btn fxgo\">좋아요<\/button><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Animated.spring iPhone\"><div class=\"pad center\"><div class=\"pic fxt fx-spring\">❤️<\/div><button type=\"button\" class=\"btn fxgo\">좋아요<\/button><\/div><\/div><\/figure><\/div>",
+ "code": "import { useState } from 'react';\nimport { Animated, Button, Text, View } from 'react-native';\n\nexport default function App() {\n  const [scale] = useState(() => new Animated.Value(1));\n  const like = () => {\n    // 작게 만든 뒤 스프링으로 제자리에 돌려놓습니다.\n    scale.setValue(0.6);\n    Animated.spring(scale, { toValue: 1, friction: 3, tension: 120, useNativeDriver: true }).start();\n  };\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 24 }}>\n      <Animated.View style={{ transform: [{ scale }] }}>\n        <Text style={{ fontSize: 80 }}>❤️<\/Text>\n      <\/Animated.View>\n      <Button title=\"좋아요\" onPress={like} />\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "entering-exiting",
+ "cat": "fx",
+ "en": "entering · exiting (Reanimated)",
+ "ko": "등장·퇴장 효과",
+ "ios": "Transition",
+ "android": "Enter · Exit Transition",
+ "diff": "같은 코드로 동작합니다. 무거운 화면에서는 낮은 사양의 Android 기기에서 확인합니다.",
+ "desc": "부품이 화면에 생기거나 없어질 때 움직임을 자동으로 붙입니다.",
+ "use": "목록에 항목 추가·삭제, 알림 줄",
+ "note": "react-native-reanimated 와 react-native-worklets 설치가 필요합니다.",
+ "web": "slide",
+ "cheat": [
+  [
+   "entering={FadeInDown}",
+   "아래로 내려오며 나타남"
+  ],
+  [
+   "exiting={FadeOut}",
+   "서서히 사라짐"
+  ],
+  [
+   ".duration(300)",
+   "걸리는 시간"
+  ]
+ ],
+ "kw": "등장·퇴장 효과 Enter · Exit Transition Transition FadeIn SlideIn 슬라이드 등장 퇴장 mount unmount",
+ "terms": [
+  [
+   "Android 명칭",
+   "Enter · Exit Transition"
+  ],
+  [
+   "iPhone 명칭",
+   "Transition"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"entering · exiting (Reanimated) Android\"><div class=\"pad center\"><div class=\"card2 fxt fx-enter\">새 알림이 왔어요<\/div><button type=\"button\" class=\"btn fxgo\">넣기·빼기<\/button><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"entering · exiting (Reanimated) iPhone\"><div class=\"pad center\"><div class=\"card2 fxt fx-enter\">새 알림이 왔어요<\/div><button type=\"button\" class=\"btn fxgo\">넣기·빼기<\/button><\/div><\/div><\/figure><\/div>",
+ "code": "import { useState } from 'react';\nimport { Button, Text, View } from 'react-native';\nimport Animated, { FadeInDown, FadeOut } from 'react-native-reanimated';\n\nexport default function App() {\n  const [shown, setShown] = useState(false);\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', padding: 24, gap: 24 }}>\n      <Button title=\"넣기·빼기\" onPress={() => setShown(!shown)} />\n      {shown && (\n        // 생길 때는 entering, 없어질 때는 exiting 이 실행됩니다.\n        <Animated.View\n          entering={FadeInDown.duration(300)}\n          exiting={FadeOut}\n          style={{ backgroundColor: '#e0edf7', borderRadius: 16, padding: 24 }}>\n          <Text>새 알림이 왔어요<\/Text>\n        <\/Animated.View>\n      )}\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "parallax",
+ "cat": "fx",
+ "en": "Animated.event (Parallax)",
+ "ko": "패럴랙스 스크롤",
+ "ios": "Stretchy Header · Parallax",
+ "android": "Collapsing Toolbar (Parallax)",
+ "diff": "iPhone은 맨 위에서 더 당기면 그림이 늘어나는 모습이 익숙하고, Android는 상단 바가 접히는 모습이 익숙합니다.",
+ "desc": "스크롤할 때 배경 그림이 내용보다 천천히 움직여 깊이감을 줍니다.",
+ "use": "상품 상세, 소개 화면의 큰 그림",
+ "note": "useNativeDriver: true 를 써야 스크롤이 끊기지 않습니다. 움직임에 민감한 사용자를 위해 정도를 작게 합니다.",
+ "web": "parallax-scrolling",
+ "cheat": [
+  [
+   "Animated.ScrollView",
+   "스크롤 값을 넘겨주는 목록"
+  ],
+  [
+   "Animated.event()",
+   "스크롤 위치를 값에 연결"
+  ],
+  [
+   "interpolate()",
+   "위치를 이동 거리로 바꿈"
+  ]
+ ],
+ "kw": "패럴랙스 스크롤 Collapsing Toolbar (Parallax) Stretchy Header · Parallax parallax 패럴랙스 시차 스크롤 interpolate",
+ "terms": [
+  [
+   "Android 명칭",
+   "Collapsing Toolbar (Parallax)"
+  ],
+  [
+   "iPhone 명칭",
+   "Stretchy Header · Parallax"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Animated.event (Parallax) Android\"><div class=\"scroll plx\"><div class=\"fx-hero\">🏔️<\/div><div class=\"fx-body\"><p class=\"row\">소식 1<\/p><p class=\"row\">소식 2<\/p><p class=\"row\">소식 3<\/p><p class=\"row\">소식 4<\/p><p class=\"row\">소식 5<\/p><p class=\"row\">소식 6<\/p><p class=\"row\">소식 7<\/p><p class=\"row\">소식 8<\/p><p class=\"row\">소식 9<\/p><p class=\"row\">소식 10<\/p><\/div><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Animated.event (Parallax) iPhone\"><div class=\"scroll plx\"><div class=\"fx-hero\">🏔️<\/div><div class=\"fx-body\"><p class=\"row\">소식 1<\/p><p class=\"row\">소식 2<\/p><p class=\"row\">소식 3<\/p><p class=\"row\">소식 4<\/p><p class=\"row\">소식 5<\/p><p class=\"row\">소식 6<\/p><p class=\"row\">소식 7<\/p><p class=\"row\">소식 8<\/p><p class=\"row\">소식 9<\/p><p class=\"row\">소식 10<\/p><\/div><\/div><\/div><\/figure><\/div>",
+ "code": "import { useState } from 'react';\nimport { Animated, Text, View } from 'react-native';\n\nexport default function App() {\n  const [y] = useState(() => new Animated.Value(0));\n  // 200만큼 스크롤하는 동안 그림은 100만 내려갑니다(절반 속도).\n  const translateY = y.interpolate({ inputRange: [0, 200], outputRange: [0, 100], extrapolate: 'clamp' });\n  return (\n    <Animated.ScrollView\n      scrollEventThrottle={16}\n      onScroll={Animated.event([{ nativeEvent: { contentOffset: { y } } }], { useNativeDriver: true })}>\n      <Animated.View\n        style={{ height: 200, backgroundColor: '#1d4ed8', justifyContent: 'center', alignItems: 'center', transform: [{ translateY }] }}>\n        <Text style={{ fontSize: 64 }}>🏔️<\/Text>\n      <\/Animated.View>\n      <View style={{ backgroundColor: '#fff', padding: 16 }}>\n        {Array.from({ length: 20 }, (_, i) => (\n          <Text key={i} style={{ paddingVertical: 16 }}>소식 {i + 1}<\/Text>\n        ))}\n      <\/View>\n    <\/Animated.ScrollView>\n  );\n}"
+},
+ {
+ "id": "screen-transition",
+ "cat": "fx",
+ "en": "animation (Native Stack)",
+ "ko": "화면 전환 효과",
+ "ios": "Push · Modal Presentation",
+ "android": "Activity · Fragment Transition",
+ "diff": "기본 전환은 운영체제마다 다릅니다. iPhone은 오른쪽에서 밀려 들어오고, Android는 버전에 따라 떠오르거나 서서히 나타납니다.",
+ "desc": "다음 화면으로 넘어갈 때 어떤 모습으로 바뀔지 정합니다.",
+ "use": "상세 화면 열기, 작성 화면 띄우기",
+ "note": "@react-navigation/native 와 @react-navigation/native-stack 설치가 필요합니다. 특별한 이유가 없으면 운영체제 기본값을 씁니다.",
+ "web": "",
+ "cheat": [
+  [
+   "animation: \"default\"",
+   "운영체제 기본 전환"
+  ],
+  [
+   "\"fade\"",
+   "서서히 바뀜"
+  ],
+  [
+   "\"slide_from_bottom\"",
+   "아래에서 올라옴"
+  ],
+  [
+   "presentation: \"modal\"",
+   "창처럼 띄움"
+  ]
+ ],
+ "kw": "화면 전환 효과 Activity · Fragment Transition Push · Modal Presentation transition 화면 전환 애니메이션 push",
+ "terms": [
+  [
+   "Android 명칭",
+   "Activity · Fragment Transition"
+  ],
+  [
+   "iPhone 명칭",
+   "Push · Modal Presentation"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"animation (Native Stack) Android\"><div class=\"stack tr\"><div class=\"bar\"><button type=\"button\" class=\"back\" aria-label=\"뒤로\" hidden>‹ 뒤로<\/button><b>목록<\/b><\/div><button type=\"button\" class=\"row go\">상품 보기 ›<\/button><div class=\"detail\"><p>상품 화면<\/p><\/div><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"animation (Native Stack) iPhone\"><div class=\"stack tr\"><div class=\"bar\"><button type=\"button\" class=\"back\" aria-label=\"뒤로\" hidden>‹ 뒤로<\/button><b>목록<\/b><\/div><button type=\"button\" class=\"row go\">상품 보기 ›<\/button><div class=\"detail\"><p>상품 화면<\/p><\/div><\/div><\/div><\/figure><\/div>",
+ "code": "import { Button, Text, View } from 'react-native';\nimport { NavigationContainer } from '@react-navigation/native';\nimport { createNativeStackNavigator, NativeStackScreenProps } from '@react-navigation/native-stack';\n\ntype Screens = { Home: undefined; Detail: undefined };\nconst Stack = createNativeStackNavigator<Screens>();\n\nfunction Home({ navigation }: NativeStackScreenProps<Screens, 'Home'>) {\n  return <Button title=\"상품 보기\" onPress={() => navigation.navigate('Detail')} />;\n}\n\nfunction Detail() {\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>\n      <Text>상품 화면<\/Text>\n    <\/View>\n  );\n}\n\nexport default function App() {\n  return (\n    <NavigationContainer>\n      <Stack.Navigator>\n        <Stack.Screen name=\"Home\" component={Home} />\n        {/* 이 화면은 서서히 나타납니다. */}\n        <Stack.Screen name=\"Detail\" component={Detail} options={{ animation: 'fade' }} />\n      <\/Stack.Navigator>\n    <\/NavigationContainer>\n  );\n}"
+},
+ {
+ "id": "confetti",
+ "cat": "fun",
+ "en": "Confetti",
+ "ko": "색종이 터뜨리기",
+ "ios": "(—) CAEmitterLayer",
+ "android": "(—) Particle Animation",
+ "diff": "두 운영체제 모두 기본 부품이 없어 직접 만들거나 라이브러리를 씁니다.",
+ "desc": "축하할 때 색종이 조각이 사방으로 터집니다.",
+ "use": "주문 완료, 목표 달성, 첫 가입 축하",
+ "note": "정말 축하할 순간에만 씁니다. 조각이 많으면 낮은 사양 기기에서 끊깁니다.",
+ "web": "",
+ "cheat": [
+  [
+   "Animated.Value(0 → 1)",
+   "진행 정도"
+  ],
+  [
+   "interpolate()",
+   "진행을 위치·회전으로 바꿈"
+  ],
+  [
+   "Math.cos · sin",
+   "둥글게 흩뿌리기"
+  ]
+ ],
+ "kw": "색종이 터뜨리기 (—) Particle Animation (—) CAEmitterLayer confetti 색종이 축하 폭죽 particle",
+ "terms": [
+  [
+   "Android 명칭",
+   "(—) Particle Animation"
+  ],
+  [
+   "iPhone 명칭",
+   "(—) CAEmitterLayer"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Confetti Android\"><div class=\"pad center\"><button type=\"button\" class=\"btn burst\">🎉 축하하기<\/button><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Confetti iPhone\"><div class=\"pad center\"><button type=\"button\" class=\"btn burst\">🎉 축하하기<\/button><\/div><\/div><\/figure><\/div>",
+ "code": "import { useState } from 'react';\nimport { Animated, Button, View } from 'react-native';\n\nconst COLORS = ['#ab2330', '#1d6444', '#1d4ed8', '#f59e0b'];\n\nexport default function App() {\n  const [progress] = useState(() => new Animated.Value(0));\n  const burst = () => {\n    progress.setValue(0);\n    Animated.timing(progress, { toValue: 1, duration: 900, useNativeDriver: true }).start();\n  };\n  // 끝나면 투명해지도록 마지막 구간에서 0이 됩니다.\n  const opacity = progress.interpolate({ inputRange: [0, 0.01, 0.7, 1], outputRange: [0, 1, 1, 0] });\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>\n      {Array.from({ length: 24 }, (_, i) => {\n        const angle = (i / 24) * Math.PI * 2;\n        const far = i % 2 ? 150 : 100;\n        const translateX = progress.interpolate({ inputRange: [0, 1], outputRange: [0, Math.cos(angle) * far] });\n        const translateY = progress.interpolate({ inputRange: [0, 1], outputRange: [0, Math.sin(angle) * far + 60] });\n        const rotate = progress.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '540deg'] });\n        return (\n          <Animated.View\n            key={i}\n            style={{ position: 'absolute', width: 8, height: 12, backgroundColor: COLORS[i % 4], opacity, transform: [{ translateX }, { translateY }, { rotate }] }}\n          />\n        );\n      })}\n      <Button title=\"축하하기\" onPress={burst} />\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "double-tap-like",
+ "cat": "fun",
+ "en": "Double Tap Like",
+ "ko": "두 번 눌러 좋아요",
+ "ios": "Double Tap",
+ "android": "Double Tap",
+ "diff": "같은 코드로 동작합니다. 진동을 함께 주면 iPhone에서 특히 자연스럽습니다.",
+ "desc": "사진을 두 번 누르면 큰 하트가 튀어나왔다가 사라집니다.",
+ "use": "사진·게시물 좋아요",
+ "note": "두 번 누르기를 모르는 사람도 있고 화면 읽기 기능으로는 어려우니 좋아요 버튼도 함께 둡니다.",
+ "web": "micro-interaction",
+ "cheat": [
+  [
+   "useRef(0)",
+   "지난번 누른 시각 기억"
+  ],
+  [
+   "now - last < 300",
+   "두 번 누름 판정"
+  ],
+  [
+   "Animated.sequence()",
+   "튀어나온 뒤 사라짐"
+  ]
+ ],
+ "kw": "두 번 눌러 좋아요 Double Tap Double Tap double tap 더블 탭 좋아요 하트 like",
+ "terms": [
+  [
+   "Android 명칭",
+   "Double Tap"
+  ],
+  [
+   "iPhone 명칭",
+   "Double Tap"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Double Tap Like Android\"><div class=\"pad center\"><button type=\"button\" class=\"dbl\" aria-label=\"두 번 눌러 좋아요\">🐶<span class=\"bigheart\">❤️<\/span><\/button><p>사진을 두 번 누르세요<\/p><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Double Tap Like iPhone\"><div class=\"pad center\"><button type=\"button\" class=\"dbl\" aria-label=\"두 번 눌러 좋아요\">🐶<span class=\"bigheart\">❤️<\/span><\/button><p>사진을 두 번 누르세요<\/p><\/div><\/div><\/figure><\/div>",
+ "code": "import { useRef, useState } from 'react';\nimport { Animated, Pressable, Text, View } from 'react-native';\n\nexport default function App() {\n  const [scale] = useState(() => new Animated.Value(0));\n  const last = useRef(0);\n  const press = () => {\n    const now = Date.now();\n    // 0.3초 안에 다시 누르면 두 번 누른 것으로 봅니다.\n    if (now - last.current < 300) {\n      scale.setValue(0);\n      Animated.sequence([\n        Animated.spring(scale, { toValue: 1, friction: 3, useNativeDriver: true }),\n        Animated.timing(scale, { toValue: 0, duration: 250, delay: 300, useNativeDriver: true }),\n      ]).start();\n    }\n    last.current = now;\n  };\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>\n      <Pressable onPress={press} style={{ width: 240, height: 240, borderRadius: 16, backgroundColor: '#e0edf7', justifyContent: 'center', alignItems: 'center' }}>\n        <Text style={{ fontSize: 100 }}>🐶<\/Text>\n        <Animated.Text style={{ position: 'absolute', fontSize: 120, transform: [{ scale }] }}>❤️<\/Animated.Text>\n      <\/Pressable>\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "floating-reactions",
+ "cat": "fun",
+ "en": "Floating Reactions",
+ "ko": "떠오르는 하트",
+ "ios": "(—)",
+ "android": "(—)",
+ "diff": "운영체제 부품이 아니라 앱이 직접 만드는 효과입니다.",
+ "desc": "누를 때마다 하트가 흔들리며 위로 떠올라 사라집니다.",
+ "use": "라이브 방송, 응원, 댓글 반응",
+ "note": "끝난 하트는 상태에서 지워야 계속 쌓이지 않습니다.",
+ "web": "",
+ "cheat": [
+  [
+   "useState<number[]>",
+   "떠 있는 하트 목록"
+  ],
+  [
+   ".start(onDone)",
+   "끝나면 목록에서 제거"
+  ],
+  [
+   "translateY",
+   "위로 이동"
+  ]
+ ],
+ "kw": "떠오르는 하트 (—) (—) floating heart 하트 라이브 반응 reaction",
+ "terms": [
+  [
+   "Android 명칭",
+   "(—)"
+  ],
+  [
+   "iPhone 명칭",
+   "(—)"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Floating Reactions Android\"><div class=\"pad center\"><button type=\"button\" class=\"btn float\">❤️ 응원하기<\/button><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Floating Reactions iPhone\"><div class=\"pad center\"><button type=\"button\" class=\"btn float\">❤️ 응원하기<\/button><\/div><\/div><\/figure><\/div>",
+ "code": "import { useEffect, useRef, useState } from 'react';\nimport { Animated, Button, View } from 'react-native';\n\nfunction Heart({ onDone }: { onDone: () => void }) {\n  const [t] = useState(() => new Animated.Value(0));\n  const [sway] = useState(() => Math.random() * 80 - 40);\n  useEffect(() => {\n    Animated.timing(t, { toValue: 1, duration: 1500, useNativeDriver: true }).start(onDone);\n  }, []);\n  const translateY = t.interpolate({ inputRange: [0, 1], outputRange: [0, -300] });\n  const translateX = t.interpolate({ inputRange: [0, 0.5, 1], outputRange: [0, sway, -sway] });\n  const opacity = t.interpolate({ inputRange: [0, 0.7, 1], outputRange: [1, 1, 0] });\n  return <Animated.Text style={{ position: 'absolute', bottom: 80, fontSize: 32, opacity, transform: [{ translateX }, { translateY }] }}>❤️<\/Animated.Text>;\n}\n\nexport default function App() {\n  const [hearts, setHearts] = useState<number[]>([]);\n  const next = useRef(0);\n  return (\n    <View style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 32 }}>\n      {hearts.map((id) => (\n        // 다 올라간 하트는 목록에서 지웁니다.\n        <Heart key={id} onDone={() => setHearts((list) => list.filter((h) => h !== id))} />\n      ))}\n      <Button title=\"응원하기\" onPress={() => { const id = next.current++; setHearts((list) => [...list, id]); }} />\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "shake",
+ "cat": "fun",
+ "en": "Shake",
+ "ko": "흔들기(틀렸어요)",
+ "ios": "Shake",
+ "android": "(—) Shake Animation",
+ "diff": "같은 코드로 동작합니다. iPhone 사용자는 암호가 틀리면 좌우로 흔드는 표현에 익숙합니다.",
+ "desc": "잘못 입력했을 때 좌우로 짧게 흔들어 알려 줍니다.",
+ "use": "비밀번호 오류, 빠뜨린 필수 항목",
+ "note": "흔들기만으로 끝내지 말고 무엇이 틀렸는지 글로도 알려 줍니다.",
+ "web": "",
+ "cheat": [
+  [
+   "Animated.sequence()",
+   "좌우 이동을 차례로"
+  ],
+  [
+   "translateX",
+   "가로 이동"
+  ],
+  [
+   "duration: 50",
+   "한 번 흔드는 시간"
+  ]
+ ],
+ "kw": "흔들기(틀렸어요) (—) Shake Animation Shake shake 흔들기 오류 비밀번호",
+ "terms": [
+  [
+   "Android 명칭",
+   "(—) Shake Animation"
+  ],
+  [
+   "iPhone 명칭",
+   "Shake"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Shake Android\"><div class=\"pad center\"><div class=\"card2 fxt fx-shake fx-again\">🔒 ••••<\/div><button type=\"button\" class=\"btn fxgo\">틀린 암호 넣기<\/button><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Shake iPhone\"><div class=\"pad center\"><div class=\"card2 fxt fx-shake fx-again\">🔒 ••••<\/div><button type=\"button\" class=\"btn fxgo\">틀린 암호 넣기<\/button><\/div><\/div><\/figure><\/div>",
+ "code": "import { useState } from 'react';\nimport { Animated, Button, Text, TextInput, View } from 'react-native';\n\nexport default function App() {\n  const [x] = useState(() => new Animated.Value(0));\n  const [code, setCode] = useState('');\n  const [error, setError] = useState('');\n  const check = () => {\n    if (code === '1234') return setError('');\n    setError('암호가 달라요.');\n    // 좌우로 번갈아 움직인 뒤 제자리로 옵니다.\n    Animated.sequence(\n      [10, -10, 8, -8, 0].map((toValue) => Animated.timing(x, { toValue, duration: 50, useNativeDriver: true })),\n    ).start();\n  };\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', padding: 32, gap: 16 }}>\n      <Animated.View style={{ transform: [{ translateX: x }] }}>\n        <TextInput value={code} onChangeText={setCode} secureTextEntry placeholder=\"1234\" style={{ borderWidth: 1, borderRadius: 8, padding: 12 }} />\n      <\/Animated.View>\n      <Text accessibilityLiveRegion=\"polite\" style={{ color: '#ab2330' }}>{error}<\/Text>\n      <Button title=\"확인\" onPress={check} />\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "pulse",
+ "cat": "fun",
+ "en": "Animated.loop (Pulse)",
+ "ko": "두근두근 맥박",
+ "ios": "Pulse · Breathing",
+ "android": "(—) Infinite Animation",
+ "diff": "같은 코드로 동작합니다.",
+ "desc": "커졌다 작아지기를 반복해 눈길을 끕니다.",
+ "use": "녹음 중 표시, 새 기능 안내, 실시간 표시",
+ "note": "화면에서 한두 곳에만 씁니다. 화면을 벗어날 때는 stop() 으로 멈춥니다.",
+ "web": "loop",
+ "cheat": [
+  [
+   "Animated.loop()",
+   "계속 반복"
+  ],
+  [
+   "return () => loop.stop()",
+   "화면이 사라지면 멈춤"
+  ],
+  [
+   "scale · opacity",
+   "크기와 투명도"
+  ]
+ ],
+ "kw": "두근두근 맥박 (—) Infinite Animation Pulse · Breathing pulse 맥박 반복 녹음 live loop",
+ "terms": [
+  [
+   "Android 명칭",
+   "(—) Infinite Animation"
+  ],
+  [
+   "iPhone 명칭",
+   "Pulse · Breathing"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Animated.loop (Pulse) Android\"><div class=\"pad center\"><div class=\"fx-pulse\">●<\/div><p>녹음 중<\/p><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Animated.loop (Pulse) iPhone\"><div class=\"pad center\"><div class=\"fx-pulse\">●<\/div><p>녹음 중<\/p><\/div><\/div><\/figure><\/div>",
+ "code": "import { useEffect, useState } from 'react';\nimport { Animated, Text, View } from 'react-native';\n\nexport default function App() {\n  const [t] = useState(() => new Animated.Value(0));\n  useEffect(() => {\n    const loop = Animated.loop(Animated.timing(t, { toValue: 1, duration: 1200, useNativeDriver: true }));\n    loop.start();\n    return () => loop.stop();\n  }, [t]);\n  // 바깥 원은 커지면서 흐려집니다.\n  const scale = t.interpolate({ inputRange: [0, 1], outputRange: [1, 2.5] });\n  const opacity = t.interpolate({ inputRange: [0, 1], outputRange: [0.6, 0] });\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 48 }}>\n      <View>\n        <Animated.View style={{ position: 'absolute', width: 48, height: 48, borderRadius: 24, backgroundColor: '#ab2330', opacity, transform: [{ scale }] }} />\n        <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: '#ab2330' }} />\n      <\/View>\n      <Text>녹음 중<\/Text>\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "card-flip",
+ "cat": "fun",
+ "en": "Card Flip (rotateY)",
+ "ko": "카드 뒤집기",
+ "ios": "Flip Transition",
+ "android": "(—) Flip Animation",
+ "diff": "같은 코드로 동작합니다. Android에서는 perspective 를 지정해야 입체감이 납니다.",
+ "desc": "카드가 돌아가며 뒷면이 나타납니다.",
+ "use": "단어 암기, 결제 카드 뒷면, 뽑기",
+ "note": "backfaceVisibility: \"hidden\" 이 없으면 뒷면에 앞면 글자가 거꾸로 비칩니다.",
+ "web": "",
+ "cheat": [
+  [
+   "rotateY",
+   "세로축 회전"
+  ],
+  [
+   "perspective: 800",
+   "원근감"
+  ],
+  [
+   "backfaceVisibility",
+   "뒷면 숨김"
+  ]
+ ],
+ "kw": "카드 뒤집기 (—) Flip Animation Flip Transition flip 뒤집기 카드 플래시카드",
+ "terms": [
+  [
+   "Android 명칭",
+   "(—) Flip Animation"
+  ],
+  [
+   "iPhone 명칭",
+   "Flip Transition"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Card Flip (rotateY) Android\"><div class=\"pad center\"><button type=\"button\" class=\"flip fxgo\" data-own=\"1\" aria-label=\"카드 뒤집기\"><\/button><p>카드를 누르세요<\/p><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Card Flip (rotateY) iPhone\"><div class=\"pad center\"><button type=\"button\" class=\"flip fxgo\" data-own=\"1\" aria-label=\"카드 뒤집기\"><\/button><p>카드를 누르세요<\/p><\/div><\/div><\/figure><\/div>",
+ "code": "import { useState } from 'react';\nimport { Animated, Pressable, Text, View, ViewStyle } from 'react-native';\n\nexport default function App() {\n  const [turn] = useState(() => new Animated.Value(0));\n  const [back, setBack] = useState(false);\n  const flip = () => {\n    Animated.spring(turn, { toValue: back ? 0 : 180, friction: 8, useNativeDriver: true }).start();\n    setBack(!back);\n  };\n  const front = turn.interpolate({ inputRange: [0, 180], outputRange: ['0deg', '180deg'] });\n  const rear = turn.interpolate({ inputRange: [0, 180], outputRange: ['180deg', '360deg'] });\n  const card: ViewStyle = { position: 'absolute', width: 200, height: 280, borderRadius: 16, justifyContent: 'center', alignItems: 'center', backfaceVisibility: 'hidden' };\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>\n      <Pressable onPress={flip} style={{ width: 200, height: 280 }} accessibilityRole=\"button\">\n        <Animated.View style={[card, { backgroundColor: '#1d4ed8', transform: [{ perspective: 800 }, { rotateY: front }] }]}>\n          <Text style={{ color: '#fff', fontSize: 40 }}>Apple<\/Text>\n        <\/Animated.View>\n        <Animated.View style={[card, { backgroundColor: '#1d6444', transform: [{ perspective: 800 }, { rotateY: rear }] }]}>\n          <Text style={{ color: '#fff', fontSize: 40 }}>사과<\/Text>\n        <\/Animated.View>\n      <\/Pressable>\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "swipe-card",
+ "cat": "fun",
+ "en": "PanResponder (Swipe Card)",
+ "ko": "밀어서 넘기는 카드",
+ "ios": "Swipe Gesture",
+ "android": "Swipe Gesture",
+ "diff": "같은 코드로 동작합니다. 화면 가장자리에서 시작하는 밀기는 뒤로 가기 동작과 겹칠 수 있습니다.",
+ "desc": "카드를 손가락으로 끌면 기울어지며 따라오고, 멀리 밀면 날아갑니다.",
+ "use": "좋아요·넘기기 고르기, 추천 상품",
+ "note": "끌기 어려운 사람을 위해 같은 일을 하는 버튼도 둡니다. 복잡한 제스처는 react-native-gesture-handler 를 씁니다.",
+ "web": "",
+ "cheat": [
+  [
+   "PanResponder.create()",
+   "끌기 감지"
+  ],
+  [
+   "Animated.ValueXY",
+   "가로·세로 위치"
+  ],
+  [
+   "gesture.dx",
+   "끈 거리"
+  ]
+ ],
+ "kw": "밀어서 넘기는 카드 Swipe Gesture Swipe Gesture swipe tinder 스와이프 넘기기 드래그 drag",
+ "terms": [
+  [
+   "Android 명칭",
+   "Swipe Gesture"
+  ],
+  [
+   "iPhone 명칭",
+   "Swipe Gesture"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"PanResponder (Swipe Card) Android\"><div class=\"pad center\"><div class=\"drag\">🐱<\/div><p class=\"out\">좌우로 끌어 보세요<\/p><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"PanResponder (Swipe Card) iPhone\"><div class=\"pad center\"><div class=\"drag\">🐱<\/div><p class=\"out\">좌우로 끌어 보세요<\/p><\/div><\/div><\/figure><\/div>",
+ "code": "import { useState } from 'react';\nimport { Animated, PanResponder, Text, View } from 'react-native';\n\nexport default function App() {\n  const [pos] = useState(() => new Animated.ValueXY());\n  const [result, setResult] = useState('좌우로 밀어 보세요');\n  const [pan] = useState(() =>\n    PanResponder.create({\n      onStartShouldSetPanResponder: () => true,\n      onPanResponderMove: (_, g) => pos.setValue({ x: g.dx, y: g.dy }),\n      onPanResponderRelease: (_, g) => {\n        // 120보다 적게 밀었으면 제자리로 돌아옵니다.\n        if (Math.abs(g.dx) < 120) {\n          Animated.spring(pos, { toValue: { x: 0, y: 0 }, useNativeDriver: false }).start();\n          return;\n        }\n        Animated.timing(pos, { toValue: { x: Math.sign(g.dx) * 500, y: g.dy }, duration: 200, useNativeDriver: false }).start(() => {\n          setResult(g.dx > 0 ? '좋아요' : '넘김');\n          pos.setValue({ x: 0, y: 0 });\n        });\n      },\n    }),\n  );\n  const rotate = pos.x.interpolate({ inputRange: [-200, 200], outputRange: ['-15deg', '15deg'] });\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 24 }}>\n      <Animated.View\n        {...pan.panHandlers}\n        style={{ width: 240, height: 320, borderRadius: 24, backgroundColor: '#e0edf7', justifyContent: 'center', alignItems: 'center', transform: [{ translateX: pos.x }, { translateY: pos.y }, { rotate }] }}>\n        <Text style={{ fontSize: 100 }}>🐱<\/Text>\n      <\/Animated.View>\n      <Text>{result}<\/Text>\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "count-up",
+ "cat": "fun",
+ "en": "Count Up",
+ "ko": "숫자 올라가기",
+ "ios": "Numeric Text Transition",
+ "android": "(—) ValueAnimator",
+ "diff": "같은 코드로 동작합니다.",
+ "desc": "숫자가 0부터 빠르게 올라가 목표에서 멈춥니다.",
+ "use": "적립 포인트, 걸음 수, 통계 화면",
+ "note": "돈처럼 정확해야 하는 값은 마지막에 실제 값을 그대로 보여 줍니다.",
+ "web": "",
+ "cheat": [
+  [
+   "addListener()",
+   "바뀌는 값을 읽음"
+  ],
+  [
+   "Math.round()",
+   "정수로 표시"
+  ],
+  [
+   "fontVariant: ['tabular-nums']",
+   "숫자 너비 고정"
+  ]
+ ],
+ "kw": "숫자 올라가기 (—) ValueAnimator Numeric Text Transition count up 카운트 숫자 포인트",
+ "terms": [
+  [
+   "Android 명칭",
+   "(—) ValueAnimator"
+  ],
+  [
+   "iPhone 명칭",
+   "Numeric Text Transition"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Count Up Android\"><div class=\"pad center\"><b class=\"big cnt\">0<\/b><button type=\"button\" class=\"btn count\">포인트 받기<\/button><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Count Up iPhone\"><div class=\"pad center\"><b class=\"big cnt\">0<\/b><button type=\"button\" class=\"btn count\">포인트 받기<\/button><\/div><\/div><\/figure><\/div>",
+ "code": "import { useEffect, useState } from 'react';\nimport { Animated, Button, Text, View } from 'react-native';\n\nexport default function App() {\n  const [value] = useState(() => new Animated.Value(0));\n  const [shown, setShown] = useState(0);\n  useEffect(() => {\n    const id = value.addListener((v) => setShown(Math.round(v.value)));\n    return () => value.removeListener(id);\n  }, [value]);\n  const start = () => {\n    value.setValue(0);\n    // 글자를 바꾸는 것이므로 useNativeDriver 는 false 입니다.\n    Animated.timing(value, { toValue: 12500, duration: 1200, useNativeDriver: false }).start();\n  };\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 24 }}>\n      <Text style={{ fontSize: 56, fontWeight: '800', fontVariant: ['tabular-nums'] }}>{shown.toLocaleString()}P<\/Text>\n      <Button title=\"포인트 받기\" onPress={start} />\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "typing-indicator",
+ "cat": "fun",
+ "en": "Typing Indicator",
+ "ko": "입력 중 점 세 개",
+ "ios": "Typing Indicator",
+ "android": "(—) Typing Indicator",
+ "diff": "운영체제 부품이 아니라 채팅 앱이 직접 만드는 표시입니다.",
+ "desc": "점 세 개가 차례로 뛰어 상대가 쓰고 있음을 알립니다.",
+ "use": "채팅, AI 답변 기다리기",
+ "note": "화면 읽기 사용자를 위해 accessibilityLabel 로 뜻을 알려 줍니다.",
+ "web": "",
+ "cheat": [
+  [
+   "Animated.stagger()",
+   "시간차를 두고 시작"
+  ],
+  [
+   "Animated.loop()",
+   "계속 반복"
+  ],
+  [
+   "translateY",
+   "위아래 이동"
+  ]
+ ],
+ "kw": "입력 중 점 세 개 (—) Typing Indicator Typing Indicator typing dots 입력 중 채팅 점 stagger",
+ "terms": [
+  [
+   "Android 명칭",
+   "(—) Typing Indicator"
+  ],
+  [
+   "iPhone 명칭",
+   "Typing Indicator"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Typing Indicator Android\"><div class=\"pad center\"><div class=\"dots\" role=\"img\" aria-label=\"입력 중\"><i><\/i><i><\/i><i><\/i><\/div><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Typing Indicator iPhone\"><div class=\"pad center\"><div class=\"dots\" role=\"img\" aria-label=\"입력 중\"><i><\/i><i><\/i><i><\/i><\/div><\/div><\/div><\/figure><\/div>",
+ "code": "import { useEffect, useState } from 'react';\nimport { Animated, View } from 'react-native';\n\nexport default function App() {\n  const [dots] = useState(() => [0, 1, 2].map(() => new Animated.Value(0)));\n  useEffect(() => {\n    const jump = (dot: Animated.Value) =>\n      Animated.sequence([\n        Animated.timing(dot, { toValue: -8, duration: 250, useNativeDriver: true }),\n        Animated.timing(dot, { toValue: 0, duration: 250, useNativeDriver: true }),\n      ]);\n    // 0.15초 간격으로 차례로 뜁니다.\n    const loop = Animated.loop(Animated.stagger(150, dots.map(jump)));\n    loop.start();\n    return () => loop.stop();\n  }, [dots]);\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>\n      <View accessible accessibilityLabel=\"입력 중\" style={{ flexDirection: 'row', gap: 6, padding: 16, borderRadius: 24, backgroundColor: '#eee' }}>\n        {dots.map((y, i) => (\n          <Animated.View key={i} style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: '#666', transform: [{ translateY: y }] }} />\n        ))}\n      <\/View>\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "shimmer",
+ "cat": "fun",
+ "en": "Shimmer",
+ "ko": "반짝이며 지나가는 빛",
+ "ios": "Shimmer · Redacted",
+ "android": "Shimmer",
+ "diff": "같은 코드로 동작합니다.",
+ "desc": "밝은 빛줄기가 상자를 훑고 지나갑니다.",
+ "use": "불러오는 중 자리, 혜택 강조 버튼",
+ "note": "실제 내용이 오면 바로 멈춥니다. 반복 효과는 배터리를 씁니다.",
+ "web": "",
+ "cheat": [
+  [
+   "overflow: \"hidden\"",
+   "상자 밖의 빛을 자름"
+  ],
+  [
+   "translateX",
+   "왼쪽에서 오른쪽으로"
+  ],
+  [
+   "backgroundImage",
+   "부드러운 빛줄기"
+  ]
+ ],
+ "kw": "반짝이며 지나가는 빛 Shimmer Shimmer · Redacted shimmer 쉬머 반짝 스켈레톤 skeleton",
+ "terms": [
+  [
+   "Android 명칭",
+   "Shimmer"
+  ],
+  [
+   "iPhone 명칭",
+   "Shimmer · Redacted"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Shimmer Android\"><div class=\"pad\"><div class=\"shim\"><\/div><div class=\"shim\"><\/div><div class=\"shim\"><\/div><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Shimmer iPhone\"><div class=\"pad\"><div class=\"shim\"><\/div><div class=\"shim\"><\/div><div class=\"shim\"><\/div><\/div><\/div><\/figure><\/div>",
+ "code": "import { useEffect, useState } from 'react';\nimport { Animated, View } from 'react-native';\n\nexport default function App() {\n  const [x] = useState(() => new Animated.Value(-200));\n  useEffect(() => {\n    const loop = Animated.loop(Animated.timing(x, { toValue: 320, duration: 1200, useNativeDriver: true }));\n    loop.start();\n    return () => loop.stop();\n  }, [x]);\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>\n      <View style={{ width: 300, height: 80, borderRadius: 16, backgroundColor: '#ddd', overflow: 'hidden' }}>\n        {/* 가운데만 밝은 띠가 지나갑니다. */}\n        <Animated.View style={{ width: 120, height: 80, backgroundImage: 'linear-gradient(90deg, #ffffff00, #ffffffcc, #ffffff00)', transform: [{ translateX: x }] }} />\n      <\/View>\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "haptics",
+ "cat": "fun",
+ "en": "Haptics (expo-haptics)",
+ "ko": "진동 손맛",
+ "ios": "Haptics (Taptic Engine)",
+ "android": "Haptic Feedback",
+ "diff": "iPhone은 섬세한 진동이 고르게 동작하지만, Android는 기기에 따라 세기와 느낌이 크게 다릅니다.",
+ "desc": "화면 효과와 함께 짧은 진동을 주어 눌린 느낌을 냅니다.",
+ "use": "좋아요, 결제 완료, 스위치, 당겨서 새로고침",
+ "note": "expo-haptics 설치가 필요합니다. 시뮬레이터에서는 느낄 수 없으니 실제 기기로 확인합니다.",
+ "web": "haptic-feedback",
+ "cheat": [
+  [
+   "impactAsync()",
+   "부딪히는 느낌(Light~Heavy)"
+  ],
+  [
+   "notificationAsync()",
+   "성공·경고·실패"
+  ],
+  [
+   "selectionAsync()",
+   "고를 때 톡"
+  ]
+ ],
+ "kw": "진동 손맛 Haptic Feedback Haptics (Taptic Engine) haptics vibration 진동 햅틱 taptic",
+ "terms": [
+  [
+   "Android 명칭",
+   "Haptic Feedback"
+  ],
+  [
+   "iPhone 명칭",
+   "Haptics (Taptic Engine)"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"Haptics (expo-haptics) Android\"><div class=\"pad center\"><div class=\"card2 fxt fx-buzz fx-again\">📳<\/div><button type=\"button\" class=\"btn fxgo\">톡 느끼기<\/button><p>웹에서는 흔들림으로 표시<\/p><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"Haptics (expo-haptics) iPhone\"><div class=\"pad center\"><div class=\"card2 fxt fx-buzz fx-again\">📳<\/div><button type=\"button\" class=\"btn fxgo\">톡 느끼기<\/button><p>웹에서는 흔들림으로 표시<\/p><\/div><\/div><\/figure><\/div>",
+ "code": "import { Button, View } from 'react-native';\nimport * as Haptics from 'expo-haptics';\n\nexport default function App() {\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', gap: 16, padding: 32 }}>\n      <Button title=\"가볍게 톡\" onPress={() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)} />\n      <Button title=\"성공\" onPress={() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)} />\n      <Button title=\"선택\" onPress={() => Haptics.selectionAsync()} />\n    <\/View>\n  );\n}"
+},
+ {
+ "id": "lottie",
+ "cat": "fun",
+ "en": "LottieView (lottie-react-native)",
+ "ko": "Lottie 애니메이션",
+ "ios": "Lottie",
+ "android": "Lottie",
+ "diff": "같은 애니메이션 파일이 두 운영체제에서 재생됩니다. 일부 After Effects 효과는 지원되지 않습니다.",
+ "desc": "디자이너가 만든 움직이는 그림(JSON 파일)을 그대로 재생합니다.",
+ "use": "완료 체크, 빈 화면 캐릭터, 첫 안내 화면",
+ "note": "lottie-react-native 설치가 필요합니다. 받아 온 애니메이션 파일은 사용 조건을 확인합니다.",
+ "web": "",
+ "cheat": [
+  [
+   "source={require(…)}",
+   "JSON 파일 지정"
+  ],
+  [
+   "autoPlay",
+   "바로 재생"
+  ],
+  [
+   "loop={false}",
+   "한 번만 재생"
+  ],
+  [
+   "onAnimationFinish",
+   "끝나면 실행"
+  ]
+ ],
+ "kw": "Lottie 애니메이션 Lottie Lottie lottie 로티 After Effects 캐릭터",
+ "terms": [
+  [
+   "Android 명칭",
+   "Lottie"
+  ],
+  [
+   "iPhone 명칭",
+   "Lottie"
+  ]
+ ],
+ "demo": "<div class=\"phones\"><figure><figcaption>Android<\/figcaption><div class=\"phone android\" role=\"group\" aria-label=\"LottieView (lottie-react-native) Android\"><div class=\"pad center\"><div class=\"fxt fx-lot fx-again\">✅<\/div><button type=\"button\" class=\"btn fxgo\">재생<\/button><\/div><\/div><\/figure><figure><figcaption>iPhone<\/figcaption><div class=\"phone ios\" role=\"group\" aria-label=\"LottieView (lottie-react-native) iPhone\"><div class=\"pad center\"><div class=\"fxt fx-lot fx-again\">✅<\/div><button type=\"button\" class=\"btn fxgo\">재생<\/button><\/div><\/div><\/figure><\/div>",
+ "code": "import { useRef } from 'react';\nimport { Button, View } from 'react-native';\nimport LottieView from 'lottie-react-native';\n\nexport default function App() {\n  const anim = useRef<LottieView>(null);\n  return (\n    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 24 }}>\n      {/* done.json 은 직접 준비해 App.tsx 옆에 둡니다. */}\n      <LottieView ref={anim} source={require('./done.json')} autoPlay loop={false} style={{ width: 200, height: 200 }} />\n      <Button title=\"다시 재생\" onPress={() => anim.current?.play()} />\n    <\/View>\n  );\n}"
+},
+ {
   "id": "new-architecture",
   "cat": "latest",
   "en": "New Architecture",
@@ -3084,6 +4109,40 @@ function initPhone(p) {
     if (c.contains('fab')) $('.out').textContent = $('.out').dataset.label + ' ' + (++n);
     if (c.contains('fill')) $('.empty').textContent = b.dataset.item;
     if (c.contains('slide')) $('.swipe').classList.toggle('on');
+    // 화면 효과: 누를 때마다 효과를 켜고 끕니다. 스프링은 다시 누를 때마다 처음부터 움직입니다.
+    // 색종이와 하트: 조각(span)을 만들어 날린 뒤, 움직임이 끝날 즈음 지웁니다.
+    if (c.contains('burst') || c.contains('float')) {
+      var heart = c.contains('float');
+      for (var k = 0; k < (heart ? 1 : 24); k++) {
+        var bit = document.createElement('span'), ang = k / 24 * Math.PI * 2, far = k % 2 ? 90 : 60;
+        bit.className = heart ? 'hrt' : 'bit';
+        if (heart) bit.textContent = '❤️';
+        else bit.style.background = ['#ab2330', '#1d6444', '#1d4ed8', '#f59e0b'][k % 4];
+        bit.style.setProperty('--x', (heart ? Math.random() * 60 - 30 : Math.cos(ang) * far) + 'px');
+        bit.style.setProperty('--y', (Math.sin(ang) * far + 30) + 'px');
+        b.appendChild(bit);
+        setTimeout(bit.remove.bind(bit), heart ? 1500 : 900);
+      }
+    }
+    // 두 번 누르기: e.detail 은 연속으로 누른 횟수입니다. 0 이면 키보드로 누른 것입니다.
+    if (c.contains('dbl') && (e.detail === 2 || e.detail === 0)) {
+      c.add('on');
+      setTimeout(function () { c.remove('on'); }, 700);
+    }
+    // 숫자 올라가기: 1.2초 동안 화면을 그릴 때마다 값을 키웁니다.
+    if (c.contains('count')) {
+      var began = performance.now();
+      requestAnimationFrame(function step(now) {
+        var t = Math.min(1, Math.max(0, (now - began) / 1200));
+        $('.cnt').textContent = Math.round(12500 * t).toLocaleString() + 'P';
+        if (t < 1) requestAnimationFrame(step);
+      });
+    }
+    if (c.contains('fxgo')) {
+      var fx = b.hasAttribute('data-own') ? b : $('.fxt');
+      if (fx.classList.contains('fx-spring') || fx.classList.contains('fx-again')) { fx.classList.remove('on'); void fx.offsetWidth; fx.classList.add('on'); }
+      else fx.classList.toggle('on');
+    }
     if (c.contains('del')) $('.swipe').hidden = true;
   });
   // 검색 미리보기: 입력한 글자가 들어 있는 줄만 남깁니다.
@@ -3093,7 +4152,29 @@ function initPhone(p) {
   });
   // 슬라이더 미리보기: 옆의 수치를 함께 바꿉니다.
   var range = $('input[type=range]');
-  if (range) range.addEventListener('input', function () { $('.val').textContent = range.value; });
+  if (range) range.addEventListener('input', function () {
+    $('.val').textContent = range.value;
+    // 화면 효과: data-var 가 있으면 그 CSS 변수에 값을 넣어 모양을 바꿉니다.
+    if (range.dataset.var) p.style.setProperty(range.dataset.var, range.value + range.dataset.unit);
+  });
+  // 패럴랙스: 위 그림을 스크롤한 거리의 절반만큼 내려 천천히 움직이게 합니다.
+  // 밀어서 넘기는 카드: 끄는 거리만큼 옮기고 기울인 뒤, 놓으면 제자리로 돌립니다.
+  var card = $('.drag');
+  if (card) {
+    var from = null;
+    card.addEventListener('pointerdown', function (e) { from = e.clientX; card.setPointerCapture(e.pointerId); });
+    card.addEventListener('pointermove', function (e) {
+      if (from === null) return;
+      var dx = e.clientX - from;
+      card.style.transform = 'translateX(' + dx + 'px) rotate(' + dx / 12 + 'deg)';
+      if (Math.abs(dx) > 60) $('.out').textContent = dx > 0 ? '좋아요' : '넘김';
+    });
+    var drop = function () { from = null; card.style.transform = ''; };
+    card.addEventListener('pointerup', drop);
+    card.addEventListener('pointercancel', drop);
+  }
+  var plx = $('.plx');
+  if (plx) plx.addEventListener('scroll', function () { $('.fx-hero').style.transform = 'translateY(' + plx.scrollTop / 2 + 'px)'; });
   // 진행 막대는 10%씩 늘리고, 상자 늘이기는 누를 때마다 바꿉니다.
   p.addEventListener('click', function (e) {
     if (e.target.closest('.prog')) { var bar = $('.pbar i'); var w = (parseInt(bar.style.width || '30', 10) + 10) % 110; bar.style.width = w + '%'; }
@@ -3104,7 +4185,7 @@ function initPhone(p) {
   });
 }
 /* ───────── 화면 조립과 검색 ───────── */
-const CATS={"layout": "화면 구조", "content": "글자와 그림", "list": "목록", "input": "입력과 버튼", "nav": "화면 이동과 창", "state": "상태와 알림", "latest": "최신 용어"};
+const CATS={"layout": "화면 구조", "content": "글자와 그림", "list": "목록", "input": "입력과 버튼", "nav": "화면 이동과 창", "state": "상태와 알림", "fx": "화면 효과", "fun": "재미있는 효과", "latest": "최신 용어"};
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -3204,6 +4285,8 @@ records.forEach(r=>spy.observe(r.art));
 
 /* 수정 이력: 맨 위가 최신. 새로 고칠 때마다 한 줄 추가 (날짜는 YYYY-MM-DD) */
 const HISTORY=[
+  ['2026-12-17',"'재미있는 효과' 분류 12개 추가(색종이, 두 번 눌러 좋아요, 카드 뒤집기 등, 모두 94개, 9개 분류)"],
+  ['2026-12-17',"'화면 효과' 분류 12개 추가(그림자, 그라디언트, 블러, 페이드, 화면 전환 등, 모두 82개, 8개 분류)"],
   ['2026-12-17',"자주 쓰는 용어를 50개로 늘리고 최신 용어 20개를 추가(모두 70개, 7개 분류)"],
   ['2026-12-17',"최초 작성 (20개 용어, 5개 분류, Android·iPhone 비교, 웹 UI 용어 사전과 상호 링크)"]
 ];
