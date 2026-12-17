@@ -66,7 +66,7 @@
     "url": "https://itsolvers.co.kr/en/insights/web-ui-glossary",
     "mainEntityOfPage": "https://itsolvers.co.kr/en/insights/web-ui-glossary",
     "datePublished": "2026-11-02",
-    "dateModified": "2026-12-16",
+    "dateModified": "2026-12-17",
     "author": {
       "@type": "Organization",
       "name": "IT Solvers",
@@ -2233,14 +2233,22 @@ css:`
 .d-glass label{display:flex;gap:8px;align-items:center;font-size:12px}
 /* The slider look: accent-color changes the slider color. */
 .d-glass input{accent-color:#4CC9D2;width:100%}
+/* The value next to the slider: white text, with a minimum width so the slider does not jump when the number of digits changes. */
+.d-glass .d-readout{color:#fff;min-width:4ch;text-align:right}
 `,
-demo:`<div class="d-glass-stage"><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><div class="d-glass"><h4>Today’s weather</h4><p>Partly cloudy, daytime high of 19 degrees (example)</p><label for="gl-blur">Blur <input id="gl-blur" type="range" min="0" max="30" value="14"></label></div></div>`,
+demo:`<div class="d-glass-stage"><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><div class="d-glass"><h4>Today’s weather</h4><p>Partly cloudy, daytime high of 19 degrees (example)</p><label for="gl-blur">Blur <input id="gl-blur" type="range" min="0" max="30" value="14"><span class="d-readout">14px</span></label></div></div>`,
 flush:true,
 init(r){
   // Find the glass card (g).
   const g=r.querySelector('.d-glass');
-  // Each time the slider moves, change the CSS variable --blur to adjust the blur amount (px).
-  r.querySelector('input').addEventListener('input',e=>g.style.setProperty('--blur',e.target.value+'px'))},
+  // Find the text element (out) that shows the value.
+  const out=r.querySelector('.d-readout');
+  // Each time the slider moves, change --blur to adjust the blur amount (px) and update the value next to it.
+  r.querySelector('input').addEventListener('input',e=>{
+    const px=e.target.value+'px';
+    g.style.setProperty('--blur',px);
+    out.textContent=px;
+  })},
 code:`.glass{
   background:rgba(255,255,255,.14);
   -webkit-backdrop-filter:blur(14px) saturate(160%);
@@ -8209,7 +8217,7 @@ init(r){
 REAL['glassmorphism']={
 /* Keeps the label from wrapping. */
 cssAppend:`.d-glass label{white-space:nowrap}`,
-demo:`<div class="d-glass-stage"><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><div class="d-glass"><h4>Seoul · Now</h4><p style="font-size:34px;font-weight:700;margin:0;line-height:1">18°</p><p style="margin:2px 0 10px">Partly cloudy · High 21° Low 12° (example)</p><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:12px"><span>Afternoon<br>20°</span><span>Evening<br>17°</span><span>Night<br>14°</span><span>Tomorrow<br>19°</span></div><label for="gl-blur">Blur <input id="gl-blur" type="range" min="0" max="30" value="14"></label></div></div>`
+demo:`<div class="d-glass-stage"><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><div class="d-glass"><h4>Seoul · Now</h4><p style="font-size:34px;font-weight:700;margin:0;line-height:1">18°</p><p style="margin:2px 0 10px">Partly cloudy · High 21° Low 12° (example)</p><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:12px"><span>Afternoon<br>20°</span><span>Evening<br>17°</span><span>Night<br>14°</span><span>Tomorrow<br>19°</span></div><label for="gl-blur">Blur <input id="gl-blur" type="range" min="0" max="30" value="14"><span class="d-readout">14px</span></label></div></div>`
 };
 
 REAL['micro-interaction']={
@@ -9359,6 +9367,7 @@ records.forEach(r=>spy.observe(r.art));
 
 /* Revision history: newest at the top. Add one line each time the page is changed (date as YYYY-MM-DD) */
 const HISTORY=[
+  ['2026-12-17','Added a live value (px) next to the blur slider in the glassmorphism example'],
   ['2026-12-16','Fixed the search bar so it stays visible just below the site header while scrolling (the glossary heading no longer covers it)'],
   ['2026-12-16','Moved the categories into accordion groups in the left-hand contents list (selecting one opens only that group and shows only its cards, each group shows its term count, and the top category buttons are hidden on wide screens; the contents list is wider, term names show on two lines, the open group is highlighted, and keyboard focus is visible); on each card, the demo now appears before the description (on the left on wide screens)'],
   ['2026-11-03','Added a notice at the top: “This page is a glossary for reference while developing”'],
