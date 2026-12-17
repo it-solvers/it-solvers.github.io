@@ -12,7 +12,7 @@
 
 ## 직접 만든 앱 (MVP: 최소 기능 제품)
 
-- [방구석 Gym](https://itsolvers.co.kr/insights/bang-gym): 집에서 하는 맨몸 운동 웹앱. 조건에 맞춘 루틴, 트레이너 음성 카운트, 자세 그림, 운동 기록. 회원가입 없이 무료, 기록은 브라우저에만 저장, 운동 정보는 전문가 검수 전
+- [방구석 Gym](https://itsolvers.co.kr/insights/bang-gym): 기구 없이 집에서 하는 맨몸 운동(홈트) 무료 웹앱. 조건에 맞춘 루틴, 횟수·휴식 음성 카운트, 내 프로그램 만들기·내 운동 등록, 자세 그림, 운동 기록. 프로그램 18개·운동 41개, 회원가입 없음, 기록은 브라우저에만 저장. 내 목소리 녹음은 준비 중인 안드로이드 앱에서만 가능. 운동 정보는 전문가 검수 전
 - [K캡처](https://itsolvers.co.kr/insights/kcapture): 맥(Mac)에서 스크롤 캡처 지원, 화면 캡처·화면 녹화 데스크톱 프로그램. Mac(Apple Silicon)·Windows용, 비상업적 용도 무료, 광고·회원가입·네트워크 통신 없음
 - [모아모아 플레이어](https://itsolvers.co.kr/insights/justgrab-player): 영상 링크를 MP3·MP4로 저장하고 재생목록으로 듣는 무료 데스크톱 프로그램. Windows·Mac·Linux용, 광고·회원가입 없음
 - [SoundStaff – MIDI·음원을 악보로](https://itsolvers.co.kr/insights/soundstaff): MIDI 파일이나 음원을 악보(PDF)와 MusicXML로 바꿔 주는 무료 웹앱. 파일은 브라우저 안에서만 처리되고 타악기·파트보를 지원하며 MusicXML을 악보 프로그램에서 열어 고칠 수 있음
