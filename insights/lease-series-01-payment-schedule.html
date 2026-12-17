@@ -31,7 +31,7 @@
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="후불·선불, 잔존가치, 끝전 조정, 원금균등, 거치, 불균등 상환까지 하나의 예제(1억 원, 36개월, 연 12%)로 리스료 상환 스케줄을 만드는 방법과 Python·SQL 코드를 정리했습니다.">
+  <meta name="description" content="후불·선불, 잔존가치, 끝전 조정, 원금균등, 거치, 불균등 상환까지 하나의 예제(1억 원, 36개월, 연 12%)로 리스료 상환 스케줄을 만드는 방법과 Java·Python 코드를 정리했습니다.">
   <title>리스료 상환 스케줄 만드는 법 | 후불·선불·잔존가치·끝전 | 아이티해결단</title>
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://itsolvers.co.kr/insights/lease-series-01-payment-schedule">
@@ -40,7 +40,7 @@
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="아이티해결단 (IT Solvers)">
   <meta property="og:title" content="리스료 상환 스케줄 만드는 법 | 아이티해결단">
-  <meta property="og:description" content="후불·선불, 잔존가치, 끝전 조정, 원금균등, 거치, 불균등 상환까지 하나의 예제(1억 원, 36개월, 연 12%)로 리스료 상환 스케줄을 만드는 방법과 Python·SQL 코드를 정리했습니다.">
+  <meta property="og:description" content="후불·선불, 잔존가치, 끝전 조정, 원금균등, 거치, 불균등 상환까지 하나의 예제(1억 원, 36개월, 연 12%)로 리스료 상환 스케줄을 만드는 방법과 Java·Python 코드를 정리했습니다.">
   <meta property="og:url" content="https://itsolvers.co.kr/insights/lease-series-01-payment-schedule">
   <meta property="og:image" content="https://itsolvers.co.kr/images/og/lease-series-01-payment-schedule.png">
   <meta property="og:image:width" content="1200">
@@ -48,7 +48,7 @@
   <meta property="og:image:alt" content="리스료 상환 스케줄 만드는 법">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="리스료 상환 스케줄 만드는 법 | 아이티해결단">
-  <meta name="twitter:description" content="후불·선불, 잔존가치, 끝전 조정, 원금균등, 거치, 불균등 상환까지 하나의 예제(1억 원, 36개월, 연 12%)로 리스료 상환 스케줄을 만드는 방법과 Python·SQL 코드를 정리했습니다.">
+  <meta name="twitter:description" content="후불·선불, 잔존가치, 끝전 조정, 원금균등, 거치, 불균등 상환까지 하나의 예제(1억 원, 36개월, 연 12%)로 리스료 상환 스케줄을 만드는 방법과 Java·Python 코드를 정리했습니다.">
   <meta name="twitter:image" content="https://itsolvers.co.kr/images/og/lease-series-01-payment-schedule.png">
   <script type="application/ld+json">
 {
@@ -56,7 +56,7 @@
   "@type": "Article",
   "headline": "리스료 상환 스케줄 만드는 법",
   "inLanguage": "ko-KR",
-  "description": "후불·선불, 잔존가치, 끝전 조정, 원금균등, 거치, 불균등 상환까지 하나의 예제(1억 원, 36개월, 연 12%)로 리스료 상환 스케줄을 만드는 방법과 Python·SQL 코드를 정리했습니다.",
+  "description": "후불·선불, 잔존가치, 끝전 조정, 원금균등, 거치, 불균등 상환까지 하나의 예제(1억 원, 36개월, 연 12%)로 리스료 상환 스케줄을 만드는 방법과 Java·Python 코드를 정리했습니다.",
   "url": "https://itsolvers.co.kr/insights/lease-series-01-payment-schedule",
   "mainEntityOfPage": "https://itsolvers.co.kr/insights/lease-series-01-payment-schedule",
   "image": "https://itsolvers.co.kr/images/og/lease-series-01-payment-schedule.png",
@@ -249,33 +249,8 @@
 </section>
 <section id="s11">
   <h2>코드로 스케줄 만들기</h2>
-  <p>위 규칙을 그대로 옮긴 Python(파이썬) 예제입니다. 예제 조건을 넣으면 위 후불 스케줄 표와 같은 값이 나옵니다.</p>
-  <pre tabindex="0"><code>import math
-
-def lease_schedule(pv, annual_rate, months, period, advance=False, unit=1):
-    r = annual_rate * period / 12          # 회차 이자율
-    n = months // period                   # 총 납입 횟수
-    pmt = pv * r * (1 + r) ** n / ((1 + r) ** n - 1)
-    if advance:
-        pmt /= (1 + r)
-    pmt = math.floor(pmt / unit) * unit    # 단수처리: 절사
-    bal, rows = pv, []
-    for t in range(1, n + 1):
-        interest = 0 if (advance and t == 1) else math.floor(bal * r)
-        principal = pmt - interest
-        if t == n:                         # 끝전 조정: 남은 원금을 먼저 확정
-            principal = bal
-            interest = pmt - principal
-        bal -= principal
-        rows.append((t, pmt, interest, principal, bal))
-    return rows
-
-for row in lease_schedule(100_000_000, 0.12, 36, 3):
-    print(row)
-# (1, 10046208, 3000000, 7046208, 92953792)
-# ...
-# (12, 10046208, 292607, 9753601, 0)</code></pre>
-  <p>같은 계산의 Java(자바) 예제입니다. 금액 오차를 피하려고 BigDecimal을 쓰며, Java 17에서 실행해 후불·선불 스케줄 표와 같은 값이 나오는 것을 확인했습니다.</p>
+  <h3>Java 코드</h3>
+  <p>위 규칙을 그대로 옮긴 Java(자바) 예제입니다. 금액 오차를 피하려고 BigDecimal을 쓰며, Java 17에서 실행해 후불·선불 스케줄 표와 같은 값이 나오는 것을 확인했습니다.</p>
   <pre tabindex="0"><code>import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
@@ -321,24 +296,33 @@ public class LeaseSchedule {
         schedule(100_000_000L, "0.12", 36, 3, false, 1).forEach(System.out::println);
     }
 }</code></pre>
-  <p>데이터베이스에서 바로 만들고 싶다면 재귀 WITH 절을 씁니다. Oracle(오라클) 11g R2 이상에서 쓰는 형태이며, 같은 논리를 다른 데이터베이스로 돌려 1회차와 12회차 값이 위 표와 같은 것을 확인했습니다. Oracle에서 직접 실행해 보지는 않았습니다.</p>
-  <pre tabindex="0"><code>WITH s (t, bal, intr, prin) AS (
-  SELECT 0, 100000000, 0, 0 FROM dual
-  UNION ALL
-  SELECT t + 1,
-         CASE WHEN t + 1 = 12 THEN 0
-              ELSE bal - (10046208 - TRUNC(bal * 0.03)) END,
-         CASE WHEN t + 1 = 12 THEN 10046208 - bal
-              ELSE TRUNC(bal * 0.03) END,
-         CASE WHEN t + 1 = 12 THEN bal
-              ELSE 10046208 - TRUNC(bal * 0.03) END
-  FROM s
-  WHERE t &lt; 12
-)
-SELECT t AS 회차, intr AS 이자, prin AS 원금, bal AS 미회수원금
-FROM s
-WHERE t &gt; 0
-ORDER BY t;</code></pre>
+  <h3>Python 코드</h3>
+  <p>같은 계산의 Python(파이썬) 예제입니다. 예제 조건을 넣으면 위 후불 스케줄 표와 같은 값이 나옵니다.</p>
+  <pre tabindex="0"><code>import math
+
+def lease_schedule(pv, annual_rate, months, period, advance=False, unit=1):
+    r = annual_rate * period / 12          # 회차 이자율
+    n = months // period                   # 총 납입 횟수
+    pmt = pv * r * (1 + r) ** n / ((1 + r) ** n - 1)
+    if advance:
+        pmt /= (1 + r)
+    pmt = math.floor(pmt / unit) * unit    # 단수처리: 절사
+    bal, rows = pv, []
+    for t in range(1, n + 1):
+        interest = 0 if (advance and t == 1) else math.floor(bal * r)
+        principal = pmt - interest
+        if t == n:                         # 끝전 조정: 남은 원금을 먼저 확정
+            principal = bal
+            interest = pmt - principal
+        bal -= principal
+        rows.append((t, pmt, interest, principal, bal))
+    return rows
+
+for row in lease_schedule(100_000_000, 0.12, 36, 3):
+    print(row)
+# (1, 10046208, 3000000, 7046208, 92953792)
+# ...
+# (12, 10046208, 292607, 9753601, 0)</code></pre>
 </section>
 <section id="s12">
   <h2>단수처리 단위에 따라 달라지는 끝전</h2>
@@ -380,6 +364,6 @@ ORDER BY t;</code></pre>
     <div class="container footer-links"><a href="../about">소개</a> · <a href="../contact">문의 안내</a> · <a href="../privacy">개인정보처리방침</a></div>
   <div class="container copyright" style="margin-top:12px;font-size:12px;text-align:left;">&copy; 2026 아이티해결단 (IT Solvers). All rights reserved.</div>
 </footer>
-<script src="../js/code-copy.js?v=20261217-2"></script>
+<script src="../js/code-copy.js?v=20261217-3"></script>
 </body>
 </html>

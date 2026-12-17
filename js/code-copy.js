@@ -8,7 +8,7 @@ document.querySelectorAll('.article pre').forEach(function (pre) {
   lang.className = 'code-lang';
   lang.textContent = /public class|import java/.test(code) ? 'Java'
     : /^\s*(WITH|SELECT)\b/.test(code) ? 'SQL'
-    : /^\s*(import|def|from)\b/.test(code) ? 'Python' : '코드';
+    : /^\s*(import|from)\b|\bdef \w+\(/m.test(code) ? 'Python' : '코드';
   btn.type = 'button';
   btn.className = 'copy';
   btn.setAttribute('aria-live', 'polite');

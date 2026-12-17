@@ -263,6 +263,32 @@ public class EarlyTermination {
                 operatingSettlement(719_790, 19, 1_577_000, 500_000, 5_587_200));
     }
 }</code></pre>
+  <h3>Python 코드</h3>
+  <p>같은 계산을 Python(파이썬)으로 옮긴 예제입니다. Python 3에서 실행해 Java 코드와 같은 값이 나오는 것을 확인했습니다.</p>
+  <pre tabindex="0"><code>from decimal import Decimal as D, ROUND_HALF_UP, ROUND_DOWN
+
+def rnd(v, mode):
+    return int(v.quantize(D("1"), rounding=mode))
+
+def stipulated_loss(balance, guaranteed_rv, period_rate, remaining, apply_rate, markup):
+    # 규정손해금 = (미회수원금 × 적용율 + 보증RV 현가) × 가산율
+    pv = rnd(D(guaranteed_rv) / (1 + D(period_rate)) ** remaining, ROUND_HALF_UP)   # 현가는 반올림
+    return rnd((balance * D(apply_rate) + pv) * D(markup), ROUND_HALF_UP)
+
+def finance_settlement(balance, next_interest, elapsed_days, guaranteed_rv, deposit):
+    fee = rnd(balance * D("0.10"), ROUND_DOWN)               # 중도상환수수료 10%
+    accrued = next_interest * elapsed_days // 30             # 경과이자 (30일 기준, 절사)
+    return balance + fee + accrued + guaranteed_rv - deposit
+
+def operating_settlement(monthly_rent, remaining, excess_mileage, repair, deposit):
+    fee = monthly_rent * remaining * 30 // 100 // 1000 * 1000   # 30%, 천 원 미만 버림
+    return fee + excess_mileage + repair - deposit
+
+for k, balance in [(0, 100_000_000), (1, 88_953_318), (2, 77_519_725),
+                   (4, 53_437_129), (7, 14_056_843), (8, 0)]:
+    print(f"{k}회차 {stipulated_loss(balance, 10_000_000, '0.035025', 8 - k, '1.00', '1.10')}")
+print(f"금융리스 {finance_settlement(17_825_945, 110_996, 29, 2_761_764, 5_587_200)}")
+print(f"운용리스 {operating_settlement(719_790, 19, 1_577_000, 500_000, 5_587_200)}")</code></pre>
 </section>
 <section id="s10">
   <h2>자주 틀리는 두 가지</h2>
@@ -304,6 +330,6 @@ public class EarlyTermination {
     <div class="container footer-links"><a href="../about">소개</a> · <a href="../contact">문의 안내</a> · <a href="../privacy">개인정보처리방침</a></div>
   <div class="container copyright" style="margin-top:12px;font-size:12px;text-align:left;">&copy; 2026 아이티해결단 (IT Solvers). All rights reserved.</div>
 </footer>
-<script src="../js/code-copy.js?v=20261217-2"></script>
+<script src="../js/code-copy.js?v=20261217-3"></script>
 </body>
 </html>
