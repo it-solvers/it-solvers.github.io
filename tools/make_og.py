@@ -20,6 +20,8 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 # 페이지: (제목(줄바꿈은 |), 초록 부제, 설명 2줄, 터미널 창 이름, 창 안의 항목들)
 PAGES = {
+    "insights/bang-gym-manual": ("방구석 Gym|사용 설명서", "화면 보며 따라 하기", ["처음 설정부터", "내 목소리 녹음까지"], "bang-gym",
+                                 ["처음 설정", "맞춤 루틴", "운동하기", "운동 기록", "내 운동 만들기"]),
     "index": ("아이티해결단", "IT Solvers", ["AI 중심 소프트웨어·앱 개발", "IT자산 공급 · 서버·NAS 구축"], "home",
               ["MVP", "계산도구", "업무지식", "서비스", "문의"]),
     "about": ("아이티해결단|소개", "About IT Solvers", ["소프트웨어·웹·앱 개발과", "유지보수, IT자산 공급"], "about",

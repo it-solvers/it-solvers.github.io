@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js): 첫 화면이 빨라지도록 페이지 로딩이 끝난 뒤(또는 그 전에 첫 터치·스크롤·키 입력이 있으면 그때) 불러온다(그 전 기록은 dataLayer에 쌓였다가 함께 전송) -->
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SBGBVC3WB8');
+  (function () {
+    var loaded = false, evs = ['scroll', 'touchstart', 'pointerdown', 'keydown'];
+    function load() {
+      if (loaded) return; loaded = true;
+      evs.forEach(function (e) { removeEventListener(e, load); });
+      var s = document.createElement('script');
+      s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-SBGBVC3WB8';
+      document.head.appendChild(s);
+    }
+    evs.forEach(function (e) { addEventListener(e, load, { once: true, passive: true }); });
+    function afterLoad() { // 페이지 로딩이 끝난 뒤, 브라우저가 한가할 때 불러온다
+    if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 2000 }); else setTimeout(load, 500);
+  }
+  if (document.readyState === 'complete') afterLoad(); else addEventListener('load', afterLoad, { once: true });
+  })();
+  </script>
+
+  <!-- 애드센스: 2026-10-21 반려로 잠시 꺼 둠(속도 개선). 재신청할 때 이 주석을 풀 것
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5463289214022004"
+   crossorigin="anonymous"></script>
+  -->
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="아이티해결단 (대표 이혁)">
+  <meta name="description" content="방구석 Gym 사용법을 화면과 번호 설명으로 정리했어요. 처음 설정, 맞춤 루틴, 운동하기, 기록, 내 프로그램과 내 운동 등록, 트레이너 목소리 녹음.">
+  <title>방구석 Gym 사용 설명서 – 맨몸 운동 앱 사용법 | 아이티해결단</title>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://itsolvers.co.kr/insights/bang-gym-manual">
+  <link rel="alternate" hreflang="ko" href="https://itsolvers.co.kr/insights/bang-gym-manual">
+  <link rel="alternate" hreflang="x-default" href="https://itsolvers.co.kr/insights/bang-gym-manual">
+  <link rel="icon" href="https://itsolvers.co.kr/images/logo.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="아이티해결단 (IT Solvers)">
+  <meta property="og:title" content="방구석 Gym 사용 설명서 – 맨몸 운동 앱 사용법 | 아이티해결단">
+  <meta property="og:description" content="방구석 Gym 사용법을 화면과 번호 설명으로 정리했어요. 처음 설정, 맞춤 루틴, 운동하기, 기록, 내 프로그램과 내 운동 등록, 트레이너 목소리 녹음.">
+  <meta property="og:url" content="https://itsolvers.co.kr/insights/bang-gym-manual">
+  <meta property="og:image" content="https://itsolvers.co.kr/images/og/bang-gym-manual.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="방구석 Gym 사용 설명서: 화면 보며 따라 하기">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="방구석 Gym 사용 설명서 – 맨몸 운동 앱 사용법 | 아이티해결단">
+  <meta name="twitter:description" content="방구석 Gym 사용법을 화면과 번호 설명으로 정리했어요. 처음 설정, 맞춤 루틴, 운동하기, 기록, 내 프로그램과 내 운동 등록, 트레이너 목소리 녹음.">
+  <meta name="twitter:image" content="https://itsolvers.co.kr/images/og/bang-gym-manual.png">
+  <link rel="stylesheet" href="../css/styles.css?v=20261127-1">
+  <style>
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+    .language-link { padding: 4px 10px; border: 1px solid #d0d5dd; border-radius: 999px; color: #475467; font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .language-link:hover { border-color: #2563eb; color: #2563eb; }
+  </style>
+  <link rel="stylesheet" href="../css/dark.css">
+  <link rel="stylesheet" href="../css/theme-sub.css?v=20261127-1">
+  <link rel="stylesheet" href="../css/effects.css?v=20261108-8">
+  <script src="../js/effects.js?v=20261125-1" defer></script>
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/kcapture-guide.css?v=20261130-1">
+  <link rel="stylesheet" href="../css/toc-float.css?v=20261217-3">
+  <link rel="stylesheet" href="../css/mobile.css?v=20261217-4">
+  <style>
+    .toc { border: 1px solid rgba(128, 128, 128, .35); border-radius: 12px; padding: 0 14px; margin: 0 0 20px; }
+    .toc summary { min-height: 48px; display: flex; align-items: center; font-weight: 800; cursor: pointer; }
+    .lease-overview .toc ol { margin: 0 0 10px; padding-left: 22px; }
+    .toc a { display: inline-block; padding: 8px 0; }
+    .lease-overview h2 em { font-style: normal; margin-right: 8px; }
+    .lead { margin-bottom: 20px; }
+    .lease-overview q { quotes: none; font-weight: 800; }
+    .block { display: grid; gap: 20px; margin-bottom: 32px; }
+    .block:last-child { margin-bottom: 0; }
+    .m-shots { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .m-shot { margin: 0; width: min(86%, 300px); }
+    .m-shot div { position: relative; }
+    .m-shot img { display: block; width: 100%; height: auto; border: 1px solid rgba(128, 128, 128, .35); border-radius: 18px; }
+    .pin { position: absolute; transform: translate(-50%, -50%); width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; background: #ab2330; color: #fff; border: 2px solid #fff; font: 800 13px/20px system-ui, sans-serif; text-align: center; }
+    .lease-overview .card ol.steps { list-style: none; margin: 0 0 8px; padding: 0; counter-reset: s; }
+    .lease-overview .card ol.steps li { counter-increment: s; position: relative; margin: 0; padding: 10px 0 10px 36px; border-top: 1px solid rgba(128, 128, 128, .3); }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: 12px; width: 24px; height: 24px; border-radius: 50%; background: #ab2330; color: #fff; font: 800 13px/24px system-ui, sans-serif; text-align: center; }
+    .steps b, .steps span, .notes span { display: block; }
+    .tip { border-left: 3px solid #ab2330; padding-left: 14px; margin: 14px 0; }
+    .tip.warn { font-weight: 800; }
+    .lease-overview .card ul.notes { list-style: none; padding: 0; }
+    .text > :first-child { margin-top: 0; }
+    .lease-overview .card p a, .lease-overview > p a:not(.button) { text-decoration: underline; }
+    @media (min-width: 760px) {
+      .block { grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: start; }
+      .m-shots { flex-direction: row; align-items: flex-start; }
+      .m-shot { width: 240px; }
+      .block:has(.m-shot + .m-shot) .m-shot { width: 200px; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "방구석 Gym 사용 설명서",
+      "description": "방구석 Gym 사용법을 화면과 번호 설명으로 정리했어요. 처음 설정, 맞춤 루틴, 운동하기, 기록, 내 프로그램과 내 운동 등록, 트레이너 목소리 녹음.",
+      "url": "https://itsolvers.co.kr/insights/bang-gym-manual",
+      "mainEntityOfPage": "https://itsolvers.co.kr/insights/bang-gym-manual",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "about": {
+        "@id": "https://itsolvers.co.kr/insights/bang-gym#app"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "이혁",
+        "url": "https://itsolvers.co.kr/about"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "아이티해결단 (IT Solvers)",
+        "url": "https://itsolvers.co.kr/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "아이티해결단",
+          "item": "https://itsolvers.co.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "방구석 Gym",
+          "item": "https://itsolvers.co.kr/insights/bang-gym"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "사용 설명서",
+          "item": "https://itsolvers.co.kr/insights/bang-gym-manual"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>.app-title { display: flex; align-items: center; gap: 16px; } .app-title img { width: 96px; height: 96px; flex: none; border-radius: 22px; }</style>
+</head>
+<body class="lease-page">
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo" title="아이티해결단 메인으로 이동">
+        <span class="logo-mark">
+          <img src="https://itsolvers.co.kr/images/logo-header.webp" alt="아이티해결단 로고">
+        </span>
+        <span>아이티해결단</span>
+      </a>
+    </div>
+  </header>
+
+
+  <main class="lease-overview">
+    <p><a href="bang-gym">← 방구석 Gym 소개</a></p>
+    <h1 class="app-title"><img src="../images/bang-gym/icon.png" alt="" width="96" height="96"><span>방구석 Gym 사용 설명서</span></h1>
+    <p class="sub">안드로이드 앱 0.1.105 버전 화면 기준이에요. 번호 표시는 옆이나 아래 설명의 번호와 같아요.</p>
+    <p class="muted">웹 버전은 내 목소리 녹음이 안 되고, 기기의 기본 음성으로 읽어요.</p>
+    <p><a class="button button-primary" href="https://bang-gym.itsolvers.co.kr" target="_blank" rel="noopener">웹에서 바로 시작하기 ↗</a></p>
+    <details class="toc"><summary>목차</summary><ol><li><a href="#start">처음 설정</a></li><li><a href="#screen">화면 구성</a></li><li><a href="#routine">운동 준비</a></li><li><a href="#workout">운동하기</a></li><li><a href="#history">운동 기록</a></li><li><a href="#programs">프로그램</a></li><li><a href="#settings">설정</a></li><li><a href="#voice">트레이너 목소리</a></li><li><a href="#etc">밝은 화면과 앱 정보</a></li><li><a href="#notice">알아 두기</a></li></ol></details>
+<section class="card" id="start"><h2><em>1</em>처음 설정</h2><p class="lead">회원가입은 없습니다. 처음 한 번 내 조건을 고르면 맞춤 루틴이 만들어집니다.</p><div class="block"><div class="m-shots"><figure class="m-shot"><div><img src="../images/bang-gym/manual/01-intro.webp" alt="첫 시작 화면" width="540" height="1110" loading="lazy"><i class="pin" style="left:10.2%;top:66.5%" aria-hidden="true">1</i></div></figure></div><div class="text"><h3>첫 화면</h3><ol class="steps"><li><b>시작하기</b><span><q>내 정보 설정하기</q>를 누릅니다.</span></li></ol></div></div><div class="block"><div class="m-shots"><figure class="m-shot"><div><img src="../images/bang-gym/manual/02-form1.webp" alt="기본 정보 입력" width="540" height="1110" loading="lazy"><i class="pin" style="left:6.5%;top:41.4%" aria-hidden="true">1</i><i class="pin" style="left:5.1%;top:55.0%" aria-hidden="true">2</i></div></figure></div><div class="text"><h3>기본 정보</h3><ol class="steps"><li><b>키·몸무게</b><span>선택 사항입니다.</span><span>비워 두어도 됩니다.</span></li><li><b>연령대·성별</b><span>연령대는 휴식, 세트 수, 동작 추천에 반영합니다.</span><span>성별은 추천에 쓰지 않습니다.</span></li></ol></div></div><div class="block"><div class="m-shots"><figure class="m-shot"><div><img src="../images/bang-gym/manual/03-form2.webp" alt="운동 목표와 수준 선택" width="540" height="1110" loading="lazy"><i class="pin" style="left:5.1%;top:36.7%" aria-hidden="true">1</i><i class="pin" style="left:5.1%;top:71.1%" aria-hidden="true">2</i></div></figure></div><div class="text"><h3>목표와 수준</h3><ol class="steps"><li><b>운동 목적</b><span>한 가지를 고릅니다.</span></li><li><b>운동 수준</b><span>입문, 초급, 중급, 상급 중에서 고릅니다.</span></li></ol></div></div><div class="block"><div class="m-shots"><figure class="m-shot"><div><img src="../images/bang-gym/manual/04-form3.webp" alt="운동 환경 선택" width="540" height="1110" loading="lazy"><i class="pin" style="left:4.2%;top:44.4%" aria-hidden="true">1</i><i class="pin" style="left:4.2%;top:54.3%" aria-hidden="true">2</i><i class="pin" style="left:4.2%;top:71.6%" aria-hidden="true">3</i><i class="pin" style="left:9.3%;top:92.6%" aria-hidden="true">4</i></div></figure></div><div class="text"><h3>운동 환경</h3><ol class="steps"><li><b>회당 운동 시간</b><span>20분, 30분, 45분 중에서 고릅니다.</span></li><li><b>보유 기구</b><span>가진 것을 모두 누릅니다.</span><span>없으면 비워 둡니다.</span></li><li><b>운동 제한 사항</b><span>아픈 부위를 쉼표로 구분해 적습니다.</span><span>해당 부위가 주의 문구에 있는 운동은 추천에서 빠지고, 추가 반복도 꺼집니다.</span></li><li><b>설정 완료</b><span>누르면 오늘 화면이 열립니다.</span></li></ol></div></div></section><section class="card" id="screen"><h2><em>2</em>화면 구성</h2><p class="lead">아래쪽 탭 다섯 개로 이동합니다. 화면을 아래로 내리면 탭 이름이 잠시 숨고 그림만 남습니다.</p><div class="block"><div class="m-shots"><figure class="m-shot"><div><img src="../images/bang-gym/manual/05-today.webp" alt="오늘 화면" width="540" height="1110" loading="lazy"><i class="pin" style="left:46.5%;top:10.0%" aria-hidden="true">1</i><i class="pin" style="left:74.1%;top:10.0%" aria-hidden="true">2</i><i class="pin" style="left:90.6%;top:10.0%" aria-hidden="true">3</i><i class="pin" style="left:67.4%;top:19.8%" aria-hidden="true">4</i><i class="pin" style="left:5.6%;top:25.2%" aria-hidden="true">5</i><i class="pin" style="left:5.6%;top:57.2%" aria-hidden="true">6</i><i class="pin" style="left:5.6%;top:77.3%" aria-hidden="true">7</i></div></figure></div><div class="text"><ol class="steps"><li><b>앱 정보</b><span>버전, 참고한 자료, 사용한 오픈소스를 봅니다.</span></li><li><b>두 개 더! 투게더?</b><span>누르면 네이버 쇼핑의 투게더 검색 결과가 열립니다.</span></li><li><b>밝기 바꾸기</b><span>어두운 화면과 밝은 화면을 바꿉니다.</span></li><li><b>연락 버튼</b><span>홈페이지, 쓰레드, 이메일입니다.</span><span>홈페이지는 준비 중입니다.</span></li><li><b>이번 주</b><span>이번 주 운동 횟수와 운동 시간입니다.</span></li><li><b>내 운동 직접 만들기</b><span>프로그램 탭으로 갑니다.</span></li><li><b>트레이너 목소리</b><span>설정의 목소리 항목으로 갑니다.</span></li></ol><p class="tip">화면 아래쪽의 <q>운동별 누적 시간</q>에는 지금까지 오래 한 운동 순서로 쌓입니다.</p></div></div></section><section class="card" id="routine"><h2><em>3</em>운동 준비</h2><p class="lead"><q>운동</q> 탭에는 내 조건에 맞춘 루틴이 미리 담겨 있습니다.</p><div class="block"><div class="m-shots"><figure class="m-shot"><div><img src="../images/bang-gym/manual/07-routine.webp" alt="맞춤 루틴의 예상 시간" width="540" height="1110" loading="lazy"><i class="pin" style="left:3.7%;top:37.3%" aria-hidden="true">1</i><i class="pin" style="left:4.6%;top:70.1%" aria-hidden="true">2</i></div></figure></div><div class="text"><h3>루틴 확인</h3><ol class="steps"><li><b>예상 운동 시간</b><span>선택한 동작의 전체 시간입니다.</span><span>준비운동 5분은 따로 해 주세요.</span></li><li><b>프로그램에서 동작 추가</b><span>다른 동작을 루틴에 넣습니다.</span></li></ol></div></div><div class="block"><div class="m-shots"><figure class="m-shot"><div><img src="../images/bang-gym/manual/08-routine2.webp" alt="맞춤 루틴 동작 목록" width="540" height="1110" loading="lazy"><i class="pin" style="left:66.7%;top:42.9%" aria-hidden="true">1</i><i class="pin" style="left:6.9%;top:67.1%" aria-hidden="true">2</i><i class="pin" style="left:91.7%;top:67.1%" aria-hidden="true">3</i></div></figure></div><div class="text"><h3>루틴 고치기</h3><ol class="steps"><li><b>모두 삭제</b><span>확인 창을 거쳐 루틴을 비웁니다.</span></li><li><b>순서 바꾸기</b><span>카드를 길게 누른 채 위아래로 끕니다.</span></li><li><b>동작 빼기</b><span>카드를 왼쪽이나 오른쪽으로 밉니다.</span></li></ol></div></div><div class="block"><div class="m-shots"><figure class="m-shot"><div><img src="../images/bang-gym/manual/11-picker.webp" alt="프로그램에서 동작 추가 창" width="540" height="1110" loading="lazy"></div></figure><figure class="m-shot"><div><img src="../images/bang-gym/manual/12-startbtn.webp" alt="맞춤 운동 시작 버튼" width="540" height="1110" loading="lazy"><i class="pin" style="left:12.0%;top:78.2%" aria-hidden="true">1</i></div></figure></div><div class="text"><p>추가 창에서는 <q>프로그램</q>이나 <q>운동 라이브러리</q>를 펼쳐 고르거나 이름으로 검색합니다. 스위치를 켜면 루틴에 들어갑니다.</p><ol class="steps"><li><b>맞춤 운동 시작</b><span>목록 맨 아래에 있습니다.</span><span>누르면 첫 동작 안내부터 시작합니다.</span></li></ol></div></div></section><section class="card" id="workout"><h2><em>4</em>운동하기</h2><p class="lead">트레이너가 말로 세어 줍니다. 화면을 계속 보지 않아도 됩니다.</p><div class="block"><div class="m-shots"><figure class="m-shot"><div><img src="../images/bang-gym/manual/13-intro.webp" alt="동작 안내 화면" width="540" height="1110" loading="lazy"><i class="pin" style="left:5.6%;top:32.5%" aria-hidden="true">1</i><i class="pin" style="left:3.7%;top:57.2%" aria-hidden="true">2</i><i class="pin" style="left:3.7%;top:71.4%" aria-hidden="true">3</i><i class="pin" style="left:5.6%;top:79.3%" aria-hidden="true">4</i><i class="pin" style="left:37.0%;top:79.3%" aria-hidden="true">5</i><i class="pin" style="left:67.6%;top:79.3%" aria-hidden="true">6</i></div></figure></div><div class="text"><ol class="steps"><li><b>자세 그림</b><span>시작 자세와 최종 자세를 번갈아 보여 줍니다.</span><span>빨강과 주황은 주로 쓰는 부위입니다.</span></li><li><b>완료 반복</b><span>지금까지 한 횟수와 목표 횟수입니다.</span><span>버티는 동작은 남은 초를 보여 줍니다.</span></li><li><b>운동 속도</b><span>느리게(0.75배), 보통, 빠르게(1.25배)를 고릅니다.</span></li><li><b>일시정지</b><span>멈췄다가 <q>계속하기</q>로 이어 합니다.</span></li><li><b>다음 운동</b><span>지금 동작을 건너뜁니다.</span></li><li><b>운동 중단</b><span>오늘 운동을 여기서 끝냅니다.</span></li></ol></div></div><div class="block"><div class="m-shots"><figure class="m-shot"><div><img src="../images/bang-gym/manual/14-exercise.webp" alt="휴식 화면" width="540" height="1110" loading="lazy"><i class="pin" style="left:3.7%;top:57.2%" aria-hidden="true">1</i></div></figure></div><div class="text"><h3>휴식</h3><ol class="steps"><li><b>남은 휴식 시간</b><span>0초가 되면 다음 세트가 자동으로 시작됩니다.</span></li></ol><p class="tip"><q>트레이너 추가 운동</q>이 켜져 있으면 마지막 세트에서 <q>두 개 더!</q>, 버티기 동작은 <q>5초만 더!</q>를 외칩니다. 힘들면 <q>추가 운동 건너뛰기</q>를 누릅니다.</p></div></div><div class="block"><div class="m-shots"><figure class="m-shot"><div><img src="../images/bang-gym/manual/17-stopped.webp" alt="운동 중단 요약 창" width="540" height="1110" loading="lazy"></div></figure></div><div class="text"><h3>끝내기</h3><p>운동을 중단하면 지금까지 한 내용이 창에 나옵니다. 기록은 저장됩니다. 끝까지 마치면 <q>루틴으로</q> 버튼으로 돌아갑니다.</p><p class="tip warn">통증이나 어지러움이 느껴지면 바로 멈추세요.</p></div></div></section><section class="card" id="history"><h2><em>5</em>운동 기록</h2><p class="lead"><q>기록</q> 탭에서 이번 주에 며칠 움직였는지 봅니다.</p><div class="block"><div class="m-shots"><figure class="m-shot"><div><img src="../images/bang-gym/manual/18-history.webp" alt="운동 기록 화면" width="540" height="1110" loading="lazy"><i class="pin" style="left:5.6%;top:33.4%" aria-hidden="true">1</i><i class="pin" style="left:5.6%;top:52.3%" aria-hidden="true">2</i></div></figure><figure class="m-shot"><div><img src="../images/bang-gym/manual/19-history-open.webp" alt="펼친 운동 기록" width="540" height="1110" loading="lazy"></div></figure></div><div class="text"><ol class="steps"><li><b>요일 표시</b><span>운동한 날에 체크가 생깁니다.</span></li><li><b>기록 줄</b><span>누르면 세트별 횟수가 펼쳐집니다.</span><span>채워진 점은 목표를 채운 세트입니다.</span></li></ol><p class="tip">목록에는 최근 기록이 보입니다. 한 세트도 하지 않고 끝낸 운동은 목록에 나오지 않습니다.</p></div></div></section><section class="card" id="programs"><h2><em>6</em>프로그램</h2><p class="lead"><q>프로그램</q> 탭에는 여러 동작을 묶은 <q>프로그램</q>과 동작 하나씩인 <q>운동 라이브러리</q>가 있습니다.</p><div class="block"><div class="m-shots"><figure class="m-shot"><div><img src="../images/bang-gym/manual/20-programs.webp" alt="프로그램 선택 화면" width="540" height="1110" loading="lazy"><i class="pin" style="left:6.5%;top:29.8%" aria-hidden="true">1</i><i class="pin" style="left:4.6%;top:39.6%" aria-hidden="true">2</i><i class="pin" style="left:4.6%;top:51.8%" aria-hidden="true">3</i><i class="pin" style="left:4.6%;top:60.8%" aria-hidden="true">4</i><i class="pin" style="left:76.9%;top:84.0%" aria-hidden="true">5</i></div></figure><figure class="m-shot"><div><img src="../images/bang-gym/manual/25-library.webp" alt="운동 라이브러리" width="540" height="1110" loading="lazy"></div></figure></div><div class="text"><ol class="steps"><li><b>내 프로그램 만들기</b><span>원하는 동작을 골라 묶습니다.</span></li><li><b>검색</b><span>프로그램 이름이나 동작 이름을 적습니다.</span></li><li><b>프로그램</b><span>눌러서 목록을 펼칩니다.</span></li><li><b>운동 라이브러리</b><span>동작을 그림과 함께 봅니다.</span></li><li><b>내 운동 추가</b><span>오른쪽 아래 버튼입니다.</span><span>없는 동작을 직접 등록합니다.</span></li></ol></div></div><h3>구성 바꾸기</h3><div class="block"><div class="m-shots"><figure class="m-shot"><div><img src="../images/bang-gym/manual/22-editor.webp" alt="운동 구성 편집 창" width="540" height="1110" loading="lazy"><i class="pin" style="left:6.9%;top:21.0%" aria-hidden="true">1</i><i class="pin" style="left:46.3%;top:33.9%" aria-hidden="true">2</i><i class="pin" style="left:34.3%;top:91.1%" aria-hidden="true">3</i></div></figure></div><div class="text"><p>목록에서 항목을 누르면 편집 창이 열립니다.</p><ol class="steps"><li><b>자세 그림</b><span>눌러서 내 사진으로 바꿀 수 있습니다.</span></li><li><b>세트·횟수·휴식</b><span><q>−</q>와 <q>+</q>로 조절합니다.</span><span>휴식은 15초씩 바뀝니다.</span></li><li><b>저장하고 시작</b><span>바꾼 내용으로 바로 운동합니다.</span><span><q>저장</q>만 누르면 다음 운동부터 적용됩니다.</span></li></ol></div></div><h3>직접 만들기</h3><div class="block"><div class="m-shots"><figure class="m-shot"><div><img src="../images/bang-gym/manual/23-create.webp" alt="내 프로그램 만들기 창" width="540" height="1110" loading="lazy"></div></figure><figure class="m-shot"><div><img src="../images/bang-gym/manual/24-addex.webp" alt="내 운동 추가 창" width="540" height="1110" loading="lazy"></div></figure></div><div class="text"><p><b>내 프로그램</b>은 이름을 적고 넣을 동작의 스위치를 켠 뒤 <q>만들기</q>를 누릅니다.</p><p><b>내 운동</b>은 이름을 적고, 필요하면 방법과 사진을 넣은 뒤 <q>추가하기</q>를 누릅니다. 좌우를 번갈아 하는 운동은 스위치를 켭니다.</p><p class="tip">직접 만든 항목은 휴지통 버튼으로 지웁니다. 운동 기록이 있거나 다른 프로그램에서 쓰는 운동은 지울 수 없습니다.</p></div></div></section><section class="card" id="settings"><h2><em>7</em>설정</h2><p class="lead">선택한 값은 바로 저장됩니다. 키와 몸무게는 입력을 마치면 저장됩니다.</p><div class="block"><div class="m-shots"><figure class="m-shot"><div><img src="../images/bang-gym/manual/26-settings1.webp" alt="내 정보 설정" width="540" height="1110" loading="lazy"></div></figure><figure class="m-shot"><div><img src="../images/bang-gym/manual/29-settings4.webp" alt="운동 설정" width="540" height="1110" loading="lazy"><i class="pin" style="left:6.9%;top:48.6%" aria-hidden="true">1</i><i class="pin" style="left:6.9%;top:61.0%" aria-hidden="true">2</i><i class="pin" style="left:6.9%;top:78.2%" aria-hidden="true">3</i><i class="pin" style="left:6.9%;top:85.8%" aria-hidden="true">4</i></div></figure></div><div class="text"><p>처음에 고른 내용을 언제든 바꿀 수 있습니다.</p><ol class="steps"><li><b>회당 가능 시간</b><span>루틴 길이의 기준입니다.</span></li><li><b>보유 기구</b><span>기구가 생기면 눌러서 추가합니다.</span></li><li><b>운동 제한 사항</b><span>아픈 부위가 생기면 적어 둡니다.</span></li><li><b>맞춤 루틴 동작 설정</b><span>바꾼 설정으로 루틴을 새로 추천받습니다.</span><span>지금 루틴은 지워집니다.</span></li></ol></div></div></section><section class="card" id="voice"><h2><em>8</em>트레이너 목소리</h2><p class="lead"><q>설정</q> 탭 맨 아래에서 고릅니다.</p><div class="block"><div class="m-shots"><figure class="m-shot"><div><img src="../images/bang-gym/manual/31-settings6.webp" alt="트레이너 설정" width="540" height="1110" loading="lazy"><i class="pin" style="left:6.5%;top:17.3%" aria-hidden="true">1</i><i class="pin" style="left:6.5%;top:27.4%" aria-hidden="true">2</i><i class="pin" style="left:6.5%;top:39.8%" aria-hidden="true">3</i><i class="pin" style="left:74.1%;top:39.8%" aria-hidden="true">4</i><i class="pin" style="left:74.1%;top:65.6%" aria-hidden="true">5</i></div></figure></div><div class="text"><ol class="steps"><li><b>트레이너 추가 운동</b><span><q>두 개 더!</q>와 <q>5초만 더!</q>를 켜고 끕니다.</span></li><li><b>트레이너 음성 안내</b><span>끄면 아무 말도 하지 않습니다.</span></li><li><b>목소리 고르기</b><span>여성과 남성 음성 중에서 고릅니다.</span><span>고를 수 있는 음성은 휴대폰마다 다릅니다.</span></li><li><b>미리듣기</b><span>고르기 전에 들어 봅니다.</span></li><li><b>내 녹음</b><span>마이크 버튼으로 녹음 창을 엽니다.</span></li></ol></div></div><h3>내 목소리로 녹음하기</h3><div class="block"><div class="m-shots"><figure class="m-shot"><div><img src="../images/bang-gym/manual/34-record.webp" alt="녹음할 말 목록" width="540" height="1110" loading="lazy"></div></figure><figure class="m-shot"><div><img src="../images/bang-gym/manual/39-record-panel.webp" alt="녹음 칸" width="540" height="1110" loading="lazy"></div></figure></div><div class="text"><ol class="steps"><li><b>말 고르기</b><span>녹음할 말 옆의 마이크를 누릅니다.</span></li><li><b>녹음 시작</b><span>5초를 센 뒤 녹음합니다.</span><span>처음에는 마이크 권한을 허용해야 합니다.</span></li><li><b>확인</b><span><q>들어보기</q>로 듣고, 마음에 들지 않으면 <q>다시 녹음</q>을 누릅니다.</span></li></ol><p class="tip">제시한 말 대신 나만의 말을 녹음해도 됩니다. 녹음하지 않은 말은 휴대폰 음성으로 읽습니다.</p><p class="tip warn">녹음은 이 휴대폰에만 저장됩니다. 다른 사람의 목소리는 허락을 받고 녹음하세요.</p></div></div></section><section class="card" id="etc"><h2><em>9</em>밝은 화면과 앱 정보</h2><p class="lead">머리글의 버튼으로 화면 밝기를 바꾸고 앱 정보를 봅니다.</p><div class="block"><div class="m-shots"><figure class="m-shot"><div><img src="../images/bang-gym/manual/36-light-today.webp" alt="밝은 화면의 오늘 탭" width="540" height="1110" loading="lazy"></div></figure><figure class="m-shot"><div><img src="../images/bang-gym/manual/35-about.webp" alt="앱 정보 창" width="540" height="1110" loading="lazy"></div></figure></div><div class="text"><p>오른쪽 위의 해와 달 버튼을 누르면 밝기가 바뀝니다.</p><p><q>ⓘ</q> 버튼에서 버전과 참고한 자료를 확인합니다.</p></div></div></section><section class="card" id="notice"><h2><em>10</em>알아 두기</h2><p class="lead">사용하기 전에 읽어 주세요.</p><ul class="notes"><li><b>저장 위치</b><span>내 정보와 운동 기록은 이 휴대폰에만 저장합니다.</span><span>웹 버전은 쓰는 브라우저에만 저장합니다.</span></li><li><b>전문가 검수 전</b><span>자세 그림은 AI로 만들어 개발자가 확인한 것입니다.</span><span>운동 구성은 전문가 검수를 받지 않았고 의학적 조언이 아닙니다.</span></li><li><b>건강</b><span>질환이 있거나 운동을 처음 시작한다면 의사와 상담한 뒤 하세요.</span></li></ul></section>
+  </main>
+
+  <div class="container page-meta">작성자 <a href="/about">이혁</a> · 작성일 <time datetime="2026-12-18">2026.12.18</time> · 최종 수정일 <time datetime="2026-12-18">2026.12.18</time></div>
+
+  <footer>
+
+        <div class="container">
+            <strong>
+                아이티해결단 (IT Solvers)
+            </strong>
+
+            <span style="margin-left: 8px;">
+                | 대표 이혁
+            </span>
+
+            <span style="margin-left: 8px;">
+                | 사업자등록번호 364-11-03265
+            </span>
+        </div>
+
+    <div class="container footer-links"><a href="../about">소개</a> · <a href="../contact">문의 안내</a> · <a href="../privacy">개인정보처리방침</a></div>
+  <div class="container copyright" style="margin-top:12px;font-size:12px;text-align:left;">&copy; 2026 아이티해결단 (IT Solvers). All rights reserved.</div>
+</footer>
+<script src="../js/toc-float.js?v=20261217-3"></script>
+<script src="../js/mobile.js?v=20261217-2"></script>
+</body>
+</html>
