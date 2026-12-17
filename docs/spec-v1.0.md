@@ -229,7 +229,7 @@ CLAUDE.md                        Claude 작업 규칙
 
 ### 6.3 React Native UI 용어 사전
 
-`insights/react-native-ui-glossary.html`(영문 `en/insights/`)은 웹 용어 사전과 별도인 정적 페이지다. 앱 화면 용어 20개를 iPhone 명칭·Android 명칭으로 비교하고(맨 위 비교표와 용어별 카드), iPhone·Android 모양의 웹 흉내 미리보기와 React Native 코드를 싣는다. 두 사전은 상단 링크와 용어별 링크(20쌍)로 서로 연결한다. React는 이 페이지에서만 다루고 웹 용어 사전의 범위(6.2)는 그대로다. 코드는 React Native 0.89.1로 타입 검사만 했고 **실제 기기 실행은 확인하지 못했다.** (2026-12-17 16:05)
+`insights/react-native-ui-glossary.html`(영문 `en/insights/`)은 웹 용어 사전과 별도인 페이지이며, 화면 형식(왼쪽 분류 아코디언 목차 5개 분류, 검색 줄, 카드, 수정 이력 상자)은 웹 용어 사전과 같다. 카드는 자바스크립트로 그리고, 코드는 `.tsx` 파일로 저장한다. (2026-12-17 16:20) 앱 화면 용어 20개를 iPhone 명칭·Android 명칭으로 비교하고(맨 위 비교표와 용어별 카드), iPhone·Android 모양의 웹 흉내 미리보기와 React Native 코드를 싣는다. 두 사전은 상단 링크와 용어별 링크(20쌍)로 서로 연결한다. React는 이 페이지에서만 다루고 웹 용어 사전의 범위(6.2)는 그대로다. 코드는 React Native 0.89.1로 타입 검사만 했고 **실제 기기 실행은 확인하지 못했다.** (2026-12-17 16:05)
 
 ## 7. 전자계약서 소개 페이지 (`insights/e-contract.html`)
 
