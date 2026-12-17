@@ -1,0 +1,37 @@
+# main 에 푸시하면 Cloudflare Pages 배포가 끝난 것을 확인한 뒤, 바뀐 페이지를 IndexNow 로 알린다.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  checks: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Cloudflare Pages 배포 기다리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 60); do
+            result=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs" \
+              --jq '.check_runs[] | select(.name == "Cloudflare Pages") | .conclusion // "pending"')
+            case "$result" in
+              success) exit 0 ;;
+              ""|pending) sleep 10 ;;
+              *) echo "배포 실패: $result"; exit 1 ;;
+            esac
+          done
+          echo "배포 확인 시간 초과"; exit 1
+
+      - name: 바뀐 페이지 알리기
+        run: python3 tools/indexnow.py --changed "${{ github.event.before }}"

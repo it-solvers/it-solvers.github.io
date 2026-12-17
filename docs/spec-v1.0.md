@@ -56,9 +56,9 @@ CLAUDE.md                        Claude 작업 규칙
 | 항목 | 현재 방식 |
 |---|---|
 | 소스 저장소 | GitHub `it-solvers/it-solvers.github.io` (브랜치 `main`) |
-| 게시 | GitHub Pages. `main`에 푸시하면 1~2분 안에 반영된다. |
-| 도메인 | 가비아에 등록. 네임서버도 가비아, DNS A 레코드 4개(185.199.108~111.153)와 `www` CNAME이 GitHub Pages를 가리킨다. |
-| HTTPS | GitHub Pages 기본 인증서 |
+| 게시 | Cloudflare Pages가 `main` 푸시를 받아 배포한다(GitHub Pages 빌드도 함께 돌지만 도메인은 Cloudflare를 가리킨다). 배포가 끝나면 `.github/workflows/indexnow.yml`이 바뀐 페이지를 IndexNow로 알린다. (2026-12-17 16:46) |
+| 도메인 | 가비아에 등록. 네임서버는 Cloudflare다. (2026-12-17 16:46) |
+| HTTPS | Cloudflare 인증서 (2026-12-17 16:46) |
 | 로컬 확인 | Docker nginx(`web/docker-compose.yml`)나 `python3 -m http.server`로 이 폴더를 열어 확인한다. |
 | 커밋과 푸시 | 작업이 끝나면 Claude가 자동으로 **커밋**하고, **푸시는 사용자가 직접** 한다. 브랜치는 `main` 하나만 쓴다. |
 | 안전잠금 | 도메인 안전잠금(On)을 유지한다. 네임서버를 바꿀 때만 풀고 다시 건다. |
@@ -390,3 +390,4 @@ CLAUDE.md                        Claude 작업 규칙
 | v1.0 | 2026-12-17 16:25 | React Native UI 용어 사전에 화면 효과 12개와 재미있는 효과 12개를 추가했다(모두 94개). (2026-12-17 16:25) |
 | v1.0 | 2026-12-17 16:31 | React Native UI 용어 사전에 디자이너 용어 12개를 추가했다(모두 106개). (2026-12-17 16:31) |
 | v1.0 | 2026-12-17 16:38 | AI 검색 대응: IndexNow 키 파일(사이트 루트)과 알림 스크립트 `tools/indexnow.py`(배포 뒤 직접 실행)를 추가하고, `llms.txt`에 빠진 영문 페이지 11개를 채웠다. (2026-12-17 16:38) |
+| v1.0 | 2026-12-17 16:46 | 배포 뒤 IndexNow 자동 실행(GitHub Actions)을 추가하고, 스크립트가 Cloudflare에 막히던 문제(403)를 고쳤다. 3장의 배포 설명을 실제(Cloudflare Pages)에 맞췄다. (2026-12-17 16:46) |
