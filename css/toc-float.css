@@ -1,0 +1,14 @@
+/* 따라다니는 '목차' 버튼과 목록 */
+.toc-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px!important;border:1px solid var(--tf-line)!important;background:var(--tf-bg)!important;color:var(--tf-ink)!important;font:700 14px/1 inherit;font-family:inherit;box-shadow:0 6px 20px rgb(0 0 0/.22);cursor:pointer;touch-action:manipulation}
+.toc-fab[hidden]{display:none}
+.toc-fab svg,.toc-pop svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.toc-fab,.toc-pop{--tf-bg:#fff;--tf-ink:#3a2418;--tf-line:#cfdbe6;--tf-on:#ab2330}
+html.dark-mode :is(.toc-fab,.toc-pop){--tf-bg:#162641;--tf-ink:#fff4e2;--tf-line:#2b4168;--tf-on:#ffb454}
+.toc-pop{position:fixed;inset:auto 16px calc(76px + env(safe-area-inset-bottom)) auto;margin:0;width:min(320px,calc(100vw - 32px));max-height:min(60vh,460px);overflow:auto;overscroll-behavior:contain;padding:8px;border:1px solid var(--tf-line);border-radius:14px;background:var(--tf-bg);color:var(--tf-ink);box-shadow:0 12px 32px rgb(0 0 0/.28)}
+.toc-pop ol{list-style:none;margin:0;padding:0}
+.toc-pop li{margin:0}
+.toc-pop a{display:flex;align-items:center;min-height:44px;padding:6px 12px;border-radius:8px;color:var(--tf-ink)!important;font-size:14px;line-height:1.45;text-decoration:none;word-break:keep-all}
+.toc-pop a:hover{text-decoration:underline}
+.toc-pop a[aria-current]{color:var(--tf-on)!important;font-weight:800;box-shadow:inset 3px 0 0 var(--tf-on)}
+.toc-pop a:focus-visible,.toc-fab:focus-visible{outline:2px solid var(--tf-on);outline-offset:2px}
+main :is([id]){scroll-margin-top:96px}

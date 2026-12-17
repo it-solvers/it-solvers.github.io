@@ -1,0 +1,27 @@
+/* 업무지식 문서(리스 개요·용어·수익 인식): 상자 대신 선과 여백으로 나누는 문서형 */
+html .lease-overview.kn{--kl:#cfdbe6;--ki:#3a2418;--km:#6b4a38;--kr:#ab2330}
+html.dark-mode .lease-overview.kn{--kl:#2b4168;--ki:#fff4e2;--km:#c4d0e4;--kr:#ffb454}
+html .lease-overview.kn :is(.card,.panel){background:none;border:0;border-radius:0;box-shadow:none;padding:0}
+html .lease-overview.kn .card{margin:0 0 48px}
+html .lease-overview.kn .card>h2{padding-top:18px;border-top:2px solid var(--ki)}
+html .lease-overview.kn .card.toc{margin-bottom:40px;padding:14px 0;border-block:1px solid var(--kl)}
+html .lease-overview.kn .card.toc h2{padding:0;border:0;font-size:14px;margin:0 0 6px}
+html .lease-overview.kn .definition{background:none;border:0;border-radius:0;padding:0;margin:4px 0 18px;font-size:18px;line-height:1.8}
+html .lease-overview.kn .benefit-grid{gap:0 32px}
+html .lease-overview.kn :is(.benefit,.lease-item,.flow-step){background:none;border:0;border-radius:0;box-shadow:none;padding:14px 0;border-top:1px solid var(--kl)}
+html .lease-overview.kn .benefit-number{display:block;background:none;padding:0;width:auto;height:auto;min-width:0;border-radius:0;color:var(--km);font-size:13px}
+html .lease-overview.kn .criteria>li{background:none;border:0;border-radius:0;box-shadow:none;border-top:1px solid var(--kl);padding-block:12px}
+html .lease-overview.kn .criteria>li::before{background:none;border-radius:0;color:var(--kr);font-size:15px}
+html body .lease-overview.kn .type-panel{background:none!important;border:0;border-radius:0;box-shadow:none;border-top:3px solid var(--kl);padding:12px 0}
+html body .lease-overview.kn .type-panel.finance{border-top-color:var(--kr)}
+html .lease-overview.kn :is(.note,.callout){background:none;border:0;border-left:3px solid var(--kl);border-radius:0;padding:2px 0 2px 14px;color:var(--km)}
+html .lease-overview.kn .note.key-point{border-left-color:var(--kr)}
+html .lease-overview.kn .formula{border-radius:4px}
+/* 수익 인식 가이드 */
+html .lease-overview.kn.guide section{display:flex;flex-direction:column;gap:12px}
+html .lease-overview.kn.guide section>div>h2{padding-top:18px;border-top:2px solid var(--ki)}
+html .lease-overview.kn.guide .cols>.panel{border-top:1px solid var(--kl);padding-top:12px}
+html .lease-overview.kn.guide .tag{background:none;padding:0;border-radius:0;font-size:13px}
+/* 강조: 형광펜 */
+html .lease-overview.kn :is(mark,.definition strong){background:linear-gradient(104deg,transparent .5%,rgb(255 180 84/.55) 2%,rgb(255 180 84/.4) 97%,transparent 99%) 0 88%/100% .6em no-repeat;color:inherit;font-weight:700;padding:0 .15em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+html.dark-mode .lease-overview.kn :is(mark,.definition strong){background-image:linear-gradient(104deg,transparent .5%,rgb(255 180 84/.45) 2%,rgb(255 180 84/.3) 97%,transparent 99%)}

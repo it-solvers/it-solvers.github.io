@@ -1,0 +1,29 @@
+/* 폰에서 편하게: 모든 페이지 공통 (페이지 CSS 뒤에 불러온다) */
+@media (max-width:560px){
+  /* 16px 미만 입력칸은 iPhone에서 누를 때 화면이 확대된다 */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}
+  /* 작은 글자는 최소 12px */
+  .item-head .tag,table.cheat caption,.lease-item .en,.flow-step small{font-size:12px!important}
+}
+@media (max-width:340px){
+  header .container{padding-inline:10px;gap:6px}
+  header .nav-right{gap:4px}
+  header .logo{font-size:15px;min-width:0;gap:6px}
+  header .logo-mark img{max-width:44px;height:auto}
+  header .language-link{font-size:13px;padding-inline:6px}
+}
+/* 손가락으로 누르는 기기: 버튼을 크게 */
+@media (pointer:coarse),(max-width:560px){
+  button.ghost,button.copy,.chip,summary{min-height:44px}
+  summary{align-content:center}
+  .history-years-range{min-height:32px}
+  .pk-dot{position:relative}
+  .pk-dot::after{content:'';position:absolute;inset:-12px -4px}
+  button,a,summary{touch-action:manipulation}
+}
+/* 옆으로 밀 수 있는 표 안내 (js/mobile.js) */
+.scroll-hint{margin:0 0 4px;font-size:12px;text-align:right;opacity:.85}
+@media (max-width:560px){
+  .lease-overview.guide table.je{font-size:13px}
+  .lease-overview.guide table.je :is(th,td){padding:6px 5px}
+}

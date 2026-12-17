@@ -82,7 +82,7 @@
     }
   },
   "datePublished": "2026-10-21",
-  "dateModified": "2026-11-27"
+  "dateModified": "2026-12-17"
 }
   </script>
   <script type="application/ld+json">
@@ -277,6 +277,9 @@ svg.chart text.val{font-size:10px;fill:var(--ink)}
   ]
 }
   </script>
+  <link rel="stylesheet" href="../css/knowledge.css?v=20261217-2">
+  <link rel="stylesheet" href="../css/toc-float.css?v=20261217-1">
+  <link rel="stylesheet" href="../css/mobile.css?v=20261217-1">
 </head>
 <body class="lease-page">
   <header>
@@ -291,24 +294,24 @@ svg.chart text.val{font-size:10px;fill:var(--ink)}
   </header>
 
 
-    <main class="lease-overview guide">
+    <main class="lease-overview kn guide">
 <div class="wrap">
 <div class="g-head">
   <div class="kicker">신입 개발자 교육 · 금융 업무 기초</div>
   <h1>금융리스와 운용리스, 수익 인식과 분개 비교</h1>
-  <p class="lead">리스(Lease, 물건을 빌려주고 사용료를 받는 계약)에서 리스회사가 받는 돈은 금융리스든 운용리스든 같아요. 다른 건 그 돈을 장부에 어떻게 적는지(분개, Journal Entry)입니다. 36개월 월 납부 예시를 따라가며 확인해 봐요.</p>
-  <div class="callout" style="margin-top:16px"><strong>금액 계산 기준</strong>이 페이지의 모든 금액은 <strong>100원 미만을 버린(절사) 값</strong>입니다. 월 리스료, 이자, 원금, 감가상각비 모두 100원 단위입니다.</div>
+  <p class="lead">리스(Lease, 물건을 빌려주고 사용료를 받는 계약)에서 리스회사가 받는 돈은 금융리스든 운용리스든 같습니다. 다른 것은 그 돈을 <mark>장부에 어떻게 적는지</mark>(분개, Journal Entry)입니다. 36개월 월 납부 예시로 확인합니다.</p>
+  <div class="callout" style="margin-top:16px"><strong>금액 계산 기준</strong>이 페이지의 모든 금액은 <strong><mark>100원 미만을 버린</mark>(절사) 값</strong>입니다. 월 리스료, 이자, 원금, 감가상각비 모두 100원 단위입니다.</div>
 </div>
 
 <section>
   <div class="panel">
     <h2>리스회사의 장부 관점으로 보기</h2>
-    <p style="margin-top:8px">여기서는 <strong>리스회사의 회계 처리</strong> 입장에서 설명해요. 회계는 거래를 장부에 적는 규칙이고, 리스회사의 장부는 크게 두 가지입니다.</p>
+    <p style="margin-top:8px">여기서는 <strong>리스회사의 회계 처리</strong> 입장에서 설명합니다. 회계는 거래를 장부에 적는 규칙이고, 리스회사의 장부는 크게 두 가지입니다.</p>
     <ul class="plain">
       <li><strong>재무상태표(Balance Sheet, 회사가 가진 자산과 빚을 보여 주는 표)</strong>: 금융리스는 "받을 돈(채권)"이 올라가고, 운용리스는 "차량 자산"이 올라갑니다.</li>
       <li><strong>손익계산서(Income Statement, 번 돈과 쓴 돈을 보여 주는 표)</strong>: 금융리스는 이자수익, 운용리스는 리스료수익과 감가상각비가 올라갑니다.</li>
     </ul>
-    <p style="margin-top:8px">세금(세법) 계산은 회계와 다를 수 있어서 여기서는 다루지 않아요.</p>
+    <p style="margin-top:8px">세금(세법) 계산은 회계와 다를 수 있어서 여기서는 다루지 않습니다.</p>
   </div>
 </section>
 
@@ -321,11 +324,11 @@ svg.chart text.val{font-size:10px;fill:var(--ink)}
       <li>월 리스료 = <strong>3,321,400원</strong>, 36번 받으면 119,570,400원입니다. 총이익은 19,570,400원입니다.</li>
       <li><strong>모든 금액은 100원 미만을 버립니다(절사).</strong> 월 리스료, 매달 이자, 원금, 감가상각비 모두 100원 단위로 계산했습니다. 마지막 회차는 남은 금액을 모두 정리해서 합계가 맞게 합니다.</li>
       <li>단순하게 보려고 보증금, 선수금, 잔존가치(Residual Value, 계약이 끝날 때 차에 남는 가치)는 모두 0으로 둡니다.</li>
-      <li>운용리스의 감가상각은 <strong>48개월(4년) 정액법</strong>(매달 같은 금액으로 줄이는 방법)으로 가정합니다. 리스 기간(36개월)보다 길게 상각하는 것은 리스회사가 보통 4년에 걸쳐 상각하는 경우가 많기 때문이며, 상각 기간은 리스사마다 다를 수 있습니다. 그래서 리스가 끝나는 36회차에도 차량 장부금액이 남습니다.</li>
+      <li>운용리스의 감가상각은 <strong>48개월(4년) 정액법</strong>(매달 같은 금액으로 줄이는 방법)으로 가정합니다. 리스 기간(36개월)보다 길게 상각하는 것은 리스회사가 보통 4년에 걸쳐 상각하는 경우가 많기 때문이며, 상각 기간은 리스사마다 다를 수 있습니다. 그래서 리스가 끝나는 36회차에도 <mark>차량 장부금액이 남습니다</mark>.</li>
     </ul>
   </div>
   <div class="callout"><strong>분개 읽는 법</strong>
-    분개는 거래를 <strong>차변(Debit, 장부의 왼쪽)</strong>과 <strong>대변(Credit, 장부의 오른쪽)</strong>으로 나눠 적는 것입니다. 자산이 늘거나 비용이 생기면 차변, 자산이 줄거나 수익이 생기면 대변에 적습니다. 차변 합계와 대변 합계는 항상 같아야 합니다. 아래 표에서 합계가 같은지 확인해 보세요.</div>
+    분개는 거래를 <strong>차변(Debit, 장부의 왼쪽)</strong>과 <strong>대변(Credit, 장부의 오른쪽)</strong>으로 나눠 적는 것입니다. 자산이 늘거나 비용이 생기면 차변, 자산이 줄거나 수익이 생기면 대변에 적습니다. <mark>차변 합계와 대변 합계는 항상 같아야 합니다</mark>. 아래 표에서 합계가 같은지 확인해 보세요.</div>
 </section>
 
 <section>
@@ -372,7 +375,7 @@ svg.chart text.val{font-size:10px;fill:var(--ink)}
     <h3>금융리스 안쪽 보기: 받은 돈 중 이자만 이익</h3>
     <div class="legend"><span><i style="background:var(--fin)"></i>이자수익 (이익으로 적음)</span><span><i style="background:var(--muted);opacity:.35"></i>원금 회수 (채권이 줄어드는 것, 이익 아님)</span></div>
     <svg class="chart" viewBox="0 0 720 300" role="img" aria-label="금융리스 월 리스료 안의 이자와 원금 회수. 이자는 1회 100.0만원에서 36회 3.4만원으로 줄고 원금 회수는 232.1만원에서 328.8만원으로 늘어난다"><line class="axis" x1="48" x2="710" y1="268.0" y2="268.0"/><text x="42" y="272.0" text-anchor="end">0</text><line class="grid" x1="48" x2="710" y1="205.0" y2="205.0"/><text x="42" y="209.0" text-anchor="end">100</text><line class="grid" x1="48" x2="710" y1="142.0" y2="142.0"/><text x="42" y="146.0" text-anchor="end">200</text><line class="grid" x1="48" x2="710" y1="79.0" y2="79.0"/><text x="42" y="83.0" text-anchor="end">300</text><line class="grid" x1="48" x2="710" y1="16.0" y2="16.0"/><text x="42" y="20.0" text-anchor="end">400</text><text x="4" y="10">만원</text><rect class="c-fin" x="50.8" width="12.9" y="205.0" height="63.0"/><rect class="c-prin" x="50.8" width="12.9" y="58.8" height="146.2"/><text x="57.2" y="290" text-anchor="middle">1회</text><rect class="c-fin" x="69.1" width="12.9" y="206.5" height="61.5"/><rect class="c-prin" x="69.1" width="12.9" y="58.8" height="147.7"/><rect class="c-fin" x="87.5" width="12.9" y="207.9" height="60.1"/><rect class="c-prin" x="87.5" width="12.9" y="58.8" height="149.2"/><rect class="c-fin" x="105.9" width="12.9" y="209.4" height="58.6"/><rect class="c-prin" x="105.9" width="12.9" y="58.8" height="150.7"/><rect class="c-fin" x="124.3" width="12.9" y="210.9" height="57.1"/><rect class="c-prin" x="124.3" width="12.9" y="58.8" height="152.2"/><rect class="c-fin" x="142.7" width="12.9" y="212.5" height="55.5"/><rect class="c-prin" x="142.7" width="12.9" y="58.8" height="153.7"/><text x="149.1" y="290" text-anchor="middle">6회</text><rect class="c-fin" x="161.1" width="12.9" y="214.0" height="54.0"/><rect class="c-prin" x="161.1" width="12.9" y="58.8" height="155.3"/><rect class="c-fin" x="179.5" width="12.9" y="215.6" height="52.4"/><rect class="c-prin" x="179.5" width="12.9" y="58.8" height="156.8"/><rect class="c-fin" x="197.9" width="12.9" y="217.1" height="50.9"/><rect class="c-prin" x="197.9" width="12.9" y="58.8" height="158.4"/><rect class="c-fin" x="216.3" width="12.9" y="218.7" height="49.3"/><rect class="c-prin" x="216.3" width="12.9" y="58.8" height="160.0"/><rect class="c-fin" x="234.6" width="12.9" y="220.3" height="47.7"/><rect class="c-prin" x="234.6" width="12.9" y="58.8" height="161.6"/><rect class="c-fin" x="253.0" width="12.9" y="221.9" height="46.1"/><rect class="c-prin" x="253.0" width="12.9" y="58.8" height="163.2"/><text x="259.5" y="290" text-anchor="middle">12회</text><rect class="c-fin" x="271.4" width="12.9" y="223.6" height="44.4"/><rect class="c-prin" x="271.4" width="12.9" y="58.8" height="164.8"/><rect class="c-fin" x="289.8" width="12.9" y="225.2" height="42.8"/><rect class="c-prin" x="289.8" width="12.9" y="58.8" height="166.4"/><rect class="c-fin" x="308.2" width="12.9" y="226.9" height="41.1"/><rect class="c-prin" x="308.2" width="12.9" y="58.8" height="168.1"/><rect class="c-fin" x="326.6" width="12.9" y="228.5" height="39.5"/><rect class="c-prin" x="326.6" width="12.9" y="58.8" height="169.8"/><rect class="c-fin" x="345.0" width="12.9" y="230.2" height="37.8"/><rect class="c-prin" x="345.0" width="12.9" y="58.8" height="171.5"/><rect class="c-fin" x="363.4" width="12.9" y="232.0" height="36.0"/><rect class="c-prin" x="363.4" width="12.9" y="58.8" height="173.2"/><text x="369.8" y="290" text-anchor="middle">18회</text><rect class="c-fin" x="381.8" width="12.9" y="233.7" height="34.3"/><rect class="c-prin" x="381.8" width="12.9" y="58.8" height="174.9"/><rect class="c-fin" x="400.1" width="12.9" y="235.4" height="32.6"/><rect class="c-prin" x="400.1" width="12.9" y="58.8" height="176.7"/><rect class="c-fin" x="418.5" width="12.9" y="237.2" height="30.8"/><rect class="c-prin" x="418.5" width="12.9" y="58.8" height="178.5"/><rect class="c-fin" x="436.9" width="12.9" y="239.0" height="29.0"/><rect class="c-prin" x="436.9" width="12.9" y="58.8" height="180.2"/><rect class="c-fin" x="455.3" width="12.9" y="240.8" height="27.2"/><rect class="c-prin" x="455.3" width="12.9" y="58.8" height="182.0"/><rect class="c-fin" x="473.7" width="12.9" y="242.6" height="25.4"/><rect class="c-prin" x="473.7" width="12.9" y="58.8" height="183.9"/><text x="480.1" y="290" text-anchor="middle">24회</text><rect class="c-fin" x="492.1" width="12.9" y="244.5" height="23.5"/><rect class="c-prin" x="492.1" width="12.9" y="58.8" height="185.7"/><rect class="c-fin" x="510.5" width="12.9" y="246.3" height="21.7"/><rect class="c-prin" x="510.5" width="12.9" y="58.8" height="187.6"/><rect class="c-fin" x="528.9" width="12.9" y="248.2" height="19.8"/><rect class="c-prin" x="528.9" width="12.9" y="58.8" height="189.4"/><rect class="c-fin" x="547.3" width="12.9" y="250.1" height="17.9"/><rect class="c-prin" x="547.3" width="12.9" y="58.8" height="191.3"/><rect class="c-fin" x="565.6" width="12.9" y="252.0" height="16.0"/><rect class="c-prin" x="565.6" width="12.9" y="58.8" height="193.2"/><rect class="c-fin" x="584.0" width="12.9" y="253.9" height="14.1"/><rect class="c-prin" x="584.0" width="12.9" y="58.8" height="195.2"/><text x="590.5" y="290" text-anchor="middle">30회</text><rect class="c-fin" x="602.4" width="12.9" y="255.9" height="12.1"/><rect class="c-prin" x="602.4" width="12.9" y="58.8" height="197.1"/><rect class="c-fin" x="620.8" width="12.9" y="257.9" height="10.1"/><rect class="c-prin" x="620.8" width="12.9" y="58.8" height="199.1"/><rect class="c-fin" x="639.2" width="12.9" y="259.8" height="8.2"/><rect class="c-prin" x="639.2" width="12.9" y="58.8" height="201.1"/><rect class="c-fin" x="657.6" width="12.9" y="261.9" height="6.1"/><rect class="c-prin" x="657.6" width="12.9" y="58.8" height="203.1"/><rect class="c-fin" x="676.0" width="12.9" y="263.9" height="4.1"/><rect class="c-prin" x="676.0" width="12.9" y="58.8" height="205.1"/><rect class="c-fin" x="694.4" width="12.9" y="265.9" height="2.1"/><rect class="c-prin" x="694.4" width="12.9" y="58.8" height="207.1"/><text x="700.8" y="290" text-anchor="end">36회</text><text class="val" x="52" y="50.8">1회: 이자 100.0 + 원금 232.1</text><text class="val" x="710" y="50.8" text-anchor="end">36회: 이자 3.4 + 원금 328.8</text></svg>
-    <figcaption>만원 단위, 36개월 전체입니다. 막대 전체 높이는 매달 받는 리스료 3,321,400원(332.1만원)으로 항상 같습니다. 그 안에서 파란 부분(이자)은 1회 1,000,000원에서 36회 33,600원으로 줄고, 회색 부분(원금 회수)은 2,321,400원에서 3,287,800원으로 늘어납니다. 이자가 줄어드는 만큼 금융리스 이익도 줄어듭니다.</figcaption>
+    <figcaption>만원 단위, 36개월 전체입니다. 막대 전체 높이는 매달 받는 리스료 3,321,400원(332.1만원)으로 항상 같습니다. 그 안에서 파란 부분(이자)은 1회 1,000,000원에서 36회 33,600원으로 줄고, 회색 부분(원금 회수)은 2,321,400원에서 3,287,800원으로 늘어납니다. <mark>이자가 줄어드는 만큼 금융리스 이익도 줄어듭니다</mark>.</figcaption>
   </figure>
   <figure class="panel">
     <h3>운용리스 안쪽 보기: 수익에서 비용을 뺀 것이 이익</h3>
@@ -389,13 +392,13 @@ svg.chart text.val{font-size:10px;fill:var(--ink)}
     </tbody>
     <tfoot><tr><td>합계</td><td class="num">19,570,400</td><td class="num">44,571,600</td></tr></tfoot>
   </table></div>
-  <div class="callout"><strong>결론</strong> 금융리스는 앞쪽에 이익이 몰리고, 정액법 운용리스는 매달 고르게 나뉩니다. 36개월 합계는 금융리스 19,570,400원, 운용리스 44,571,600원으로 다릅니다. 운용리스는 48개월 상각 중 36개월만 지나 차량 장부금액 25,001,200원이 남아 있기 때문입니다. 이 금액은 차량을 팔 때 처분손익으로 정리되며, 처분까지 포함하면 최종 합계는 같아집니다(아래 심화 1 참고).</div>
+  <div class="callout"><strong>결론</strong> 금융리스는 앞쪽에 이익이 몰리고, 정액법 운용리스는 매달 고르게 나뉩니다. 36개월 합계는 금융리스 19,570,400원, 운용리스 44,571,600원으로 다릅니다. 운용리스는 48개월 상각 중 36개월만 지나 차량 장부금액 25,001,200원이 남아 있기 때문입니다. 이 금액은 차량을 팔 때 처분손익으로 정리되며, 처분까지 포함하면 <mark>최종 합계는 같아집니다</mark>(아래 심화 1 참고).</div>
   <details class="q"><summary>36회차 전체 표 보기</summary>
     <div class="ans"><div class="scroll" style="max-height:460px;overflow:auto"><table class="sched"><thead><tr><th>회차</th><th class="num">받은 리스료</th><th class="num">금융: 이자수익</th><th class="num">금융: 원금 회수</th><th class="num">금융: 채권 잔액</th><th class="num">운용: 감가상각비</th><th class="num">운용: 이익</th><th class="num">운용: 차량 장부금액</th></tr></thead><tbody><tr><td>1</td><td class="num">3,321,400</td><td class="num">1,000,000</td><td class="num">2,321,400</td><td class="num">97,678,600</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">97,916,700</td></tr><tr><td>2</td><td class="num">3,321,400</td><td class="num">976,700</td><td class="num">2,344,700</td><td class="num">95,333,900</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">95,833,400</td></tr><tr><td>3</td><td class="num">3,321,400</td><td class="num">953,300</td><td class="num">2,368,100</td><td class="num">92,965,800</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">93,750,100</td></tr><tr><td>4</td><td class="num">3,321,400</td><td class="num">929,600</td><td class="num">2,391,800</td><td class="num">90,574,000</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">91,666,800</td></tr><tr><td>5</td><td class="num">3,321,400</td><td class="num">905,700</td><td class="num">2,415,700</td><td class="num">88,158,300</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">89,583,500</td></tr><tr><td>6</td><td class="num">3,321,400</td><td class="num">881,500</td><td class="num">2,439,900</td><td class="num">85,718,400</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">87,500,200</td></tr><tr><td>7</td><td class="num">3,321,400</td><td class="num">857,100</td><td class="num">2,464,300</td><td class="num">83,254,100</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">85,416,900</td></tr><tr><td>8</td><td class="num">3,321,400</td><td class="num">832,500</td><td class="num">2,488,900</td><td class="num">80,765,200</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">83,333,600</td></tr><tr><td>9</td><td class="num">3,321,400</td><td class="num">807,600</td><td class="num">2,513,800</td><td class="num">78,251,400</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">81,250,300</td></tr><tr><td>10</td><td class="num">3,321,400</td><td class="num">782,500</td><td class="num">2,538,900</td><td class="num">75,712,500</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">79,167,000</td></tr><tr><td>11</td><td class="num">3,321,400</td><td class="num">757,100</td><td class="num">2,564,300</td><td class="num">73,148,200</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">77,083,700</td></tr><tr><td>12</td><td class="num">3,321,400</td><td class="num">731,400</td><td class="num">2,590,000</td><td class="num">70,558,200</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">75,000,400</td></tr><tr><td>13</td><td class="num">3,321,400</td><td class="num">705,500</td><td class="num">2,615,900</td><td class="num">67,942,300</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">72,917,100</td></tr><tr><td>14</td><td class="num">3,321,400</td><td class="num">679,400</td><td class="num">2,642,000</td><td class="num">65,300,300</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">70,833,800</td></tr><tr><td>15</td><td class="num">3,321,400</td><td class="num">653,000</td><td class="num">2,668,400</td><td class="num">62,631,900</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">68,750,500</td></tr><tr><td>16</td><td class="num">3,321,400</td><td class="num">626,300</td><td class="num">2,695,100</td><td class="num">59,936,800</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">66,667,200</td></tr><tr><td>17</td><td class="num">3,321,400</td><td class="num">599,300</td><td class="num">2,722,100</td><td class="num">57,214,700</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">64,583,900</td></tr><tr><td>18</td><td class="num">3,321,400</td><td class="num">572,100</td><td class="num">2,749,300</td><td class="num">54,465,400</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">62,500,600</td></tr><tr><td>19</td><td class="num">3,321,400</td><td class="num">544,600</td><td class="num">2,776,800</td><td class="num">51,688,600</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">60,417,300</td></tr><tr><td>20</td><td class="num">3,321,400</td><td class="num">516,800</td><td class="num">2,804,600</td><td class="num">48,884,000</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">58,334,000</td></tr><tr><td>21</td><td class="num">3,321,400</td><td class="num">488,800</td><td class="num">2,832,600</td><td class="num">46,051,400</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">56,250,700</td></tr><tr><td>22</td><td class="num">3,321,400</td><td class="num">460,500</td><td class="num">2,860,900</td><td class="num">43,190,500</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">54,167,400</td></tr><tr><td>23</td><td class="num">3,321,400</td><td class="num">431,900</td><td class="num">2,889,500</td><td class="num">40,301,000</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">52,084,100</td></tr><tr><td>24</td><td class="num">3,321,400</td><td class="num">403,000</td><td class="num">2,918,400</td><td class="num">37,382,600</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">50,000,800</td></tr><tr><td>25</td><td class="num">3,321,400</td><td class="num">373,800</td><td class="num">2,947,600</td><td class="num">34,435,000</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">47,917,500</td></tr><tr><td>26</td><td class="num">3,321,400</td><td class="num">344,300</td><td class="num">2,977,100</td><td class="num">31,457,900</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">45,834,200</td></tr><tr><td>27</td><td class="num">3,321,400</td><td class="num">314,500</td><td class="num">3,006,900</td><td class="num">28,451,000</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">43,750,900</td></tr><tr><td>28</td><td class="num">3,321,400</td><td class="num">284,500</td><td class="num">3,036,900</td><td class="num">25,414,100</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">41,667,600</td></tr><tr><td>29</td><td class="num">3,321,400</td><td class="num">254,100</td><td class="num">3,067,300</td><td class="num">22,346,800</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">39,584,300</td></tr><tr><td>30</td><td class="num">3,321,400</td><td class="num">223,400</td><td class="num">3,098,000</td><td class="num">19,248,800</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">37,501,000</td></tr><tr><td>31</td><td class="num">3,321,400</td><td class="num">192,400</td><td class="num">3,129,000</td><td class="num">16,119,800</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">35,417,700</td></tr><tr><td>32</td><td class="num">3,321,400</td><td class="num">161,100</td><td class="num">3,160,300</td><td class="num">12,959,500</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">33,334,400</td></tr><tr><td>33</td><td class="num">3,321,400</td><td class="num">129,500</td><td class="num">3,191,900</td><td class="num">9,767,600</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">31,251,100</td></tr><tr><td>34</td><td class="num">3,321,400</td><td class="num">97,600</td><td class="num">3,223,800</td><td class="num">6,543,800</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">29,167,800</td></tr><tr><td>35</td><td class="num">3,321,400</td><td class="num">65,400</td><td class="num">3,256,000</td><td class="num">3,287,800</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">27,084,500</td></tr><tr><td>36</td><td class="num">3,321,400</td><td class="num">33,600</td><td class="num">3,287,800</td><td class="num">0</td><td class="num">2,083,300</td><td class="num">1,238,100</td><td class="num">25,001,200</td></tr></tbody><tfoot><tr><td>합계</td><td class="num">119,570,400</td><td class="num">19,570,400</td><td class="num">100,000,000</td><td></td><td class="num">74,998,800</td><td class="num">44,571,600</td><td></td></tr></tfoot></table></div></div></details>
 </section>
 
 <section>
-  <div><h2>한눈에 비교</h2></div>
+  <div><h2>비교 요약</h2></div>
   <div class="scroll"><table>
     <thead><tr><th>구분</th><th>금융리스</th><th>운용리스</th></tr></thead>
     <tbody>
@@ -495,7 +498,7 @@ svg.chart text.val{font-size:10px;fill:var(--ink)}
     <tr><td>정률법 (48개월)</td><td class="num">35,310,000</td><td class="num">10,516,000</td><td class="num">19,484,000</td><td class="num">54,794,000</td></tr>
     <tr><td>원금상환비례법 (36개월)</td><td class="num">24,794,000</td><td class="num">0</td><td class="num">30,000,000</td><td class="num">54,794,000</td></tr>
     </tbody></table></div>
-  <p class="sec-sub">매각가 3,000만 원은 설명을 위해 가정한 값입니다. 매각가가 얼마든 세 방법의 최종 합계는 같습니다. 최종 합계 = 36회 리스료 합계 124,794,000원 + 매각가 − 취득원가 100,000,000원 = 54,794,000원이기 때문입니다. 상각 방법은 이익이 나뉘는 시점만 바꿉니다. 정률법은 초기에 많이 상각해서 장부금액이 적게 남고 처분이익이 크며, 정액법은 장부금액이 많이 남아 처분이익이 작습니다.</p>
+  <p class="sec-sub">매각가 3,000만 원은 설명을 위해 가정한 값입니다. 매각가가 얼마든 세 방법의 최종 합계는 같습니다. 최종 합계 = 36회 리스료 합계 124,794,000원 + 매각가 − 취득원가 100,000,000원 = 54,794,000원이기 때문입니다. <mark>상각 방법은 이익이 나뉘는 시점만 바꿉니다</mark>. 정률법은 초기에 많이 상각해서 장부금액이 적게 남고 처분이익이 크며, 정액법은 장부금액이 많이 남아 처분이익이 작습니다.</p>
 
   <div class="callout"><strong>회계 준칙이 말하는 이유 (리스회계처리준칙 6-2)</strong>
     "리스회사가 운용리스자산에 대해 정률법등을 적용하여 상각하는 경우 리스기간 초기에 감가상각액이 운용리스료 수익을 초과함으로써 손실이 발생할 수 있다. 이 경우 감가상각비를 고려하여 당해 리스자산으로 인한 이익을 기간별로 균등하게 하는 방법으로 수익을 인식할 수 있다." (출처: 리스회계처리준칙 6-2)</div>
@@ -525,7 +528,7 @@ svg.chart text.val{font-size:10px;fill:var(--ink)}
       <li><strong>남는 차이를 처분손익으로 적습니다.</strong> 1번과 2번만 적으면 차변과 대변이 맞지 않습니다. 이 차이가 곧 판 가격과 장부금액의 차이이고, 이것을 처분이익(손해면 처분손실)으로 적어 균형을 맞춥니다.</li>
     </ol>
     <div class="formula">처분이익 = 매각가 − 장부금액<br>정액법: 30,000,000 − 25,001,200 = 4,998,800원</div>
-    <p class="sec-sub" style="margin-top:8px">쉽게 말해 장부에는 "이 차가 2,500만 원쯤 한다"고 적혀 있었는데 3,000만 원에 팔았으니 그 차이만큼 이득을 본 것입니다. 장부금액이 클수록(덜 깎았을수록) 처분이익은 작아집니다.</p>
+    <p class="sec-sub" style="margin-top:8px">장부에는 "이 차가 2,500만 원쯤 한다"고 적혀 있었는데 3,000만 원에 팔았으니 그 차이만큼 이득을 본 것입니다. 장부금액이 클수록(덜 깎았을수록) 처분이익은 작아집니다.</p>
   </div>
   <p>같은 차를 같은 가격에 팔아도 상각 방법에 따라 그동안 쌓인 누계액이 달라서, 장부금액과 처분이익이 달라집니다.</p>
   <div class="cols">
@@ -586,11 +589,11 @@ svg.chart text.val{font-size:10px;fill:var(--ink)}
 
     <section class="card next-steps" aria-labelledby="nextStepsHeading">
       <h2 id="nextStepsHeading">다음에 해볼 만한 것</h2>
-      <ul><li><a href="lease-terms"><strong>리스 용어 정리</strong></a> — 잔존가치, 내재이자율, 리스료, 리스개설직접원가 등 핵심 용어</li><li><a href="lease-overview"><strong>리스 개요</strong></a> — K-IFRS 제1116호·리스 분류·종류</li><li><a href="lease-payment-calculator"><strong>리스료 계산기</strong></a> — 차량가격, 기간, 금리, 잔존가치로 월 리스료를 계산해요.</li><li><a href="irr-to-rate-calculator"><strong>목표 IRR 금리 역산 계산기</strong></a> — 목표 IRR에 맞는 월 리스료를 거꾸로 구해 줘요.</li><li><a href="lease-cashflow-irr-calculator"><strong>리스 현금흐름 IRR 계산기</strong></a> — 보험료·자동차세를 반영한 현금흐름으로 IRR을 계산해요.</li><li><a href="e-contract"><strong>전자계약서</strong></a> — PDF를 올리고 링크 하나만 보내면 상대방이 휴대폰으로 서명해요.</li><li><a href="lease-estimate"><strong>리스 견적 내기 (진행중)</strong></a> — 차량, 기간, 금리 조건으로 리스 견적을 내 보는 도구예요. 지금은 개발 중이에요.</li></ul>
+      <ul><li><a href="lease-terms"><strong>리스 용어 정리</strong></a> — 잔존가치, 내재이자율, 리스료, 리스개설직접원가 등 핵심 용어</li><li><a href="lease-overview"><strong>리스 개요</strong></a> — K-IFRS 제1116호·리스 분류·종류</li><li><a href="lease-payment-calculator"><strong>리스료 계산기</strong></a> — 차량가격, 기간, 금리, 잔존가치로 월 리스료를 계산합니다.</li><li><a href="irr-to-rate-calculator"><strong>목표 IRR 금리 역산 계산기</strong></a> — 목표 IRR에 맞는 월 리스료를 거꾸로 구합니다.</li><li><a href="lease-cashflow-irr-calculator"><strong>리스 현금흐름 IRR 계산기</strong></a> — 보험료·자동차세를 반영한 현금흐름으로 IRR을 계산합니다.</li><li><a href="e-contract"><strong>전자계약서</strong></a> — PDF를 올리고 링크 하나만 보내면 상대방이 휴대폰으로 서명합니다.</li><li><a href="lease-estimate"><strong>리스 견적 내기 (진행중)</strong></a> — 차량, 기간, 금리 조건으로 리스 견적을 내 보는 도구예요. 지금은 개발 중이에요.</li></ul>
     </section>
   </main>
 
-  <div class="container page-meta">작성자 <a href="/about">이혁</a> · 작성일 <time datetime="2026-10-21">2026.10.21</time> · 최종 수정일 <time datetime="2026-11-27">2026.11.27</time></div>
+  <div class="container page-meta">작성자 <a href="/about">이혁</a> · 작성일 <time datetime="2026-10-21">2026.10.21</time> · 최종 수정일 <time datetime="2026-12-17">2026.12.17</time></div>
 
   <footer>
 
@@ -611,5 +614,7 @@ svg.chart text.val{font-size:10px;fill:var(--ink)}
     <div class="container footer-links"><a href="../about">소개</a> · <a href="../contact">문의 안내</a> · <a href="../privacy">개인정보처리방침</a></div>
   <div class="container copyright" style="margin-top:12px;font-size:12px;text-align:left;">&copy; 2026 아이티해결단 (IT Solvers). All rights reserved.</div>
 </footer>
+<script src="../js/toc-float.js?v=20261217-1"></script>
+<script src="../js/mobile.js?v=20261217-1"></script>
 </body>
 </html>
