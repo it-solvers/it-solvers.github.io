@@ -275,6 +275,52 @@ for row in lease_schedule(100_000_000, 0.12, 36, 3):
 # (1, 10046208, 3000000, 7046208, 92953792)
 # ...
 # (12, 10046208, 292607, 9753601, 0)</code></pre>
+  <p>같은 계산의 Java(자바) 예제입니다. 금액 오차를 피하려고 BigDecimal을 쓰며, Java 17에서 실행해 후불·선불 스케줄 표와 같은 값이 나오는 것을 확인했습니다.</p>
+  <pre tabindex="0"><code>import java.math.BigDecimal;
+import java.math.MathContext;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.List;
+
+public class LeaseSchedule {
+    record Row(int t, long pmt, long interest, long principal, long balance) {}
+
+    // 원 미만(또는 unit 미만) 절사
+    static long floor(BigDecimal v, long unit) {
+        return v.divide(BigDecimal.valueOf(unit), 0, RoundingMode.DOWN).longValueExact() * unit;
+    }
+
+    static List&lt;Row&gt; schedule(long pv, String annualRate, int months, int period,
+                              boolean advance, long unit) {
+        BigDecimal r = new BigDecimal(annualRate)              // 회차 이자율
+                .multiply(BigDecimal.valueOf(period))
+                .divide(BigDecimal.valueOf(12), MathContext.DECIMAL128);
+        int n = months / period;                               // 총 납입 횟수
+        BigDecimal g = BigDecimal.ONE.add(r).pow(n);
+        BigDecimal raw = BigDecimal.valueOf(pv).multiply(r).multiply(g)
+                .divide(g.subtract(BigDecimal.ONE), MathContext.DECIMAL128);
+        if (advance) raw = raw.divide(BigDecimal.ONE.add(r), MathContext.DECIMAL128);
+        long pmt = floor(raw, unit);                           // 단수처리: 절사
+
+        List&lt;Row&gt; rows = new ArrayList&lt;&gt;();
+        long bal = pv;
+        for (int t = 1; t &lt;= n; t++) {
+            long interest = (advance &amp;&amp; t == 1) ? 0 : floor(BigDecimal.valueOf(bal).multiply(r), 1);
+            long principal = pmt - interest;
+            if (t == n) {                                      // 끝전 조정: 남은 원금을 먼저 확정
+                principal = bal;
+                interest = pmt - principal;
+            }
+            bal -= principal;
+            rows.add(new Row(t, pmt, interest, principal, bal));
+        }
+        return rows;
+    }
+
+    public static void main(String[] args) {
+        schedule(100_000_000L, "0.12", 36, 3, false, 1).forEach(System.out::println);
+    }
+}</code></pre>
   <p>데이터베이스에서 바로 만들고 싶다면 재귀 WITH 절을 씁니다. Oracle(오라클) 11g R2 이상에서 쓰는 형태이며, 같은 논리를 다른 데이터베이스로 돌려 1회차와 12회차 값이 위 표와 같은 것을 확인했습니다. Oracle에서 직접 실행해 보지는 않았습니다.</p>
   <pre tabindex="0"><code>WITH s (t, bal, intr, prin) AS (
   SELECT 0, 100000000, 0, 0 FROM dual

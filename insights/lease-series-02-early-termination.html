@@ -214,6 +214,55 @@
 <section id="s9">
   <h2>계산 순서</h2>
   <ol><li>해지 기준일이 속한 회차를 정합니다. 해지일까지 청구된 회차가 몇 회차인지가 기준입니다.</li><li>설정에 따라 대상금액(미회수원금, 미도래 리스료 합계 등)을 고릅니다.</li><li>보증RV가 있으면 남은 회차 수(총회차 − 현재 회차)만큼 할인해 현가를 구합니다.</li><li>(대상금액 × 적용율 + 잔가금액) × 가산율을 계산하고 단수처리합니다.</li><li>미납 리스료와 연체이자, 받은 보증금을 더하고 빼서 최종 정산금을 만듭니다.</li></ol>
+  <h3>Java 코드</h3>
+  <p>규정손해금과 정산금 계산을 Java(자바)로 옮긴 예제입니다. 수수료율과 단수처리는 이 글의 예제 조건이며, 예제 1의 회차별 규정손해금과 예제 3·4의 정산금이 본문과 같게 나옵니다.</p>
+  <pre tabindex="0"><code>import java.math.BigDecimal;
+import java.math.MathContext;
+import java.math.RoundingMode;
+
+public class EarlyTermination {
+    static BigDecimal won(long v) { return BigDecimal.valueOf(v); }
+
+    // 규정손해금 = (미회수원금 × 적용율 + 보증RV 현가) × 가산율
+    static long stipulatedLoss(long balance, long guaranteedRv, String periodRate, int remaining,
+                               String applyRate, String markup) {
+        BigDecimal pv = won(guaranteedRv).divide(
+                BigDecimal.ONE.add(new BigDecimal(periodRate)).pow(remaining), MathContext.DECIMAL128);
+        pv = pv.setScale(0, RoundingMode.HALF_UP);                    // 현가는 반올림
+        return won(balance).multiply(new BigDecimal(applyRate)).add(pv)
+                .multiply(new BigDecimal(markup))
+                .setScale(0, RoundingMode.HALF_UP).longValueExact();  // 결과는 반올림
+    }
+
+    // 금융리스 정산금: 원금 + 수수료 + 경과이자 + 보증RV - 보증금
+    static long financeSettlement(long balance, long nextInterest, int elapsedDays,
+                                  long guaranteedRv, long deposit) {
+        long fee = won(balance).multiply(new BigDecimal("0.10"))      // 중도상환수수료 10%
+                .setScale(0, RoundingMode.DOWN).longValueExact();
+        long accrued = nextInterest * elapsedDays / 30;               // 경과이자 (30일 기준, 절사)
+        return balance + fee + accrued + guaranteedRv - deposit;
+    }
+
+    // 운용리스 정산금: 해지수수료 + 초과운행부담금 + 수리비 - 보증금
+    static long operatingSettlement(long monthlyRent, int remaining, long excessMileage,
+                                    long repair, long deposit) {
+        long fee = monthlyRent * remaining * 30 / 100 / 1000 * 1000;  // 30%, 천 원 미만 버림
+        return fee + excessMileage + repair - deposit;
+    }
+
+    public static void main(String[] args) {
+        long[][] rounds = {{0, 100_000_000}, {1, 88_953_318}, {2, 77_519_725},
+                           {4, 53_437_129}, {7, 14_056_843}, {8, 0}};
+        for (long[] x : rounds) {
+            System.out.println(x[0] + "회차 " +
+                    stipulatedLoss(x[1], 10_000_000, "0.035025", (int) (8 - x[0]), "1.00", "1.10"));
+        }
+        System.out.println("금융리스 " +
+                financeSettlement(17_825_945, 110_996, 29, 2_761_764, 5_587_200));
+        System.out.println("운용리스 " +
+                operatingSettlement(719_790, 19, 1_577_000, 500_000, 5_587_200));
+    }
+}</code></pre>
 </section>
 <section id="s10">
   <h2>자주 틀리는 두 가지</h2>
