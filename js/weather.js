@@ -131,7 +131,7 @@
                 });
                 if (!ball) {
                     if (removed < 40 || balls.length >= 30) return;
-                    ball = { on: l.id, x: x, y: y, r: 0, area: 0, vy: 0, falling: false };
+                    ball = { on: l.id, x: x, y: y, r: 0, area: 0, vy: 0, falling: false, bumps: lumps() };
                     balls.push(ball);
                 }
                 ball.area += removed;
@@ -175,10 +175,16 @@
             g.lineWidth = 1.5;
             balls.forEach(function (o) {
                 if (o.r < 3 || (!o.falling && !byId[o.on])) return;
-                g.beginPath();
-                g.arc(o.x, o.y, o.r, 0, 7);
-                g.fill();
-                g.stroke();
+                var turn = o.x / Math.max(o.r, 8); /* 밀린 만큼 굴러간다 */
+                /* 옅은 그늘색으로 전체를 그리고, 위쪽에 흰 덩어리를 겹쳐 눈의 부피를 낸다 */
+                g.fillStyle = '#d3e2f4';
+                lump(o.x, o.y, o.r, o.bumps, turn);
+                g.save();
+                g.strokeStyle = 'transparent';
+                g.fillStyle = dark ? '#f4f8fe' : '#ffffff';
+                lump(o.x - o.r * 0.1, o.y - o.r * 0.14, o.r * 0.76, o.bumps, turn + 1.3);
+                g.restore();
+                g.fillStyle = dark ? '#f4f8fe' : '#ffffff';
             });
         }
 
@@ -201,10 +207,33 @@
                 for (var q = 0; q < lost / 18 && clumps.length < 200; q++) {
                     clumps.push({
                         x: l.left + i * STEP, y: l.top - l.pile[i] - lost * Math.random(), r: Math.min(10, 1.5 + lost / 12 + Math.random() * 2),
-                        vx: side * (0.4 + Math.random() * 0.8), vy: 0, edge: side < 0 ? l.left : l.right, top: l.top
+                        vx: side * (0.4 + Math.random() * 0.8), vy: 0, bumps: lumps(), edge: side < 0 ? l.left : l.right, top: l.top
                     });
                 }
             }
+        }
+
+        /* 손으로 뭉친 것처럼 울퉁불퉁한 덩어리. 눈덩이마다 모양을 한 번 정해 두고, turn만큼 돌려 그린다 */
+        function lumps() {
+            var bumps = [];
+            for (var k = 0; k < 13; k++) bumps.push(0.72 + Math.random() * 0.46);
+            return bumps;
+        }
+        function lump(x, y, r, bumps, turn) {
+            var n = bumps.length, pts = [];
+            for (var k = 0; k < n; k++) {
+                var a = turn + k * 2 * Math.PI / n;
+                pts.push([x + Math.cos(a) * r * bumps[k], y + Math.sin(a) * r * bumps[k] * 0.9]);
+            }
+            g.beginPath();
+            g.moveTo((pts[n - 1][0] + pts[0][0]) / 2, (pts[n - 1][1] + pts[0][1]) / 2);
+            for (var i = 0; i < n; i++) {
+                var next = pts[(i + 1) % n];
+                g.quadraticCurveTo(pts[i][0], pts[i][1], (pts[i][0] + next[0]) / 2, (pts[i][1] + next[1]) / 2);
+            }
+            g.closePath();
+            g.fill();
+            g.stroke();
         }
 
         /* 눈덩이는 윗변을 따라 밀려가다가 가장자리를 넘으면 떨어지고, 바닥에 닿으면 쌓인다 */
@@ -230,10 +259,7 @@
                     return false;
                 }
                 if (mouse && Math.hypot(c.x - mouse.x, c.y - mouse.y) < BRUSH) return false;
-                g.beginPath();
-                g.arc(c.x, c.y, c.r, 0, 7);
-                g.fill();
-                g.stroke();
+                lump(c.x, c.y, c.r, c.bumps, c.x / 12);
                 return true;
             });
         }
