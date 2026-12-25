@@ -118,15 +118,19 @@
             if (!ready.length) return;
             var l = ready[Math.floor(Math.random() * ready.length)], n = l.pile.length;
             var side = Math.random() < 0.5 ? -1 : 1;
-            var span = Math.min(n, 10 + Math.floor(Math.random() * 20));
+            /* 많이 쌓였을수록 더 넓게 무너지고, 눈덩이도 많고 커진다 */
+            var tall = Math.max.apply(null, l.pile);
+            var span = Math.min(n, Math.floor(6 + tall * (0.3 + Math.random() * 0.3)));
             for (var k = 0; k < span; k++) {
                 var i = side < 0 ? k : n - 1 - k;
                 var lost = l.pile[i] * (0.85 - 0.6 * k / span); /* 가장자리일수록 많이 무너진다 */
                 l.pile[i] -= lost;
-                if (lost > 2 && k % 2 === 0) {
+                if (lost <= 2 || k % 2) continue;
+                /* 무너진 높이 18px마다 눈덩이 하나(화면에 동시에 200개까지) */
+                for (var q = 0; q < lost / 18 && clumps.length < 200; q++) {
                     clumps.push({
-                        x: l.left + i * STEP, y: l.top - l.pile[i] - lost / 2, r: Math.min(7, 1.5 + lost / 5),
-                        vx: side * (0.4 + Math.random() * 0.5), vy: 0, edge: side < 0 ? l.left : l.right, top: l.top
+                        x: l.left + i * STEP, y: l.top - l.pile[i] - lost * Math.random(), r: Math.min(10, 1.5 + lost / 12 + Math.random() * 2),
+                        vx: side * (0.4 + Math.random() * 0.8), vy: 0, edge: side < 0 ? l.left : l.right, top: l.top
                     });
                 }
             }
@@ -143,7 +147,8 @@
             clumps = clumps.filter(function (c) {
                 c.y -= scrolled; c.top -= scrolled;
                 var over = (c.x - c.edge) * c.vx > 0;
-                if (over) c.vy += 0.12;
+                if (over || c.y < c.top - c.r) c.vy += 0.12;
+                if (!over && c.y > c.top - c.r) { c.y = c.top - c.r; c.vy = 0; }
                 c.x += over ? c.vx * 0.6 : c.vx;
                 c.y += c.vy;
                 if (c.y >= h - (ground[Math.round(c.x / STEP)] || 0)) {
