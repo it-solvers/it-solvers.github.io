@@ -90,6 +90,14 @@
 
         /* 눈송이가 카드 윗변에 닿으면 그 자리를 돋우고 true를 돌려준다 */
         function land(d, before) {
+            /* 눈덩이에 먼저 닿으면 그 위에 얹힌다 */
+            for (var b = 0; b < balls.length; b++) {
+                var o = balls[b], dx = d.x - o.x;
+                if (o.falling || o.r < 3 || Math.abs(dx) > o.r * 0.85) continue;
+                var round = Math.sqrt(1 - dx * dx / (o.r * o.r));
+                var surfaceTop = o.y - (o.r * 0.9 + o.snow) * round;
+                if (before <= surfaceTop && d.y >= surfaceTop) { heapOn(o, d.r * 0.6 * heap); return true; }
+            }
             for (var k = 0; k < ledges.length; k++) {
                 var l = ledges[k];
                 if (d.x < l.left || d.x > l.right) continue;
@@ -133,13 +141,15 @@
                 });
                 if (!ball) {
                     if (removed < 40 || balls.length >= 30) return;
-                    ball = { on: l.id, x: x, y: y, r: 0, area: 0, vy: 0, falling: false, bumps: lumps() };
+                    ball = { on: l.id, x: x, y: y, r: 0, area: 0, snow: 0, vy: 0, falling: false, bumps: lumps() };
                     balls.push(ball);
                 }
+                var front = x + dir * (ball.r + 6);
+                if ((front - ball.x) * dir > 0 && ball.snow > 0) absorb(ball); /* 굴리면 얹힌 눈이 함께 뭉친다 */
                 ball.area += removed;
                 ball.r = radius(ball.area);
                 /* 마우스가 가는 쪽 앞으로 밀린다 */
-                var front = x + dir * (ball.r + 6);
+                front = x + dir * (ball.r + 6);
                 if ((front - ball.x) * dir > 0) ball.x = front;
                 if (l.id < 0) {
                     /* 바닥에서는 떨어질 곳이 없으니 화면 좌우 끝에 닿으면 없어진다 */
@@ -151,10 +161,23 @@
         }
 
         /* 눈덩이를 그린다. 떨어진 눈덩이는 바닥에 남아 다시 밀 수 있고, 같은 자리의 눈덩이는 합쳐진다 */
+        /* 눈덩이 위에 얹힌 눈. 너무 높아지면 눈덩이에 눌려 붙어 눈덩이가 커진다 */
+        function heapOn(o, amount) {
+            o.snow += amount;
+            if (o.snow > o.r * 0.6) absorb(o);
+        }
+        function absorb(o) {
+            o.area += o.snow * o.r * 2;
+            o.snow = 0;
+            o.r = radius(o.area);
+        }
+
         function drawBalls(dark) {
             var byId = {};
             ledges.forEach(function (l) { byId[l.id] = l; });
             balls.forEach(function (o) {
+                /* 주변 눈과 비슷한 속도로 눈덩이 위에도 쌓인다 */
+                if (type === 'snow' && !o.falling && byId[o.on]) heapOn(o, Math.random() * 0.02 * heap);
                 if (o.falling) {
                     o.vy += 0.3;
                     o.y += o.vy;
@@ -190,6 +213,21 @@
                 lump(o.x - o.r * 0.1, o.y - o.r * 0.14, o.r * 0.76, o.bumps, turn + 1.3);
                 g.restore();
                 g.fillStyle = dark ? '#f4f8fe' : '#ffffff';
+                if (o.snow > 1) {
+                    /* 눈덩이 윗면을 따라 얹힌 눈 */
+                    var half = o.r * 0.85, q, at, bend;
+                    g.beginPath();
+                    for (q = 0; q <= 16; q++) {
+                        at = -half + q * half / 8;
+                        bend = Math.sqrt(1 - at * at / (o.r * o.r));
+                        g.lineTo(o.x + at, o.y - (o.r * 0.8 + o.snow * Math.sin(Math.PI * q / 16)) * bend - o.snow * 0.3 * Math.sin(Math.PI * q / 16));
+                    }
+                    for (q = 16; q >= 0; q--) {
+                        at = -half + q * half / 8;
+                        g.lineTo(o.x + at, o.y - o.r * 0.7 * Math.sqrt(1 - at * at / (o.r * o.r)));
+                    }
+                    g.fill();
+                }
             });
         }
 
@@ -263,6 +301,11 @@
                     }
                     return false;
                 }
+                if (balls.some(function (o) {
+                    if (o.falling || Math.hypot(c.x - o.x, c.y - o.y) > o.r) return false;
+                    heapOn(o, c.r * 0.4);
+                    return true;
+                })) return false;
                 if (mouse && Math.hypot(c.x - mouse.x, c.y - mouse.y) < BRUSH) return false;
                 lump(c.x, c.y, c.r, c.bumps, c.x / 12);
                 return true;
@@ -279,7 +322,8 @@
                 var p = l.pile, n = p.length, i;
                 for (i = 0; i < n; i++) {
                     /* 천천히 고르게 쌓이고, 이웃 칸과 섞여 매끈해진다 */
-                    if (type === 'snow') p[i] = Math.min(limit(l, i), p[i] + Math.random() * 0.008 * heap * speed(l, i));
+                    var covered = balls.some(function (o) { return !o.falling && o.on === l.id && Math.abs(l.left + i * STEP - o.x) < o.r; });
+                    if (type === 'snow' && !covered) p[i] = Math.min(limit(l, i), p[i] + Math.random() * 0.008 * heap * speed(l, i));
                     if (i > 0 && i < n - 1) p[i] += ((p[i - 1] + p[i + 1]) / 2 - p[i]) * 0.04;
                 }
                 /* 눈이 남아 있는 구간만 그린다(쓸어 낸 자리는 비워 둔다) */
