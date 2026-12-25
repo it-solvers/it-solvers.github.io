@@ -50,6 +50,12 @@
             for (var i = 0; i < cards.length; i++) {
                 var r = cards[i].getBoundingClientRect();
                 if (!r.width || r.top < roof + MAX || r.top > h) continue;
+                /* 여러 줄로 놓인 카드는 맨 윗줄에만 쌓는다: 바로 위(40px 안)에 다른 카드가 있으면 건너뛴다 */
+                var under = blocks.some(function (o) {
+                    var gap = r.top - o.bottom;
+                    return o.width && gap > -1 && gap < TALL && Math.min(o.right, r.right) - Math.max(o.left, r.left) > 20;
+                });
+                if (under) continue;
                 var p = piles[i], n = Math.floor(r.width / STEP) + 1;
                 while (p.length < n) p.push(0);
                 p.length = n;
