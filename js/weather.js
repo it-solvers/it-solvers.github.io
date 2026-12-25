@@ -22,6 +22,7 @@
         var cards = document.querySelectorAll('.hero-news, .news, .insight-grid .insight-card, .service-card, .card-link');
         var piles = Array.prototype.map.call(cards, function () { return []; });
         var header = document.querySelector('header');
+        var FLOOR = 120, ground = []; /* 화면 바닥에 쌓인 눈과 그 최대 높이 */
 
         function size() {
             /* 폰에서 주소창이 접히며 높이만 바뀔 때는 눈송이와 쌓인 눈을 그대로 둔다 */
@@ -63,6 +64,12 @@
                 }
                 ledges.push({ left: r.left, right: r.right, top: r.top, pile: p, cap: cap, radius: parseFloat(window.getComputedStyle(cards[i]).borderTopLeftRadius) || 0 });
             }
+            /* 화면 바닥. 카드보다 뒤에 넣어 눈송이가 카드에 먼저 닿게 한다 */
+            var m = Math.floor(w / STEP) + 1, level = [];
+            while (ground.length < m) ground.push(0);
+            ground.length = m;
+            while (level.length < m) level.push(FLOOR);
+            ledges.push({ left: 0, right: w, top: h, pile: ground, cap: level, radius: 0, floor: true });
         }
 
         /* 카드 윗변의 높이: 둥근 모서리에서는 곡선을 따라 내려간다 */
@@ -73,7 +80,7 @@
 
         /* 가장자리에서는 낮고 안쪽으로 갈수록 높아지는 눈더미 모양 */
         function speed(l, i) { return Math.min(l.cap[i], TALL) / MAX; }
-        function limit(l, i) { var e = Math.min(i, l.pile.length - 1 - i); return Math.min(l.cap[i], 6 * Math.sqrt(e) + e * STEP); }
+        function limit(l, i) { if (l.floor) return l.cap[i]; var e = Math.min(i, l.pile.length - 1 - i); return Math.min(l.cap[i], 6 * Math.sqrt(e) + e * STEP); }
 
         /* 눈송이가 카드 윗변에 닿으면 그 자리를 돋우고 true를 돌려준다 */
         function land(d, before) {
