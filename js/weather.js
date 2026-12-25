@@ -22,7 +22,7 @@
         var cards = document.querySelectorAll('.hero-news, .news, .insight-grid .insight-card, .service-card, .card-link');
         var piles = Array.prototype.map.call(cards, function () { return []; });
         var header = document.querySelector('header');
-        var FLOOR = 120, ground = []; /* 화면 바닥에 쌓인 눈과 그 최대 높이 */
+        var FLOOR = Infinity, ground = []; /* 화면 바닥에 쌓인 눈(높이 한도 없음) */
 
         function size() {
             /* 폰에서 주소창이 접히며 높이만 바뀔 때는 눈송이와 쌓인 눈을 그대로 둔다 */
