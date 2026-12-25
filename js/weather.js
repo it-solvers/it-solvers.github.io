@@ -68,14 +68,14 @@
                     var last = Math.min(n - 1, Math.ceil((o.right - r.left) / STEP));
                     for (var c1 = Math.max(0, Math.floor((o.left - r.left) / STEP)); c1 <= last; c1++) cap[c1] = Math.min(cap[c1], Math.max(MAX, gap - 2));
                 }
-                ledges.push({ left: r.left, right: r.right, top: r.top, pile: p, cap: cap, radius: parseFloat(window.getComputedStyle(cards[i]).borderTopLeftRadius) || 0 });
+                ledges.push({ id: i, left: r.left, right: r.right, top: r.top, pile: p, cap: cap, radius: parseFloat(window.getComputedStyle(cards[i]).borderTopLeftRadius) || 0 });
             }
             /* 화면 바닥. 카드보다 뒤에 넣어 눈송이가 카드에 먼저 닿게 한다 */
             var m = Math.floor(w / STEP) + 1, level = [];
             while (ground.length < m) ground.push(0);
             ground.length = m;
             while (level.length < m) level.push(FLOOR);
-            ledges.push({ left: 0, right: w, top: h, pile: ground, cap: level, radius: 0, floor: true });
+            ledges.push({ id: -1, left: 0, right: w, top: h, pile: ground, cap: level, radius: 0, floor: true });
         }
 
         /* 카드 윗변의 높이: 둥근 모서리에서는 곡선을 따라 내려간다 */
@@ -104,16 +104,81 @@
             return false;
         }
 
-        /* 마우스(손가락) 둥근 범위 아래로 눈을 깎아 낸다 */
+        /* 쓸어 낸 눈을 뭉친 눈덩이. on은 놓인 곳(카드 번호, 바닥은 -1) */
+        var balls = [], BIG = 40, lastX = null, dir = 1;
+        function surfaceAt(l, x) { return l.top - (l.pile[Math.round((x - l.left) / STEP)] || 0); }
+        function radius(area) { return Math.min(BIG, 0.6 * Math.sqrt(area / Math.PI)); }
+
+        /* 마우스(손가락) 둥근 범위 아래로 눈을 깎아 내고, 깎은 눈은 눈덩이로 밀고 간다 */
         function sweep(x, y) {
             measure();
+            if (lastX !== null && x !== lastX) dir = x > lastX ? 1 : -1;
+            lastX = x;
             ledges.forEach(function (l) {
+                var removed = 0;
                 for (var i = 0; i < l.pile.length; i++) {
                     var dx = l.left + i * STEP - x, reach = BRUSH * BRUSH - dx * dx;
                     if (reach <= 0) continue;
                     var half = Math.sqrt(reach);
-                    if (y - half < l.top && y + half > l.top - l.pile[i]) l.pile[i] = Math.max(0, l.top - (y + half));
+                    if (y - half < l.top && y + half > l.top - l.pile[i]) {
+                        var left = Math.max(0, l.top - (y + half));
+                        if (left < l.pile[i]) { removed += (l.pile[i] - left) * STEP; l.pile[i] = left; }
+                    }
                 }
+                var ball = null;
+                balls.forEach(function (o) {
+                    if (o.on === l.id && !o.falling && Math.abs(o.x - x) < BRUSH + o.r && Math.abs(o.y - y) < BRUSH + o.r) ball = o;
+                });
+                if (!ball) {
+                    if (removed < 40 || balls.length >= 30) return;
+                    ball = { on: l.id, x: x, y: y, r: 0, area: 0, vy: 0, falling: false };
+                    balls.push(ball);
+                }
+                ball.area += removed;
+                ball.r = radius(ball.area);
+                /* 마우스가 가는 쪽 앞으로 밀린다 */
+                var front = x + dir * (ball.r + 6);
+                if ((front - ball.x) * dir > 0) ball.x = front;
+                if (l.id < 0) ball.x = Math.max(ball.r, Math.min(w - ball.r, ball.x));
+                else if (ball.x < l.left || ball.x > l.right) ball.falling = true; /* 카드 좌우 끝을 넘으면 떨어진다 */
+                ball.y = ball.falling ? ball.y : surfaceAt(l, ball.x) - ball.r * 0.8;
+            });
+        }
+
+        /* 눈덩이를 그린다. 떨어진 눈덩이는 바닥에 남아 다시 밀 수 있고, 같은 자리의 눈덩이는 합쳐진다 */
+        function drawBalls(dark) {
+            var byId = {};
+            ledges.forEach(function (l) { byId[l.id] = l; });
+            balls.forEach(function (o) {
+                if (o.falling) {
+                    o.vy += 0.3;
+                    o.y += o.vy;
+                    var floor = surfaceAt(byId[-1], o.x) - o.r * 0.8;
+                    if (o.y >= floor) { o.y = floor; o.falling = false; o.on = -1; o.vy = 0; o.x = Math.max(o.r, Math.min(w - o.r, o.x)); }
+                } else if (byId[o.on]) {
+                    o.y = surfaceAt(byId[o.on], o.x) - o.r * 0.8;
+                }
+            });
+            for (var i = 0; i < balls.length; i++) {
+                for (var j = balls.length - 1; j > i; j--) {
+                    var one = balls[i], two = balls[j];
+                    if (one.on !== two.on || one.falling || two.falling || Math.abs(one.x - two.x) > (one.r + two.r) * 0.6) continue;
+                    if (two.area > one.area) one.x = two.x;
+                    one.area += two.area;
+                    one.r = radius(one.area);
+                    balls.splice(j, 1);
+                }
+            }
+            g.globalAlpha = 1;
+            g.fillStyle = dark ? '#f4f8fe' : '#ffffff';
+            g.strokeStyle = '#8fb0d4';
+            g.lineWidth = 1.5;
+            balls.forEach(function (o) {
+                if (o.r < 3 || (!o.falling && !byId[o.on])) return;
+                g.beginPath();
+                g.arc(o.x, o.y, o.r, 0, 7);
+                g.fill();
+                g.stroke();
             });
         }
 
@@ -231,13 +296,13 @@
                     g.stroke();
                 }
             });
-            if (type !== 'rain') { drawPiles(dark); fall(dark); }
+            if (type !== 'rain') { drawPiles(dark); fall(dark); drawBalls(dark); }
             window.requestAnimationFrame(draw);
         }
 
         /* 캔버스는 클릭을 가로채지 않으므로 창 전체에서 마우스·손가락 위치를 받는다 */
         function move(e) { mouse = { x: e.clientX, y: e.clientY }; sweep(mouse.x, mouse.y); }
-        function leave() { mouse = null; }
+        function leave() { mouse = null; lastX = null; }
         window.addEventListener('pointermove', move, { passive: true });
         window.addEventListener('pointerdown', move, { passive: true });
         window.addEventListener('touchmove', function (e) { move(e.touches[0]); }, { passive: true });
