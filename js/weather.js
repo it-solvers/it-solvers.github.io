@@ -21,8 +21,9 @@
 
         function size() {
             /* 폰에서 주소창이 접히며 높이만 바뀔 때는 눈송이와 쌓인 눈을 그대로 둔다 */
-            if (w === window.innerWidth) { h = c.height = window.innerHeight; return; }
-            w = c.width = window.innerWidth;
+            /* 스크롤바를 뺀 폭을 써야 캔버스가 눌리지 않아 카드 위치와 맞는다 */
+            if (w === root.clientWidth) { h = c.height = window.innerHeight; return; }
+            w = c.width = root.clientWidth;
             h = c.height = window.innerHeight;
             drops = [];
             var count = Math.min(type === 'snow' ? 70 : 110, w / (type === 'snow' ? 18 : 11));
@@ -46,8 +47,14 @@
                 var p = piles[i], n = Math.floor(r.width / STEP) + 1;
                 while (p.length < n) p.push(0);
                 p.length = n;
-                ledges.push({ left: r.left, right: r.right, top: r.top, pile: p });
+                ledges.push({ left: r.left, right: r.right, top: r.top, pile: p, radius: parseFloat(window.getComputedStyle(cards[i]).borderTopLeftRadius) || 0 });
             }
+        }
+
+        /* 카드 윗변의 높이: 둥근 모서리에서는 곡선을 따라 내려간다 */
+        function edge(l, x) {
+            var d = Math.min(x - l.left, l.right - x), r = l.radius;
+            return d >= r ? l.top : l.top + r - Math.sqrt(Math.max(0, r * r - (r - d) * (r - d)));
         }
 
         /* 둥근 모서리에서는 눈이 얇아진다 */
@@ -99,10 +106,12 @@
                 for (i = 0; i <= n; i++) {
                     if (i < n && p[i] >= 0.5) { if (from < 0) from = i; continue; }
                     if (from < 0) continue;
+                    /* 모서리 곡선 안쪽에서만 그려 카드 밖으로 나가지 않게 한다 */
+                    var xs = [], inset = l.radius * 0.3;
+                    for (var k = from; k < i; k++) xs.push(Math.max(l.left + inset, Math.min(l.right - inset, l.left + k * STEP)));
                     g.beginPath();
-                    g.moveTo(l.left + from * STEP - STEP, l.top + 2);
-                    for (var k = from; k < i; k++) g.lineTo(l.left + k * STEP, l.top - p[k]);
-                    g.lineTo(l.left + i * STEP, l.top + 2);
+                    for (var u = 0; u < xs.length; u++) g.lineTo(xs[u], edge(l, xs[u]) - p[from + u]);
+                    for (var v = xs.length - 1; v >= 0; v--) g.lineTo(xs[v], edge(l, xs[v]) + 2);
                     g.closePath();
                     g.fill();
                     g.stroke();
