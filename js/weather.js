@@ -105,9 +105,9 @@
         }
 
         /* 쓸어 낸 눈을 뭉친 눈덩이. on은 놓인 곳(카드 번호, 바닥은 -1) */
-        var balls = [], BIG = 40, lastX = null, dir = 1;
+        var balls = [], lastX = null, dir = 1;
         function surfaceAt(l, x) { return l.top - (l.pile[Math.round((x - l.left) / STEP)] || 0); }
-        function radius(area) { return Math.min(BIG, 0.6 * Math.sqrt(area / Math.PI)); }
+        function radius(area) { return 0.8 * Math.sqrt(area / Math.PI); } /* 크기 한도 없음 */
 
         /* 마우스(손가락) 둥근 범위 아래로 눈을 깎아 내고, 깎은 눈은 눈덩이로 밀고 간다 */
         function sweep(x, y) {
@@ -127,7 +127,9 @@
                 }
                 var ball = null;
                 balls.forEach(function (o) {
-                    if (o.on === l.id && !o.falling && Math.abs(o.x - x) < BRUSH + o.r && Math.abs(o.y - y) < BRUSH + o.r) ball = o;
+                    if (o.on === l.id && !o.falling && Math.abs(o.x - x) < BRUSH + o.r + 12 && y > o.y - o.r - BRUSH && y < Math.max(o.y + o.r, l.top) + BRUSH) {
+                        if (!ball || o.area > ball.area) ball = o; /* 겹치면 큰 눈덩이를 계속 민다 */
+                    }
                 });
                 if (!ball) {
                     if (removed < 40 || balls.length >= 30) return;
