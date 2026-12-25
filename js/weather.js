@@ -111,6 +111,58 @@
             });
         }
 
+        /* 가끔 카드 가장자리의 눈이 무너져 눈덩이로 흘러내린다 */
+        var clumps = [], wait = 180;
+        function slide() {
+            var ready = ledges.filter(function (l) { return !l.floor && Math.max.apply(null, l.pile) > 9; });
+            if (!ready.length) return;
+            var l = ready[Math.floor(Math.random() * ready.length)], n = l.pile.length;
+            var side = Math.random() < 0.5 ? -1 : 1;
+            var span = Math.min(n, 10 + Math.floor(Math.random() * 20));
+            for (var k = 0; k < span; k++) {
+                var i = side < 0 ? k : n - 1 - k;
+                var lost = l.pile[i] * (0.85 - 0.6 * k / span); /* 가장자리일수록 많이 무너진다 */
+                l.pile[i] -= lost;
+                if (lost > 2 && k % 2 === 0) {
+                    clumps.push({
+                        x: l.left + i * STEP, y: l.top - l.pile[i] - lost / 2, r: Math.min(7, 1.5 + lost / 5),
+                        vx: side * (0.4 + Math.random() * 0.5), vy: 0, edge: side < 0 ? l.left : l.right, top: l.top
+                    });
+                }
+            }
+        }
+
+        /* 눈덩이는 윗변을 따라 밀려가다가 가장자리를 넘으면 떨어지고, 바닥에 닿으면 쌓인다 */
+        function fall(dark) {
+            if (--wait <= 0) { slide(); wait = (120 + Math.random() * 300) / heap; }
+            g.globalAlpha = 0.97;
+            g.fillStyle = dark ? '#e8f1fc' : '#ffffff';
+            g.strokeStyle = '#a9c6e2';
+            var scrolled = window.scrollY - lastScroll;
+            lastScroll = window.scrollY;
+            clumps = clumps.filter(function (c) {
+                c.y -= scrolled; c.top -= scrolled;
+                var over = (c.x - c.edge) * c.vx > 0;
+                if (over) c.vy += 0.12;
+                c.x += over ? c.vx * 0.6 : c.vx;
+                c.y += c.vy;
+                if (c.y >= h - (ground[Math.round(c.x / STEP)] || 0)) {
+                    for (var j = -2; j <= 2; j++) {
+                        var i = Math.round(c.x / STEP) + j;
+                        if (i >= 0 && i < ground.length) ground[i] += c.r * (1 - Math.abs(j) / 3) * 0.6;
+                    }
+                    return false;
+                }
+                if (mouse && Math.hypot(c.x - mouse.x, c.y - mouse.y) < BRUSH) return false;
+                g.beginPath();
+                g.arc(c.x, c.y, c.r, 0, 7);
+                g.fill();
+                g.stroke();
+                return true;
+            });
+        }
+        var lastScroll = window.scrollY;
+
         function drawPiles(dark) {
             g.globalAlpha = 0.97;
             g.fillStyle = dark ? '#e8f1fc' : '#ffffff';
@@ -168,7 +220,7 @@
                     g.stroke();
                 }
             });
-            if (type !== 'rain') drawPiles(dark);
+            if (type !== 'rain') { drawPiles(dark); fall(dark); }
             window.requestAnimationFrame(draw);
         }
 
