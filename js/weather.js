@@ -139,7 +139,10 @@
                 /* 마우스가 가는 쪽 앞으로 밀린다 */
                 var front = x + dir * (ball.r + 6);
                 if ((front - ball.x) * dir > 0) ball.x = front;
-                if (l.id < 0) ball.x = Math.max(ball.r, Math.min(w - ball.r, ball.x));
+                if (l.id < 0) {
+                    /* 바닥에서는 떨어질 곳이 없으니 화면 좌우 끝에 닿으면 없어진다 */
+                    if (ball.x <= ball.r || ball.x >= w - ball.r) { balls.splice(balls.indexOf(ball), 1); return; }
+                }
                 else if (ball.x < l.left || ball.x > l.right) ball.falling = true; /* 카드 좌우 끝을 넘으면 떨어진다 */
                 ball.y = ball.falling ? ball.y : surfaceAt(l, ball.x) - ball.r * 0.8;
             });
