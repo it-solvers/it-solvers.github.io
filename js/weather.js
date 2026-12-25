@@ -18,10 +18,13 @@
         document.body.appendChild(c);
         var g = c.getContext('2d'), drops = [], w, h;
         /* 쌓인 눈: 카드 윗변을 STEP 픽셀 칸으로 나눠 칸마다 높이를 저장한다(카드마다 따로, 카드와 함께 스크롤) */
-        var STEP = 4, MAX = 14, BRUSH = 36, mouse = null, ledges = [];
+        var STEP = 4, MAX = 14, TALL = 40, BRUSH = 36, mouse = null, ledges = [];
         var cards = document.querySelectorAll('.hero-news, .news, .insight-grid .insight-card, .service-card, .card-link');
         var piles = Array.prototype.map.call(cards, function () { return []; });
         var header = document.querySelector('header');
+        /* 눈이 덮으면 안 되는 것: 다른 카드, 글자, 버튼, 그림 */
+        var things = document.querySelectorAll('main h1, main h2, main h3, main p, main a, main button, main img, main .section-label');
+        var range = document.createRange();
 
         function size() {
             /* 폰에서 주소창이 접히며 높이만 바뀔 때는 눈송이와 쌓인 눈을 그대로 둔다 */
@@ -45,13 +48,30 @@
         function measure() {
             var roof = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
             ledges = [];
+            var blocks = [];
+            Array.prototype.forEach.call(cards, function (el) { blocks.push(el.getBoundingClientRect()); });
+            Array.prototype.forEach.call(things, function (el) {
+                /* 제목·문단은 상자 폭이 아니라 실제 글자가 있는 폭만 막는다 */
+                if (/^(A|BUTTON|IMG)$/.test(el.tagName)) { blocks.push(el.getBoundingClientRect()); return; }
+                range.selectNodeContents(el);
+                Array.prototype.push.apply(blocks, range.getClientRects());
+            });
             for (var i = 0; i < cards.length; i++) {
                 var r = cards[i].getBoundingClientRect();
                 if (!r.width || r.top < roof + MAX || r.top > h) continue;
                 var p = piles[i], n = Math.floor(r.width / STEP) + 1;
                 while (p.length < n) p.push(0);
                 p.length = n;
-                ledges.push({ left: r.left, right: r.right, top: r.top, pile: p, radius: parseFloat(window.getComputedStyle(cards[i]).borderTopLeftRadius) || 0 });
+                /* 칸마다 쌓을 수 있는 높이: 위가 비었으면 TALL까지, 무언가 있으면 그 아래까지(적어도 MAX) */
+                var cap = [];
+                for (var c0 = 0; c0 < n; c0++) cap.push(TALL);
+                for (var b = 0; b < blocks.length; b++) {
+                    var o = blocks[b], gap = r.top - o.bottom;
+                    if (!o.width || gap < -1 || gap >= TALL || o.right < r.left || o.left > r.right) continue;
+                    var last = Math.min(n - 1, Math.ceil((o.right - r.left) / STEP));
+                    for (var c1 = Math.max(0, Math.floor((o.left - r.left) / STEP)); c1 <= last; c1++) cap[c1] = Math.min(cap[c1], Math.max(MAX, gap - 2));
+                }
+                ledges.push({ left: r.left, right: r.right, top: r.top, pile: p, cap: cap, radius: parseFloat(window.getComputedStyle(cards[i]).borderTopLeftRadius) || 0 });
             }
         }
 
@@ -62,7 +82,7 @@
         }
 
         /* 둥근 모서리에서는 눈이 얇아진다 */
-        function limit(i, n) { return MAX * Math.min(1, Math.min(i, n - 1 - i) / 6); }
+        function limit(l, i) { return l.cap[i] * Math.sqrt(Math.min(1, Math.min(i, l.pile.length - 1 - i) / 10)); }
 
         /* 눈송이가 카드 윗변에 닿으면 그 자리를 돋우고 true를 돌려준다 */
         function land(d, before) {
@@ -73,7 +93,7 @@
                 if (before > surface || d.y < surface) continue;
                 for (var j = -3; j <= 3; j++) {
                     var i = mid + j;
-                    if (i >= 0 && i < l.pile.length) l.pile[i] = Math.min(limit(i, l.pile.length), l.pile[i] + d.r * heap / big * (1 - Math.abs(j) / 4));
+                    if (i >= 0 && i < l.pile.length) l.pile[i] = Math.min(limit(l, i), l.pile[i] + d.r * heap / big * l.cap[i] / MAX * (1 - Math.abs(j) / 4));
                 }
                 return true;
             }
@@ -102,7 +122,7 @@
                 var p = l.pile, n = p.length, i;
                 for (i = 0; i < n; i++) {
                     /* 천천히 고르게 쌓이고, 이웃 칸과 섞여 매끈해진다 */
-                    if (type === 'snow') p[i] = Math.min(limit(i, n), p[i] + Math.random() * 0.008 * heap);
+                    if (type === 'snow') p[i] = Math.min(limit(l, i), p[i] + Math.random() * 0.008 * heap * l.cap[i] / MAX);
                     if (i > 0 && i < n - 1) p[i] += ((p[i - 1] + p[i + 1]) / 2 - p[i]) * 0.04;
                 }
                 /* 눈이 남아 있는 구간만 그린다(쓸어 낸 자리는 비워 둔다) */
