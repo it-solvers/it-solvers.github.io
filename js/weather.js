@@ -1,4 +1,4 @@
-/* 동인천역에 비가 오면 화면에 비, 눈이 오면 눈을 내린다(한글·영문 메인 전용).
+/* 동인천역에 비가 오면 화면에 비, 눈이 오면 눈을 내린다(한글·영문 메인 전용). 눈만 카드 위에 쌓이고 비는 쌓이지 않는다.
    날씨는 같은 사이트의 /api/weather(기상청 자료)에서 받는다. 주소 끝에 ?weather=rain, snow, sleet를 붙이면 미리 볼 수 있다.
    "동작 줄이기"를 켠 기기에서는 보이지 않는다. */
 (function () {
@@ -13,8 +13,11 @@
         c.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:50';
         document.body.appendChild(c);
         var g = c.getContext('2d'), drops = [], w, h;
-        /* 쌓인 눈: 화면 아래를 STEP 픽셀 칸으로 나눠 칸마다 높이를 저장한다 */
-        var STEP = 4, MAX = 56, BRUSH = 36, pile = [], mouse = null;
+        /* 쌓인 눈: 카드 윗변을 STEP 픽셀 칸으로 나눠 칸마다 높이를 저장한다(카드마다 따로, 카드와 함께 스크롤) */
+        var STEP = 4, MAX = 14, BRUSH = 36, mouse = null, ledges = [];
+        var cards = document.querySelectorAll('.hero-news, .news, .insight-grid .insight-card, .service-card, .card-link');
+        var piles = Array.prototype.map.call(cards, function () { return []; });
+        var header = document.querySelector('header');
 
         function size() {
             /* 폰에서 주소창이 접히며 높이만 바뀔 때는 눈송이와 쌓인 눈을 그대로 둔다 */
@@ -22,8 +25,6 @@
             w = c.width = window.innerWidth;
             h = c.height = window.innerHeight;
             drops = [];
-            pile = [];
-            for (var k = 0; k <= Math.ceil(w / STEP); k++) pile.push(0);
             var count = Math.min(type === 'snow' ? 70 : 110, w / (type === 'snow' ? 18 : 11));
             for (var i = 0; i < count; i++) {
                 var flake = type === 'snow' || (type === 'sleet' && i % 2 === 0);
@@ -35,45 +36,79 @@
             }
         }
 
-        function top(x) { return h - (pile[Math.round(x / STEP)] || 0); }
-
-        /* 눈송이가 닿은 자리를 둥글게 돋운다 */
-        function land(x, r) {
-            var mid = Math.round(x / STEP);
-            for (var k = -4; k <= 4; k++) {
-                var i = mid + k;
-                if (i >= 0 && i < pile.length) pile[i] = Math.min(MAX, pile[i] + r * (1 - Math.abs(k) / 5));
+        /* 지금 화면에 보이는 카드 윗변들. 고정 머리말 뒤로 들어간 카드는 뺀다 */
+        function measure() {
+            var roof = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+            ledges = [];
+            for (var i = 0; i < cards.length; i++) {
+                var r = cards[i].getBoundingClientRect();
+                if (!r.width || r.top < roof + MAX || r.top > h) continue;
+                var p = piles[i], n = Math.floor(r.width / STEP) + 1;
+                while (p.length < n) p.push(0);
+                p.length = n;
+                ledges.push({ left: r.left, right: r.right, top: r.top, pile: p });
             }
+        }
+
+        /* 둥근 모서리에서는 눈이 얇아진다 */
+        function limit(i, n) { return MAX * Math.min(1, Math.min(i, n - 1 - i) / 6); }
+
+        /* 눈송이가 카드 윗변에 닿으면 그 자리를 돋우고 true를 돌려준다 */
+        function land(d, before) {
+            for (var k = 0; k < ledges.length; k++) {
+                var l = ledges[k];
+                if (d.x < l.left || d.x > l.right) continue;
+                var mid = Math.round((d.x - l.left) / STEP), surface = l.top - (l.pile[mid] || 0);
+                if (before > surface || d.y < surface) continue;
+                for (var j = -3; j <= 3; j++) {
+                    var i = mid + j;
+                    if (i >= 0 && i < l.pile.length) l.pile[i] = Math.min(limit(i, l.pile.length), l.pile[i] + d.r * (1 - Math.abs(j) / 4));
+                }
+                return true;
+            }
+            return false;
         }
 
         /* 마우스(손가락) 둥근 범위 아래로 눈을 깎아 낸다 */
         function sweep(x, y) {
-            var from = Math.max(0, Math.floor((x - BRUSH) / STEP)), to = Math.min(pile.length - 1, Math.ceil((x + BRUSH) / STEP));
-            for (var i = from; i <= to; i++) {
-                var dx = i * STEP - x, reach = BRUSH * BRUSH - dx * dx;
-                if (reach > 0) {
-                    var bottom = y + Math.sqrt(reach);
-                    if (bottom > h - pile[i]) pile[i] = Math.max(0, h - bottom);
+            measure();
+            ledges.forEach(function (l) {
+                for (var i = 0; i < l.pile.length; i++) {
+                    var dx = l.left + i * STEP - x, reach = BRUSH * BRUSH - dx * dx;
+                    if (reach <= 0) continue;
+                    var half = Math.sqrt(reach);
+                    if (y - half < l.top && y + half > l.top - l.pile[i]) l.pile[i] = Math.max(0, l.top - (y + half));
                 }
-            }
+            });
         }
 
-        function drawPile(dark) {
-            g.globalAlpha = 0.95;
+        function drawPiles(dark) {
+            g.globalAlpha = 0.97;
             g.fillStyle = dark ? '#e8f1fc' : '#ffffff';
             g.strokeStyle = '#a9c6e2';
             g.lineWidth = 1;
-            g.beginPath();
-            g.moveTo(0, h + 2);
-            for (var i = 0; i < pile.length; i++) {
-                /* 천천히 고르게 쌓이고, 이웃 칸과 섞여 매끈해진다 */
-                if (type === 'snow') pile[i] = Math.min(MAX, pile[i] + Math.random() * 0.008);
-                if (i > 0 && i < pile.length - 1) pile[i] += ((pile[i - 1] + pile[i + 1]) / 2 - pile[i]) * 0.04;
-                g.lineTo(i * STEP, h - pile[i] + (pile[i] < 0.5 ? 2 : 0));
-            }
-            g.lineTo(w, h + 2);
-            g.fill();
-            g.stroke();
+            ledges.forEach(function (l) {
+                var p = l.pile, n = p.length, i;
+                for (i = 0; i < n; i++) {
+                    /* 천천히 고르게 쌓이고, 이웃 칸과 섞여 매끈해진다 */
+                    if (type === 'snow') p[i] = Math.min(limit(i, n), p[i] + Math.random() * 0.008);
+                    if (i > 0 && i < n - 1) p[i] += ((p[i - 1] + p[i + 1]) / 2 - p[i]) * 0.04;
+                }
+                /* 눈이 남아 있는 구간만 그린다(쓸어 낸 자리는 비워 둔다) */
+                var from = -1;
+                for (i = 0; i <= n; i++) {
+                    if (i < n && p[i] >= 0.5) { if (from < 0) from = i; continue; }
+                    if (from < 0) continue;
+                    g.beginPath();
+                    g.moveTo(l.left + from * STEP - STEP, l.top + 2);
+                    for (var k = from; k < i; k++) g.lineTo(l.left + k * STEP, l.top - p[k]);
+                    g.lineTo(l.left + i * STEP, l.top + 2);
+                    g.closePath();
+                    g.fill();
+                    g.stroke();
+                    from = -1;
+                }
+            });
         }
 
         function draw() {
@@ -82,11 +117,13 @@
             g.fillStyle = dark ? '#ffffff' : '#a9c6e2';
             g.strokeStyle = dark ? '#a8c4e8' : '#6f93bd';
             g.lineWidth = 1.2;
+            if (type !== 'rain') measure();
             drops.forEach(function (d) {
+                var before = d.y;
                 d.y += d.v;
                 if (d.flake) { d.p += 0.01; d.x += Math.sin(d.p) * 0.3; }
                 if (d.flake && mouse && Math.hypot(d.x - mouse.x, d.y - mouse.y) < BRUSH) { d.y = -20; d.x = Math.random() * w; }
-                if (d.flake && d.y >= top(d.x)) { land(d.x, d.r); d.y = -20; d.x = Math.random() * w; }
+                if (d.flake && land(d, before)) { d.y = -20; d.x = Math.random() * w; }
                 else if (d.y > h) { d.y = -20; d.x = Math.random() * w; }
                 g.beginPath();
                 if (d.flake) {
@@ -100,7 +137,7 @@
                     g.stroke();
                 }
             });
-            if (type !== 'rain') drawPile(dark);
+            if (type !== 'rain') drawPiles(dark);
             window.requestAnimationFrame(draw);
         }
 
