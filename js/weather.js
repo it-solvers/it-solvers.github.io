@@ -1,13 +1,17 @@
 /* 동인천역에 비가 오면 화면에 비, 눈이 오면 눈을 내린다(한글·영문 메인 전용). 눈만 카드 위에 쌓이고 비는 쌓이지 않는다.
-   날씨는 같은 사이트의 /api/weather(기상청 자료)에서 받는다. 주소 끝에 ?weather=rain, snow, sleet를 붙이면 미리 볼 수 있다.
+   날씨는 같은 사이트의 /api/weather(기상청 자료)에서 받는다. 세기는 3단계(1 약함, 2 보통, 3 강함)다.
+   주소 끝에 ?weather=rain, snow, sleet를 붙이면 미리 볼 수 있고, &level=1~3으로 세기를 고른다.
    "동작 줄이기"를 켠 기기에서는 보이지 않는다. */
 (function () {
     'use strict';
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var root = document.documentElement;
 
-    function start(type) {
+    function start(type, level) {
         if (type !== 'rain' && type !== 'snow' && type !== 'sleet') return;
+        /* 세기별 배수: 개수, 빠르기, 크기(빗줄기 길이), 쌓이는 속도 */
+        var power = [[0.45, 0.8, 0.8, 0.4], [1, 1, 1, 1], [2.2, 1.35, 1.35, 2.5]][(Number(level) || 2) - 1] || [1, 1, 1, 1];
+        var many = power[0], fast = power[1], big = power[2], heap = power[3];
         var c = document.createElement('canvas');
         c.setAttribute('aria-hidden', 'true');
         c.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:50';
@@ -26,13 +30,13 @@
             w = c.width = root.clientWidth;
             h = c.height = window.innerHeight;
             drops = [];
-            var count = Math.min(type === 'snow' ? 70 : 110, w / (type === 'snow' ? 18 : 11));
+            var count = Math.min(type === 'snow' ? 70 : 110, w / (type === 'snow' ? 18 : 11)) * many;
             for (var i = 0; i < count; i++) {
                 var flake = type === 'snow' || (type === 'sleet' && i % 2 === 0);
                 drops.push({
                     flake: flake, x: Math.random() * w, y: Math.random() * h, p: Math.random() * 6,
-                    r: 1 + Math.random() * 2.4,
-                    v: flake ? 0.25 + Math.random() * 0.7 : 7 + Math.random() * 5
+                    r: (1 + Math.random() * 2.4) * big,
+                    v: (flake ? 0.25 + Math.random() * 0.7 : 7 + Math.random() * 5) * fast
                 });
             }
         }
@@ -69,7 +73,7 @@
                 if (before > surface || d.y < surface) continue;
                 for (var j = -3; j <= 3; j++) {
                     var i = mid + j;
-                    if (i >= 0 && i < l.pile.length) l.pile[i] = Math.min(limit(i, l.pile.length), l.pile[i] + d.r * (1 - Math.abs(j) / 4));
+                    if (i >= 0 && i < l.pile.length) l.pile[i] = Math.min(limit(i, l.pile.length), l.pile[i] + d.r * heap / big * (1 - Math.abs(j) / 4));
                 }
                 return true;
             }
@@ -98,7 +102,7 @@
                 var p = l.pile, n = p.length, i;
                 for (i = 0; i < n; i++) {
                     /* 천천히 고르게 쌓이고, 이웃 칸과 섞여 매끈해진다 */
-                    if (type === 'snow') p[i] = Math.min(limit(i, n), p[i] + Math.random() * 0.008);
+                    if (type === 'snow') p[i] = Math.min(limit(i, n), p[i] + Math.random() * 0.008 * heap);
                     if (i > 0 && i < n - 1) p[i] += ((p[i - 1] + p[i + 1]) / 2 - p[i]) * 0.04;
                 }
                 /* 눈이 남아 있는 구간만 그린다(쓸어 낸 자리는 비워 둔다) */
@@ -166,9 +170,9 @@
     }
 
     var preview = new URLSearchParams(window.location.search).get('weather');
-    if (preview) { start(preview); return; }
+    if (preview) { start(preview, new URLSearchParams(window.location.search).get('level')); return; }
     fetch('/api/weather')
         .then(function (r) { return r.json(); })
-        .then(function (data) { start(data.weather); })
+        .then(function (data) { start(data.weather, data.level); })
         .catch(function () { /* 날씨를 못 받으면 아무것도 하지 않는다 */ });
 })();
