@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js): 첫 화면이 빨라지도록 페이지 로딩이 끝난 뒤(또는 그 전에 첫 터치·스크롤·키 입력이 있으면 그때) 불러온다(그 전 기록은 dataLayer에 쌓였다가 함께 전송) -->
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SBGBVC3WB8');
+  (function () {
+    var loaded = false, evs = ['scroll', 'touchstart', 'pointerdown', 'keydown'];
+    function load() {
+      if (loaded) return; loaded = true;
+      evs.forEach(function (e) { removeEventListener(e, load); });
+      var s = document.createElement('script');
+      s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-SBGBVC3WB8';
+      document.head.appendChild(s);
+    }
+    evs.forEach(function (e) { addEventListener(e, load, { once: true, passive: true }); });
+    function afterLoad() { // 페이지 로딩이 끝난 뒤, 브라우저가 한가할 때 불러온다
+    if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 2000 }); else setTimeout(load, 500);
+  }
+  if (document.readyState === 'complete') afterLoad(); else addEventListener('load', afterLoad, { once: true });
+  })();
+  </script>
+
+  <!-- 애드센스: 2026-10-21 반려로 잠시 꺼 둠(속도 개선). 재신청할 때 이 주석을 풀 것
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5463289214022004"
+   crossorigin="anonymous"></script>
+  -->
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="같은 리스 계약의 명목·실효 연이율과 XIRR, 영업수수료를 반영한 유효이자율을 예제로 비교하고 IRR 계산 코드와 엑셀 함수를 정리합니다.">
+  <title>리스 수익률, 왜 숫자가 여러 개일까 | 명목·실효·XIRR·유효이자율 | 아이티해결단</title>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://itsolvers.co.kr/insights/lease-series-04-yield">
+  <link rel="icon" href="https://itsolvers.co.kr/images/logo.png" type="image/png">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="아이티해결단 (IT Solvers)">
+  <meta property="og:title" content="리스 수익률, 왜 숫자가 여러 개일까 | 아이티해결단">
+  <meta property="og:description" content="같은 리스 계약의 명목·실효 연이율과 XIRR, 영업수수료를 반영한 유효이자율을 예제로 비교하고 IRR 계산 코드와 엑셀 함수를 정리합니다.">
+  <meta property="og:url" content="https://itsolvers.co.kr/insights/lease-series-04-yield">
+  <meta property="og:image" content="https://itsolvers.co.kr/images/og/lease-series-04-yield.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="리스 수익률, 왜 숫자가 여러 개일까">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="리스 수익률, 왜 숫자가 여러 개일까 | 아이티해결단">
+  <meta name="twitter:description" content="같은 리스 계약의 명목·실효 연이율과 XIRR, 영업수수료를 반영한 유효이자율을 예제로 비교하고 IRR 계산 코드와 엑셀 함수를 정리합니다.">
+  <meta name="twitter:image" content="https://itsolvers.co.kr/images/og/lease-series-04-yield.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "리스 수익률, 왜 숫자가 여러 개일까",
+  "inLanguage": "ko-KR",
+  "description": "같은 리스 계약의 명목·실효 연이율과 XIRR, 영업수수료를 반영한 유효이자율을 예제로 비교하고 IRR 계산 코드와 엑셀 함수를 정리합니다.",
+  "url": "https://itsolvers.co.kr/insights/lease-series-04-yield",
+  "mainEntityOfPage": "https://itsolvers.co.kr/insights/lease-series-04-yield",
+  "image": "https://itsolvers.co.kr/images/og/lease-series-04-yield.png",
+  "author": {
+    "@type": "Person",
+    "name": "이혁",
+    "jobTitle": "대표",
+    "url": "https://itsolvers.co.kr/about",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "아이티해결단 (IT Solvers)",
+      "url": "https://itsolvers.co.kr/"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "아이티해결단 (IT Solvers)",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://itsolvers.co.kr/images/logo.png"
+    }
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "리스 업무지식 연재",
+    "url": "https://itsolvers.co.kr/insights/lease-series"
+  },
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko-KR",
+  "mainEntity": []
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "아이티해결단",
+      "item": "https://itsolvers.co.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "리스 업무지식 연재",
+      "item": "https://itsolvers.co.kr/insights/lease-series"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "리스 수익률, 왜 숫자가 여러 개일까",
+      "item": "https://itsolvers.co.kr/insights/lease-series-04-yield"
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="../css/styles.css?v=20261127-1">
+  <link rel="stylesheet" href="../css/dark.css">
+  <link rel="stylesheet" href="../css/theme-sub.css?v=20261218-1">
+  <link rel="stylesheet" href="../css/effects.css?v=20261108-8">
+  <link rel="stylesheet" href="../css/lease-series.css?v=20261217-10">
+  <script src="../js/effects.js?v=20261125-1" defer></script>
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/toc-float.css?v=20261217-3">
+  <link rel="stylesheet" href="../css/mobile.css?v=20261217-4">
+</head>
+<body class="lease-page">
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo" title="아이티해결단 메인으로 이동">
+        <span class="logo-mark">
+          <img src="https://itsolvers.co.kr/images/logo-header.webp" alt="아이티해결단 로고">
+        </span>
+        <span>아이티해결단</span>
+      </a>
+    </div>
+  </header>
+
+
+    <main class="lease-overview article">
+<div class="art-head">
+  <div class="series-nav" role="navigation" aria-label="연재"><a href="lease-series"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span><small>리스 업무지식 연재</small><b>목차 보기</b></span></a><span class="sn-pos"><b>4</b> / 10회</span><span class="sn-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+  <h1>리스 수익률, 왜 숫자가 여러 개일까</h1>
+  <p class="sub">같은 계약인데 비교하는 네 가지 기준</p>
+</div>
+<details class="side" open>
+  <summary>이 글의 목차</summary>
+  <ul><li><a href="#s1">수익률 종류</a></li><li><a href="#s2">예제 계약</a></li><li><a href="#s3">표현 방식</a></li><li><a href="#s4">유효이자율</a></li><li><a href="#s5">상각 금액 비교</a></li><li><a href="#s6">개발자 체크리스트</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">코드로 IRR 구하기</a></li><li><a href="#s9">엑셀 함수</a></li><li><a href="#s10">함께 볼 글</a></li><li><a href="#s11">근거 자료</a></li></ul>
+</details>
+<script>(function(){var d=document.currentScript.previousElementSibling;if(!matchMedia('(max-width:860px)').matches)return;d.open=false;d.addEventListener('click',function(e){if(e.target.closest('a'))d.open=false})})();</script>
+<div class="body">
+<div class="brief"><strong>세 줄 요약</strong><ul><li>같은 10%라도 명목 기준은 10.00%, 월복리 실효 기준은 10.47%, 실제 날짜로 계산한 XIRR(불규칙 현금흐름 수익률)은 10.48%입니다.</li><li>리스회사가 영업수수료 300만 원을 쓰면 같은 계약의 수익률이 7.98%로 내려갑니다.</li><li>회계에서는 이 수수료를 정액이 아니라 유효이자율법으로 나누어 비용 처리합니다.</li></ul></div>
+<p>리스 실무에서는 한 계약에 수익률이 여러 개 붙습니다. 견적서의 금리, 회계팀의 <mark>유효이자율</mark>, 영업팀의 마진 수익률이 서로 다르면 처음 보는 사람은 어느 숫자가 맞는지 헷갈립니다. 이번 글은 각 수익률이 무엇을 기준으로 계산되는지 한 계약으로 비교합니다. 기존 IRR 계산기 글이 계산 방법을 다뤘다면, 이 글은 어떤 현금흐름을 넣느냐에 따라 결과가 어떻게 바뀌는지를 다룹니다.</p>
+<section id="s1">
+  <h2>1. 수익률 종류 한눈에 보기</h2>
+  <div class="tbl" tabindex="0"><table><thead><tr><th scope="col">이름</th><th scope="col">넣는 현금흐름</th><th scope="col">쓰는 곳</th></tr></thead><tbody><tr><td>계약이자율(표면금리)</td><td>취득원가, 리스료</td><td>견적서, 리스료 계산</td></tr><tr><td>내재이자율</td><td>리스료, 보증·무보증 잔존가치를 현재가치로 할인한 합이 공정가치와 리스개설직접원가의 합과 같아지는 이자율</td><td>금융리스 수익 인식</td></tr><tr><td>비용 전 수익률</td><td>취득원가, 리스료, 잔존가치, 보증금</td><td>영업 마진 판단</td></tr><tr><td>비용 후 수익률</td><td>비용 전 현금흐름에 영업수수료, 보험료 같은 비용을 더함</td><td>실질 수익성 판단</td></tr><tr><td>유효이자율</td><td>리스채권 장부금액(수수료 포함)과 리스료</td><td>수수료 이연 상각, 이자수익 인식</td></tr></tbody></table></div>
+  <p>IRR(내부수익률, 현금흐름의 순현재가치를 0으로 만드는 이자율)은 <mark>시행착오</mark> 방식으로 근사값을 찾고, 회수한 현금을 같은 수익률로 재투자한다는 가정을 깔고 있습니다.</p>
+</section>
+<section id="s2">
+  <h2>2. 예제 계약</h2>
+  <ul><li>취득원가 1억 원, 연 10%, 36개월 월납, 후불, 회차 리스료 3,226,718원</li><li>리스회사가 영업 채널에 수수료 300만 원(취득원가의 3%)을 지급</li></ul>
+</section>
+<section id="s3">
+  <h2>3. 같은 10%도 표현 방식에 따라 다릅니다</h2>
+  <figure class="fig"><figcaption>같은 계약의 연 수익률, 표현 방식별</figcaption><div class="hb"><div class="row" title="명목 연이율: 10.00%"><span class="n">명목 연이율</span><span class="tr"><b class="k1" style="width:95.40%"></b></span><span class="v">10.00%</span></div><div class="row" title="실효 연이율: 10.47%"><span class="n">실효 연이율</span><span class="tr"><b class="k1" style="width:99.90%"></b></span><span class="v">10.47%</span></div><div class="row" title="XIRR: 10.48%"><span class="n">XIRR</span><span class="tr"><b class="k1" style="width:100.00%"></b></span><span class="v">10.48%</span></div><div class="row hi" title="수수료 반영 (명목): 7.98%"><span class="n">수수료 반영 (명목)</span><span class="tr"><b class="k1" style="width:76.13%"></b></span><span class="v">7.98%</span></div></div><p class="fn">막대는 0%부터 그렸습니다.</p></figure>
+  <figure class="fig calc"><figcaption>월 IRR 0.8333%에서 두 연이율이 나옵니다</figcaption><p class="eqt">명목: 12배</p><div class="eq"><span class="t"><small>월 IRR</small><b>0.8333%</b></span><span class="g"><i>×</i><span class="t"><small>개월</small><b>12</b></span></span><span class="g"><i>=</i><span class="t r"><small>명목 연이율</small><b>10.0000%</b></span></span></div><p class="eqt">실효: 이자에 이자가 붙는 것까지</p><div class="eq"><span class="t"><small>1 + 월 IRR</small><b>1.008333</b></span><span class="g"><i>^ 12 − 1 =</i><span class="t"><small>실효 연이율</small><b>10.4713%</b></span></span></div></figure><div class="tbl" tabindex="0"><table><thead><tr><th scope="col">표현</th><th scope="col">계산</th><th scope="col" class="num">결과</th></tr></thead><tbody><tr><td>명목 연이율</td><td>월 IRR × 12</td><td class="num">10.0000%</td></tr><tr><td>실효 연이율</td><td>(1 + 월 IRR) ^ 12 − 1</td><td class="num">10.4713%</td></tr><tr><td>일수 기준 XIRR</td><td>실행일 2026년 1월 15일, 매월 15일 납입, 실제 일수 ÷ 365로 할인</td><td class="num">10.4821%</td></tr></tbody></table></div>
+  <p>리스 업계의 리스료 계산은 월할 개념이어서 보통 <mark>명목 연이율</mark>을 씁니다. 반면 엑셀의 XIRR 함수(날짜별 현금흐름 수익률)는 실제 일수로 할인한 <mark>실효 연이율</mark>을 돌려주므로 같은 계약이라도 0.47%p가량 높게 나옵니다. 화면에 <mark>어느 값을 보여 주는지</mark> 이름으로 구분해 두지 않으면 견적과 결산 숫자가 맞지 않는다는 문의가 생깁니다.</p>
+</section>
+<section id="s4">
+  <h2>4. 수수료를 반영한 유효이자율</h2>
+  <p>영업수수료 300만 원을 지급하면 리스회사의 실제 투자금은 1억 300만 원이 됩니다. 같은 리스료를 받으므로 <mark>수익률은 내려갑니다</mark>.</p>
+  <div class="tbl" tabindex="0"><table><thead><tr><th scope="col">구분</th><th scope="col" class="num">투자금</th><th scope="col" class="num">명목 연 수익률</th></tr></thead><tbody><tr><td>비용 전</td><td class="num">100,000,000</td><td class="num">10.0000%</td></tr><tr><td>수수료 반영 후</td><td class="num">103,000,000</td><td class="num">7.9805%</td></tr></tbody></table></div>
+  <p>회계에서는 이 수수료를 지급 시점에 한 번에 비용으로 처리하지 않고, 유효이자율로 리스기간에 나눠 이자수익에서 차감합니다. 작성 순서는 다음과 같습니다.</p>
+  <ol><li>최초 투자금(여신금액 + 수수료)과 리스료로 수익률을 구합니다.</li><li>그 수익률로 회차별 이자를 다시 계산합니다.</li><li>정상 스케줄의 리스료에서 보정 이자를 빼서 보정 원금으로 삼습니다.</li><li>보정 미회수원금은 직전 잔액에서 보정 원금을 뺀 값입니다.</li><li>마지막 회차는 끝수를 맞춰 상각 누계가 수수료 금액과 정확히 같게 만듭니다.</li></ol>
+</section>
+<section id="s5">
+  <h2>5. 상각 금액 비교</h2>
+  <figure class="fig"><figcaption>수수료 300만 원의 회차별 상각액</figcaption><div class="cols"><div class="c" title="1회: 148,343원"><div class="st"><em>14.8만</em><b class="k1" style="height:100.00%"></b></div><span>1</span></div><div class="c" title="2회: 145,301원"><div class="st"><em>14.5만</em><b class="k1" style="height:97.95%"></b></div><span>2</span></div><div class="c" title="3회: 142,206원"><div class="st"><em>14.2만</em><b class="k1" style="height:95.86%"></b></div><span>3</span></div><div class="c" title="12회: 111,821원"><div class="st"><em>11.2만</em><b class="k1" style="height:75.38%"></b></div><span>12</span></div><div class="c" title="24회: 63,592원"><div class="st"><em>6.4만</em><b class="k1" style="height:42.87%"></b></div><span>24</span></div><div class="c" title="36회: 5,318원"><div class="st"><em>0.5만</em><b class="k1" style="height:3.58%"></b></div><span>36</span></div></div><p class="fn">정액법이라면 매월 83,333원으로 같지만, 유효이자율법은 초기에 많이 상각합니다. 표에 있는 회차만 그렸습니다.</p></figure>
+  <figure class="fig calc"><figcaption>1회차 상각액 148,343원</figcaption><p class="eqt">① 계약 이자</p><div class="eq"><span class="t"><small>취득원가</small><b>1억 원</b></span><span class="g"><i>× 10% ÷ 12 =</i><span class="t"><small>계약 이자</small><b>833,333</b></span></span></div><p class="eqt">② 유효이자율 이자</p><div class="eq"><span class="t"><small>투자금</small><b>1억 300만 원</b></span><span class="g"><i>× 7.980476% ÷ 12 =</i><span class="t"><small>유효이자율 이자</small><b>684,990</b></span></span></div><p class="eqt">③ 차이가 이번 달 상각액</p><div class="eq"><span class="t"><small>계약 이자</small><b>833,333</b></span><span class="g"><i>−</i><span class="t"><small>유효이자율 이자</small><b>684,990</b></span></span><span class="g"><i>=</i><span class="t r"><small>상각액</small><b>148,343</b></span></span></div></figure><div class="tbl" tabindex="0"><table class="sched"><thead><tr><th scope="col" class="num">회차</th><th scope="col" class="num">계약 이자</th><th scope="col" class="num">유효이자율 이자</th><th scope="col" class="num">수수료 상각액</th><th scope="col" class="num">상각 누계</th></tr></thead><tbody><tr><td class="num">1</td><td class="num">833,333</td><td class="num">684,990</td><td class="num">148,343</td><td class="num">148,343</td></tr><tr><td class="num">2</td><td class="num">813,388</td><td class="num">668,087</td><td class="num">145,301</td><td class="num">293,644</td></tr><tr><td class="num">3</td><td class="num">793,277</td><td class="num">651,071</td><td class="num">142,206</td><td class="num">435,850</td></tr><tr><td class="num">12</td><td class="num">604,565</td><td class="num">492,744</td><td class="num">111,821</td><td class="num">1,567,224</td></tr><tr><td class="num">24</td><td class="num">329,992</td><td class="num">266,400</td><td class="num">63,592</td><td class="num">2,604,865</td></tr><tr><td class="num">36</td><td class="num">26,655</td><td class="num">21,337</td><td class="num">5,318</td><td class="num">3,000,000</td></tr></tbody></table></div>
+  <p>정액법으로 나누면 매월 83,333원씩 같지만, 유효이자율법은 잔액이 큰 초기에 많이 상각하고 뒤로 갈수록 줄어듭니다. 운용리스는 정액 상각을 쓰는 경우가 있고, 이때 첫 달은 산입하고 마지막 달은 산입하지 않는 방식을 쓰기도 합니다.</p>
+</section>
+<section id="s6">
+  <h2>6. 개발자를 위한 체크리스트</h2>
+  <ul><li>수익률 필드마다 어떤 현금흐름을 넣었는지 이름과 설명을 붙입니다. 예를 들어 비용 전 수익률, 비용 후 수익률을 따로 저장합니다.</li><li>명목 연이율(×12)과 실효 연이율, XIRR 중 무엇을 표시하는지 화면에 적습니다.</li><li>IRR 계산은 반복 계산이므로 수렴 조건(허용 오차, 최대 반복 횟수)과 해가 없을 때의 처리를 정합니다.</li><li>수수료 상각 스케줄은 정상 스케줄과 별도 테이블로 두고, 마지막 회차 끝수 조정 규칙을 명시합니다.</li><li>중도해지 시 남은 미상각 수수료를 한 번에 처리하는 로직이 필요합니다.</li></ul>
+</section>
+<section id="s7">
+  <h2>7. 자주 묻는 질문</h2>
+  <ul><li>견적서 금리와 회계상 이자율이 다른 것이 정상인가요? 네. 수수료, 보증금, 잔존가치가 들어가면 회계상 이자율은 견적 금리와 달라집니다.</li><li>이용자도 같은 수익률을 쓰나요? 이용자는 자신의 리스부채를 측정할 때 내재이자율을 쉽게 알 수 없으면 증분차입이자율을 씁니다. 리스회사의 수익률과 다를 수 있습니다.</li></ul>
+</section>
+<section id="s8">
+  <h2>코드로 IRR 구하기</h2>
+  <h3>Java 코드</h3>
+  <p>명목·실효 연이율, XIRR, 수수료를 반영한 수익률과 수수료 상각표를 Java(자바)로 구하는 예제입니다. Java 17에서 실행해 본문의 금액과 같은 값이 나오는 것을 확인했습니다.</p>
+  <pre tabindex="0"><code>import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.function.DoubleUnaryOperator;
+
+public class LeaseYield {
+    static final long PV = 100_000_000, FEE = 3_000_000, RENT = 3_226_718;
+    static final int N = 36;
+
+    // 현재가치 합이 0이 되는 값을 구간을 반씩 줄여 찾는다
+    static double solve(DoubleUnaryOperator npv) {
+        double lo = 0, hi = 1;
+        for (int k = 0; k &lt; 100; k++) {
+            double mid = (lo + hi) / 2;
+            if (npv.applyAsDouble(mid) &gt; 0) lo = mid; else hi = mid;
+        }
+        return lo;
+    }
+
+    static double monthlyIrr(long invest) {
+        return solve(r -&gt; -invest + RENT * (1 - Math.pow(1 + r, -N)) / r);
+    }
+
+    static double xirr(LocalDate start) {
+        return solve(y -&gt; {
+            double v = -PV;
+            for (int t = 1; t &lt;= N; t++) {
+                long days = ChronoUnit.DAYS.between(start, start.plusMonths(t));
+                v += RENT / Math.pow(1 + y, days / 365.0);
+            }
+            return v;
+        });
+    }
+
+    public static void main(String[] args) {
+        double m = monthlyIrr(PV), fee = monthlyIrr(PV + FEE);
+        System.out.printf("명목 %.4f%% / 실효 %.4f%% / XIRR %.4f%% / 수수료 반영 %.4f%%%n",
+                m * 1200, (Math.pow(1 + m, 12) - 1) * 100,
+                xirr(LocalDate.of(2026, 1, 15)) * 100, fee * 1200);
+
+        // 수수료 상각: 계약 이자 - 유효이자율 이자
+        long bal = PV, effBal = PV + FEE, total = 0;
+        for (int t = 1; t &lt;= N; t++) {
+            long interest = (t == N) ? RENT - bal : (long) Math.floor(bal * 0.10 / 12);  // 끝전 조정
+            long effective = (long) Math.floor(effBal * fee);
+            long amort = (t == N) ? FEE - total : interest - effective;   // 끝수는 마지막 회차
+            if (t == N) effective = interest - amort;
+            total += amort;
+            if (t &lt;= 3 || t % 12 == 0) {
+                System.out.printf("%d회 계약이자 %,d / 유효이자 %,d / 상각 %,d / 누계 %,d%n",
+                        t, interest, effective, amort, total);
+            }
+            bal -= RENT - interest;
+            effBal -= RENT - effective;
+        }
+    }
+}</code></pre>
+  <details class="old">
+  <summary>옛날 스타일(Java 7) 코드 보기</summary>
+  <p>람다 대신 익명 클래스를 쓰고, java.time 대신 Calendar로 날짜를 계산합니다. 계산 결과는 위 코드와 같습니다.</p>
+  <pre tabindex="0"><code>import java.util.Calendar;
+import java.util.GregorianCalendar;
+import java.util.TimeZone;
+
+public class LeaseYield {
+    // 날짜 만들기 (시간대 영향을 없애려고 UTC 사용)
+    static Calendar date(int year, int month, int day) {
+        Calendar c = new GregorianCalendar(TimeZone.getTimeZone("UTC"));
+        c.clear();
+        c.set(year, month - 1, day);                             // 월은 0부터
+        return c;
+    }
+
+    static long daysBetween(Calendar from, Calendar to) {
+        return (to.getTimeInMillis() - from.getTimeInMillis()) / (24 * 60 * 60 * 1000L);
+    }
+
+    static final long PV = 100_000_000, FEE = 3_000_000, RENT = 3_226_718;
+    static final int N = 36;
+
+    // 람다 대신 인터페이스를 직접 선언
+    interface Npv {
+        double at(double rate);
+    }
+
+    // 현재가치 합이 0이 되는 값을 구간을 반씩 줄여 찾는다
+    static double solve(Npv npv) {
+        double lo = 0, hi = 1;
+        for (int k = 0; k &lt; 100; k++) {
+            double mid = (lo + hi) / 2;
+            if (npv.at(mid) &gt; 0) lo = mid; else hi = mid;
+        }
+        return lo;
+    }
+
+    static double monthlyIrr(final long invest) {
+        return solve(new Npv() {
+            public double at(double r) {
+                return -invest + RENT * (1 - Math.pow(1 + r, -N)) / r;
+            }
+        });
+    }
+
+    static double xirr(final Calendar start) {
+        return solve(new Npv() {
+            public double at(double y) {
+                double v = -PV;
+                for (int t = 1; t &lt;= N; t++) {
+                    Calendar pay = (Calendar) start.clone();
+                    pay.add(Calendar.MONTH, t);
+                    v += RENT / Math.pow(1 + y, daysBetween(start, pay) / 365.0);
+                }
+                return v;
+            }
+        });
+    }
+
+    public static void main(String[] args) {
+        double m = monthlyIrr(PV), fee = monthlyIrr(PV + FEE);
+        System.out.printf("명목 %.4f%% / 실효 %.4f%% / XIRR %.4f%% / 수수료 반영 %.4f%%%n",
+                m * 1200, (Math.pow(1 + m, 12) - 1) * 100,
+                xirr(date(2026, 1, 15)) * 100, fee * 1200);
+
+        // 수수료 상각: 계약 이자 - 유효이자율 이자
+        long bal = PV, effBal = PV + FEE, total = 0;
+        for (int t = 1; t &lt;= N; t++) {
+            long interest = (t == N) ? RENT - bal : (long) Math.floor(bal * 0.10 / 12);  // 끝전 조정
+            long effective = (long) Math.floor(effBal * fee);
+            long amort = (t == N) ? FEE - total : interest - effective;   // 끝수는 마지막 회차
+            if (t == N) effective = interest - amort;
+            total += amort;
+            if (t &lt;= 3 || t % 12 == 0) {
+                System.out.printf("%d회 계약이자 %,d / 유효이자 %,d / 상각 %,d / 누계 %,d%n",
+                        t, interest, effective, amort, total);
+            }
+            bal -= RENT - interest;
+            effBal -= RENT - effective;
+        }
+    }
+}</code></pre>
+  </details>
+  <h3>Python 코드</h3>
+  <p>IRR(내부수익률)은 현금흐름의 현재가치 합을 0으로 만드는 이자율입니다. 공식으로 바로 풀 수 없어서 값을 바꿔 가며 찾습니다. 아래는 구간을 반씩 줄이는 시행착오법(이분법)과, 기울기로 다음 값을 추정하는 뉴턴법을 함께 보인 Python(파이썬) 예제입니다.</p>
+  <pre tabindex="0"><code>def npv(rate, cashflows):
+    return sum(cf / (1 + rate) ** t for t, cf in enumerate(cashflows))
+
+def irr_bisection(cashflows, lo=-0.99, hi=1.0, tol=1e-12):
+    # 시행착오법: 현재가치가 0이 되는 이자율을 구간을 반씩 줄여 찾음
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if npv(mid, cashflows) &gt; 0:
+            lo = mid
+        else:
+            hi = mid
+        if hi - lo &lt; tol:
+            break
+    return (lo + hi) / 2
+
+def irr_newton(cashflows, guess=0.01, tol=1e-12):
+    # 뉴턴법: 기울기(미분값)로 다음 추정치를 계산
+    r = guess
+    for _ in range(100):
+        f = npv(r, cashflows)
+        df = sum(-t * cf / (1 + r) ** (t + 1) for t, cf in enumerate(cashflows))
+        nr = r - f / df
+        if abs(nr - r) &lt; tol:
+            return nr
+        r = nr
+    return r
+
+cf = [-100_000_000] + [3_226_718] * 36        # 수수료 없음
+cf_fee = [-103_000_000] + [3_226_718] * 36    # 영업수수료 300만 원
+for c in (cf, cf_fee):
+    m = irr_bisection(c)
+    print(f"명목 {m*12:.4%}, 실효 {(1+m)**12-1:.4%}")
+# 명목 10.0000%, 실효 10.4713%
+# 명목 7.9805%, 실효 8.2789%</code></pre>
+  <p>두 방법은 같은 값을 냅니다. 뉴턴법은 몇 번 만에 수렴하지만 초기값이 나쁘면 발산할 수 있고, 시행착오법은 느리지만 항상 답을 찾습니다. 리스 시스템에서는 시행착오법으로 범위를 좁힌 뒤 뉴턴법으로 마무리하는 경우가 많습니다.</p>
+</section>
+<section id="s9">
+  <h2>엑셀 함수와 연결하기</h2>
+  <div class="tbl" tabindex="0"><table><thead><tr><th scope="col">엑셀 함수</th><th scope="col">구하는 값</th><th scope="col">이 글의 예제</th></tr></thead><tbody><tr><td>RATE(기간 수, 리스료, -취득원가, 잔가, 유형)</td><td>회차 이자율. 12를 곱하면 계약이자율</td><td>=RATE(36, 3226718, -100000000) × 12 = 10.00%</td></tr><tr><td>IRR(현금흐름 범위)</td><td>일정한 간격의 현금흐름 수익률</td><td>수수료를 넣은 현금흐름이면 비용 후 수익률</td></tr><tr><td>XIRR(현금흐름, 날짜)</td><td>실제 날짜 기준 연 수익률</td><td>10.48%</td></tr><tr><td>EFFECT(명목 이자율, 12)</td><td>명목을 실효로</td><td>=EFFECT(10%, 12) = 10.47%</td></tr><tr><td>NOMINAL(실효 이자율, 12)</td><td>실효를 명목으로</td><td>=NOMINAL(10.4713%, 12) = 10.00%</td></tr></tbody></table></div>
+</section>
+<section id="s10">
+  <h2>함께 보면 좋은 글</h2>
+  <ul><li><a href="lease-series-01-payment-schedule">1회차: 리스료 상환 스케줄 만들기</a> (계약이자율로 스케줄을 만드는 방법)</li><li><a href="lease-series-03-deposit-offset">3회차: 보증금과 장기선수금 상계</a> (상계 방식에 따라 달라지는 수익률)</li><li><span class="soon" data-href="lease-series-05-prepayment-interest">5회차: 선급자산과 취득원가 (공개 예정)</span> (취득원가가 바뀌면 수익률도 바뀜)</li></ul>
+</section>
+<section id="s11">
+  <h2>근거 자료</h2>
+  <ul><li>리스료 계산 실무 자료 (현재가치와 수익률 정의)</li><li>보증금 정산 스케줄 예시 (전체 수익률, 보증RV 수익률, 내재이자율 설명)</li><li>수수료 스케줄 예시 (수수료 보정 스케줄 작성 순서)</li><li>리스 실무 교육 자료 (비용 전 수익률, 비용 후 수익률, 유효이자율 현금흐름표)</li><li>표의 수익률과 상각액은 위 조건으로 직접 계산한 값입니다. 이자는 원 미만 절사, 마지막 회차는 끝수 조정입니다.</li></ul>
+</section>
+<div class="pager"><a href="lease-series-03-deposit-offset">이전: 3회 보증금과 장기선수금 상계</a><span class="soon" data-href="lease-series-05-prepayment-interest">다음: 5회 선급자산 이자와 취득원가 계산 (공개 예정)</span></div>
+</div>
+<script>if (matchMedia('(max-width:860px)').matches) document.querySelector('.side').removeAttribute('open');</script>
+  </main>
+
+  <div class="container page-meta">작성자 <a href="/about">이혁</a> · 작성일 <time datetime="2026-12-28">2026.12.28</time> · 최종 수정일 <time datetime="2026-12-28">2026.12.28</time></div>
+
+  <footer>
+
+        <div class="container">
+            <strong>
+                아이티해결단 (IT Solvers)
+            </strong>
+
+            <span style="margin-left: 8px;">
+                | 대표 이혁
+            </span>
+
+            <span style="margin-left: 8px;">
+                | 사업자등록번호 364-11-03265
+            </span>
+        </div>
+
+    <div class="container footer-links"><a href="../about">소개</a> · <a href="../contact">문의 안내</a> · <a href="../privacy">개인정보처리방침</a></div>
+  <div class="container copyright" style="margin-top:12px;font-size:12px;text-align:left;">&copy; 2026 아이티해결단 (IT Solvers). All rights reserved.</div>
+</footer>
+<script src="../js/code-copy.js?v=20261217-3"></script>
+<script src="../js/toc-float.js?v=20261217-3"></script>
+<script src="../js/mobile.js?v=20261217-2"></script>
+</body>
+</html>

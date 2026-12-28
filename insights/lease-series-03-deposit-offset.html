@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js): 첫 화면이 빨라지도록 페이지 로딩이 끝난 뒤(또는 그 전에 첫 터치·스크롤·키 입력이 있으면 그때) 불러온다(그 전 기록은 dataLayer에 쌓였다가 함께 전송) -->
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SBGBVC3WB8');
+  (function () {
+    var loaded = false, evs = ['scroll', 'touchstart', 'pointerdown', 'keydown'];
+    function load() {
+      if (loaded) return; loaded = true;
+      evs.forEach(function (e) { removeEventListener(e, load); });
+      var s = document.createElement('script');
+      s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-SBGBVC3WB8';
+      document.head.appendChild(s);
+    }
+    evs.forEach(function (e) { addEventListener(e, load, { once: true, passive: true }); });
+    function afterLoad() { // 페이지 로딩이 끝난 뒤, 브라우저가 한가할 때 불러온다
+    if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 2000 }); else setTimeout(load, 500);
+  }
+  if (document.readyState === 'complete') afterLoad(); else addEventListener('load', afterLoad, { once: true });
+  })();
+  </script>
+
+  <!-- 애드센스: 2026-10-21 반려로 잠시 꺼 둠(속도 개선). 재신청할 때 이 주석을 풀 것
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5463289214022004"
+   crossorigin="anonymous"></script>
+  -->
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="보증금 상계 방식(만기, 균등, Top-Down, Bottom-Up)에 따라 실납입액과 수익률이 어떻게 달라지는지, 장기선수금 상계와 함께 예제 금액으로 비교합니다.">
+  <title>보증금과 장기선수금 상계 | 만기·균등·Top-Down·Bottom-Up | 아이티해결단</title>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://itsolvers.co.kr/insights/lease-series-03-deposit-offset">
+  <link rel="icon" href="https://itsolvers.co.kr/images/logo.png" type="image/png">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="아이티해결단 (IT Solvers)">
+  <meta property="og:title" content="보증금과 장기선수금 상계 | 아이티해결단">
+  <meta property="og:description" content="보증금 상계 방식(만기, 균등, Top-Down, Bottom-Up)에 따라 실납입액과 수익률이 어떻게 달라지는지, 장기선수금 상계와 함께 예제 금액으로 비교합니다.">
+  <meta property="og:url" content="https://itsolvers.co.kr/insights/lease-series-03-deposit-offset">
+  <meta property="og:image" content="https://itsolvers.co.kr/images/og/lease-series-03-deposit-offset.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="보증금과 장기선수금 상계">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="보증금과 장기선수금 상계 | 아이티해결단">
+  <meta name="twitter:description" content="보증금 상계 방식(만기, 균등, Top-Down, Bottom-Up)에 따라 실납입액과 수익률이 어떻게 달라지는지, 장기선수금 상계와 함께 예제 금액으로 비교합니다.">
+  <meta name="twitter:image" content="https://itsolvers.co.kr/images/og/lease-series-03-deposit-offset.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "보증금과 장기선수금 상계",
+  "inLanguage": "ko-KR",
+  "description": "보증금 상계 방식(만기, 균등, Top-Down, Bottom-Up)에 따라 실납입액과 수익률이 어떻게 달라지는지, 장기선수금 상계와 함께 예제 금액으로 비교합니다.",
+  "url": "https://itsolvers.co.kr/insights/lease-series-03-deposit-offset",
+  "mainEntityOfPage": "https://itsolvers.co.kr/insights/lease-series-03-deposit-offset",
+  "image": "https://itsolvers.co.kr/images/og/lease-series-03-deposit-offset.png",
+  "author": {
+    "@type": "Person",
+    "name": "이혁",
+    "jobTitle": "대표",
+    "url": "https://itsolvers.co.kr/about",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "아이티해결단 (IT Solvers)",
+      "url": "https://itsolvers.co.kr/"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "아이티해결단 (IT Solvers)",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://itsolvers.co.kr/images/logo.png"
+    }
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "리스 업무지식 연재",
+    "url": "https://itsolvers.co.kr/insights/lease-series"
+  },
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko-KR",
+  "mainEntity": []
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "아이티해결단",
+      "item": "https://itsolvers.co.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "리스 업무지식 연재",
+      "item": "https://itsolvers.co.kr/insights/lease-series"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "보증금과 장기선수금 상계",
+      "item": "https://itsolvers.co.kr/insights/lease-series-03-deposit-offset"
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="../css/styles.css?v=20261127-1">
+  <link rel="stylesheet" href="../css/dark.css">
+  <link rel="stylesheet" href="../css/theme-sub.css?v=20261218-1">
+  <link rel="stylesheet" href="../css/effects.css?v=20261108-8">
+  <link rel="stylesheet" href="../css/lease-series.css?v=20261217-10">
+  <script src="../js/effects.js?v=20261125-1" defer></script>
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/toc-float.css?v=20261217-3">
+  <link rel="stylesheet" href="../css/mobile.css?v=20261217-4">
+</head>
+<body class="lease-page">
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo" title="아이티해결단 메인으로 이동">
+        <span class="logo-mark">
+          <img src="https://itsolvers.co.kr/images/logo-header.webp" alt="아이티해결단 로고">
+        </span>
+        <span>아이티해결단</span>
+      </a>
+    </div>
+  </header>
+
+
+    <main class="lease-overview article">
+<div class="art-head">
+  <div class="series-nav" role="navigation" aria-label="연재"><a href="lease-series"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span><small>리스 업무지식 연재</small><b>목차 보기</b></span></a><span class="sn-pos"><b>3</b> / 10회</span><span class="sn-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+  <h1>보증금과 장기선수금 상계</h1>
+  <p class="sub">언제 어떻게 상계하느냐에 따라 수익률이 달라집니다</p>
+</div>
+<details class="side" open>
+  <summary>이 글의 목차</summary>
+  <ul><li><a href="#s1">예제 조건</a></li><li><a href="#s2">방식별 상계 금액</a></li><li><a href="#s3">수익률 차이</a></li><li><a href="#s4">장기선수금 상계</a></li><li><a href="#s5">선수금 대체 방법</a></li><li><a href="#s6">개발자 체크리스트</a></li><li><a href="#s7">자주 묻는 질문</a></li><li><a href="#s8">실제 내는 금액</a></li><li><a href="#s9">어떤 방식을 고를까</a></li><li><a href="#s10">함께 볼 글</a></li><li><a href="#s11">근거 자료</a></li></ul>
+</details>
+<script>(function(){var d=document.currentScript.previousElementSibling;if(!matchMedia('(max-width:860px)').matches)return;d.open=false;d.addEventListener('click',function(e){if(e.target.closest('a'))d.open=false})})();</script>
+<div class="body">
+<div class="brief"><strong>세 줄 요약</strong><ul><li>보증금은 만기정산, 균등, Top-Down(앞 회차부터), Bottom-Up(뒤 회차부터) 방식으로 리스료와 상계합니다.</li><li>늦게 상계할수록 리스회사가 돈을 오래 쥐고 있어 수익률이 올라갑니다. 예제에서는 10%가 최대 12.13%까지 오릅니다.</li><li>장기선수금은 회차마다 나누어 빼거나(회차균등분할) 특정 회차 리스료를 대신 내는 방식(선수회차대체)으로 씁니다.</li></ul></div>
+<p>리스 실행일에 받는 보증금과 <mark>장기선수금(미리 받아 두는 리스료)</mark>은 나중에 리스료와 <mark>상계(서로 지워 없애는 정산)</mark>됩니다. 기존 용어 글에서 일시불, 균등, Top-Down(앞 회차부터 상계), Bottom-Up(뒤 회차부터 상계) 반환 방식의 이름을 소개했으므로, 이번 글에서는 같은 계약에 방식만 바꿔 넣었을 때 회차별 실납입액과 수익률이 어떻게 달라지는지 숫자로 보여 드립니다.</p>
+<section id="s1">
+  <h2>1. 예제 조건</h2>
+  <ul><li>취득원가 1억 원, 연 10%, 36개월 월납, 후불, 원리금균등</li><li>회차 리스료 3,226,718원 (합계 116,161,848원, 이자 16,161,848원)</li><li>보증금 10% (1,000만 원), 그중 상계 대상 5% (500만 원)</li></ul>
+</section>
+<section id="s2">
+  <h2>2. 방식별 상계 금액</h2>
+  <figure class="fig"><figcaption>어느 회차에서 상계하나</figcaption><div class="strips"><div class="row"><span class="n">만기정산</span><span class="cells"><i style="--a:0.000" class="" title="1회: 상계 0원"></i><i style="--a:0.000" class="" title="2회: 상계 0원"></i><i style="--a:0.000" class="" title="3회: 상계 0원"></i><i style="--a:0.000" class="" title="4회: 상계 0원"></i><i style="--a:0.000" class="" title="5회: 상계 0원"></i><i style="--a:0.000" class="" title="6회: 상계 0원"></i><i style="--a:0.000" class="" title="7회: 상계 0원"></i><i style="--a:0.000" class="" title="8회: 상계 0원"></i><i style="--a:0.000" class="" title="9회: 상계 0원"></i><i style="--a:0.000" class="" title="10회: 상계 0원"></i><i style="--a:0.000" class="" title="11회: 상계 0원"></i><i style="--a:0.000" class="" title="12회: 상계 0원"></i><i style="--a:0.000" class="" title="13회: 상계 0원"></i><i style="--a:0.000" class="" title="14회: 상계 0원"></i><i style="--a:0.000" class="" title="15회: 상계 0원"></i><i style="--a:0.000" class="" title="16회: 상계 0원"></i><i style="--a:0.000" class="" title="17회: 상계 0원"></i><i style="--a:0.000" class="" title="18회: 상계 0원"></i><i style="--a:0.000" class="" title="19회: 상계 0원"></i><i style="--a:0.000" class="" title="20회: 상계 0원"></i><i style="--a:0.000" class="" title="21회: 상계 0원"></i><i style="--a:0.000" class="" title="22회: 상계 0원"></i><i style="--a:0.000" class="" title="23회: 상계 0원"></i><i style="--a:0.000" class="" title="24회: 상계 0원"></i><i style="--a:0.000" class="" title="25회: 상계 0원"></i><i style="--a:0.000" class="" title="26회: 상계 0원"></i><i style="--a:0.000" class="" title="27회: 상계 0원"></i><i style="--a:0.000" class="" title="28회: 상계 0원"></i><i style="--a:0.000" class="" title="29회: 상계 0원"></i><i style="--a:0.000" class="" title="30회: 상계 0원"></i><i style="--a:0.000" class="" title="31회: 상계 0원"></i><i style="--a:0.000" class="" title="32회: 상계 0원"></i><i style="--a:0.000" class="" title="33회: 상계 0원"></i><i style="--a:0.000" class="" title="34회: 상계 0원"></i><i style="--a:0.000" class="" title="35회: 상계 0원"></i><i style="--a:0.000" class="" title="36회: 상계 0원"></i></span></div><div class="row"><span class="n">5% 균등</span><span class="cells"><i style="--a:0.043" class="on" title="1회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="2회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="3회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="4회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="5회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="6회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="7회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="8회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="9회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="10회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="11회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="12회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="13회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="14회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="15회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="16회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="17회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="18회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="19회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="20회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="21회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="22회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="23회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="24회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="25회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="26회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="27회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="28회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="29회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="30회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="31회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="32회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="33회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="34회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="35회: 상계 138,888원"></i><i style="--a:0.043" class="on" title="36회: 상계 138,920원"></i></span></div><div class="row"><span class="n">5% Top-Down</span><span class="cells"><i style="--a:1.000" class="on" title="1회: 상계 3,226,718원"></i><i style="--a:0.550" class="on" title="2회: 상계 1,773,282원"></i><i style="--a:0.000" class="" title="3회: 상계 0원"></i><i style="--a:0.000" class="" title="4회: 상계 0원"></i><i style="--a:0.000" class="" title="5회: 상계 0원"></i><i style="--a:0.000" class="" title="6회: 상계 0원"></i><i style="--a:0.000" class="" title="7회: 상계 0원"></i><i style="--a:0.000" class="" title="8회: 상계 0원"></i><i style="--a:0.000" class="" title="9회: 상계 0원"></i><i style="--a:0.000" class="" title="10회: 상계 0원"></i><i style="--a:0.000" class="" title="11회: 상계 0원"></i><i style="--a:0.000" class="" title="12회: 상계 0원"></i><i style="--a:0.000" class="" title="13회: 상계 0원"></i><i style="--a:0.000" class="" title="14회: 상계 0원"></i><i style="--a:0.000" class="" title="15회: 상계 0원"></i><i style="--a:0.000" class="" title="16회: 상계 0원"></i><i style="--a:0.000" class="" title="17회: 상계 0원"></i><i style="--a:0.000" class="" title="18회: 상계 0원"></i><i style="--a:0.000" class="" title="19회: 상계 0원"></i><i style="--a:0.000" class="" title="20회: 상계 0원"></i><i style="--a:0.000" class="" title="21회: 상계 0원"></i><i style="--a:0.000" class="" title="22회: 상계 0원"></i><i style="--a:0.000" class="" title="23회: 상계 0원"></i><i style="--a:0.000" class="" title="24회: 상계 0원"></i><i style="--a:0.000" class="" title="25회: 상계 0원"></i><i style="--a:0.000" class="" title="26회: 상계 0원"></i><i style="--a:0.000" class="" title="27회: 상계 0원"></i><i style="--a:0.000" class="" title="28회: 상계 0원"></i><i style="--a:0.000" class="" title="29회: 상계 0원"></i><i style="--a:0.000" class="" title="30회: 상계 0원"></i><i style="--a:0.000" class="" title="31회: 상계 0원"></i><i style="--a:0.000" class="" title="32회: 상계 0원"></i><i style="--a:0.000" class="" title="33회: 상계 0원"></i><i style="--a:0.000" class="" title="34회: 상계 0원"></i><i style="--a:0.000" class="" title="35회: 상계 0원"></i><i style="--a:0.000" class="" title="36회: 상계 0원"></i></span></div><div class="row"><span class="n">5% Bottom-Up</span><span class="cells"><i style="--a:0.000" class="" title="1회: 상계 0원"></i><i style="--a:0.000" class="" title="2회: 상계 0원"></i><i style="--a:0.000" class="" title="3회: 상계 0원"></i><i style="--a:0.000" class="" title="4회: 상계 0원"></i><i style="--a:0.000" class="" title="5회: 상계 0원"></i><i style="--a:0.000" class="" title="6회: 상계 0원"></i><i style="--a:0.000" class="" title="7회: 상계 0원"></i><i style="--a:0.000" class="" title="8회: 상계 0원"></i><i style="--a:0.000" class="" title="9회: 상계 0원"></i><i style="--a:0.000" class="" title="10회: 상계 0원"></i><i style="--a:0.000" class="" title="11회: 상계 0원"></i><i style="--a:0.000" class="" title="12회: 상계 0원"></i><i style="--a:0.000" class="" title="13회: 상계 0원"></i><i style="--a:0.000" class="" title="14회: 상계 0원"></i><i style="--a:0.000" class="" title="15회: 상계 0원"></i><i style="--a:0.000" class="" title="16회: 상계 0원"></i><i style="--a:0.000" class="" title="17회: 상계 0원"></i><i style="--a:0.000" class="" title="18회: 상계 0원"></i><i style="--a:0.000" class="" title="19회: 상계 0원"></i><i style="--a:0.000" class="" title="20회: 상계 0원"></i><i style="--a:0.000" class="" title="21회: 상계 0원"></i><i style="--a:0.000" class="" title="22회: 상계 0원"></i><i style="--a:0.000" class="" title="23회: 상계 0원"></i><i style="--a:0.000" class="" title="24회: 상계 0원"></i><i style="--a:0.000" class="" title="25회: 상계 0원"></i><i style="--a:0.000" class="" title="26회: 상계 0원"></i><i style="--a:0.000" class="" title="27회: 상계 0원"></i><i style="--a:0.000" class="" title="28회: 상계 0원"></i><i style="--a:0.000" class="" title="29회: 상계 0원"></i><i style="--a:0.000" class="" title="30회: 상계 0원"></i><i style="--a:0.000" class="" title="31회: 상계 0원"></i><i style="--a:0.000" class="" title="32회: 상계 0원"></i><i style="--a:0.000" class="" title="33회: 상계 0원"></i><i style="--a:0.000" class="" title="34회: 상계 0원"></i><i style="--a:0.550" class="on" title="35회: 상계 1,773,282원"></i><i style="--a:1.000" class="on" title="36회: 상계 3,226,718원"></i></span></div><div class="row"><span class="n"></span><span class="ends"><i>1회</i><i>36회</i></span></div></div><p class="fn">한 칸이 한 회차입니다. 색이 진할수록 그 회차에서 많이 상계합니다. 만기정산은 상계 없이 만기에 돌려줍니다.</p></figure>
+  <figure class="fig calc"><figcaption>상계 금액은 이렇게 나눕니다</figcaption><p class="eqt">5% 균등상계: 1~35회</p><div class="eq"><span class="t"><small>상계 대상 보증금</small><b>5,000,000</b></span><span class="g"><i>÷</i><span class="t"><small>횟수</small><b>36</b></span></span><span class="g"><i>=</i><span class="t r"><small>원 미만 절사</small><b>138,888</b></span></span></div><p class="eqt">36회: 남은 전부</p><div class="eq"><span class="t"><small>보증금</small><b>5,000,000</b></span><span class="g"><i>−</i><span class="t"><small>138,888 × 35회</small><b>4,861,080</b></span></span><span class="g"><i>=</i><span class="t r"><small>마지막 회</small><b>138,920</b></span></span></div><p class="eqt">Top-Down: 1회를 다 지우고 남은 돈</p><div class="eq"><span class="t"><small>보증금</small><b>5,000,000</b></span><span class="g"><i>−</i><span class="t"><small>1회차 리스료</small><b>3,226,718</b></span></span><span class="g"><i>=</i><span class="t r"><small>2회차 상계</small><b>1,773,282</b></span></span></div></figure><div class="tbl" tabindex="0"><table><thead><tr><th scope="col">방식</th><th scope="col" class="num">1회차</th><th scope="col" class="num">2회차</th><th scope="col">3~35회차</th><th scope="col" class="num">36회차</th><th scope="col" class="num">만기 반환</th></tr></thead><tbody><tr><td>만기정산</td><td class="num">0</td><td class="num">0</td><td>0</td><td class="num">0</td><td class="num">10,000,000</td></tr><tr><td>전액 균등상계</td><td class="num">277,777</td><td class="num">277,777</td><td>277,777</td><td class="num">277,805</td><td class="num">0</td></tr><tr><td>5% 균등상계</td><td class="num">138,888</td><td class="num">138,888</td><td>138,888</td><td class="num">138,920</td><td class="num">5,000,000</td></tr><tr><td>5% Top-Down</td><td class="num">3,226,718</td><td class="num">1,773,282</td><td>0</td><td class="num">0</td><td class="num">5,000,000</td></tr><tr><td>5% Bottom-Up</td><td class="num">0</td><td class="num">0</td><td>35회차만 1,773,282</td><td class="num">3,226,718</td><td class="num">5,000,000</td></tr></tbody></table></div>
+  <p>균등상계는 나눗셈 끝수를 마지막 회차에 몰아 줍니다. 10,000,000 ÷ 36 = 277,777.7…이므로 35회는 277,777원, 마지막 회는 277,805원입니다. Top-Down과 Bottom-Up은 리스료 한 회분을 통째로 지우고 남은 금액을 다음 회차에서 지웁니다.</p>
+</section>
+<section id="s3">
+  <h2>3. 수익률은 얼마나 달라지나</h2>
+  <figure class="fig calc"><figcaption>수익률이 오르는 이유 (만기정산)</figcaption><p class="eqt">실행일에 실제로 나간 돈</p><div class="eq"><span class="t"><small>취득원가</small><b>1억 원</b></span><span class="g"><i>−</i><span class="t"><small>받은 보증금</small><b>1,000만 원</b></span></span><span class="g"><i>=</i><span class="t r"><small>실제 투자금</small><b>9,000만 원</b></span></span></div><p class="eqt">1~35회에 받는 돈</p><div class="eq"><span class="t"><small>리스료</small><b>3,226,718</b></span><span class="g"><i>→</i><span class="t"><small>1~35회차</small><b>그대로 수납</b></span></span></div><p class="eqt">36회: 보증금을 돌려줌</p><div class="eq"><span class="t"><small>리스료</small><b>3,226,718</b></span><span class="g"><i>−</i><span class="t"><small>보증금 반환</small><b>10,000,000</b></span></span><span class="g"><i>=</i><span class="t r"><small>마지막 현금흐름</small><b>−6,773,282</b></span></span></div><p class="fn">9,000만 원만 쓰고 같은 리스료를 받으므로 수익률이 10%에서 12.13%로 오릅니다.</p></figure>
+  <p>리스회사 입장의 현금흐름(실행일 −1억 원 + 보증금 입금, 회차별 리스료 − 상계액, 만기 보증금 반환)으로 연 수익률을 직접 계산했습니다. 수납 총액은 모든 방식에서 116,161,848원으로 같습니다.</p>
+  <figure class="fig"><figcaption>방식별 연 수익률</figcaption><div class="hb"><div class="row" title="보증금 없음: 10.00%"><span class="n">보증금 없음</span><span class="tr"><b class="k1" style="width:82.41%"></b></span><span class="v">10.00%</span></div><div class="row" title="5% Top-Down: 11.02%"><span class="n">5% Top-Down</span><span class="tr"><b class="k1" style="width:90.79%"></b></span><span class="v">11.02%</span></div><div class="row" title="전액 균등상계: 11.06%"><span class="n">전액 균등상계</span><span class="tr"><b class="k1" style="width:91.13%"></b></span><span class="v">11.06%</span></div><div class="row" title="5% 균등상계: 11.57%"><span class="n">5% 균등상계</span><span class="tr"><b class="k1" style="width:95.38%"></b></span><span class="v">11.57%</span></div><div class="row" title="5% Bottom-Up: 12.12%"><span class="n">5% Bottom-Up</span><span class="tr"><b class="k1" style="width:99.91%"></b></span><span class="v">12.12%</span></div><div class="row" title="만기정산: 12.13%"><span class="n">만기정산</span><span class="tr"><b class="k1" style="width:100.00%"></b></span><span class="v">12.13%</span></div></div><p class="fn">막대는 0%부터 그렸습니다.</p></figure>
+  <div class="tbl" tabindex="0"><table><thead><tr><th scope="col">방식</th><th scope="col" class="num">연 수익률 (월 IRR × 12)</th></tr></thead><tbody><tr><td>보증금 없음</td><td class="num">10.0000%</td></tr><tr><td>전액 균등상계</td><td class="num">11.0576%</td></tr><tr><td>5% Top-Down</td><td class="num">11.0160%</td></tr><tr><td>5% 균등상계</td><td class="num">11.5737%</td></tr><tr><td>5% Bottom-Up</td><td class="num">12.1235%</td></tr><tr><td>만기정산</td><td class="num">12.1340%</td></tr></tbody></table></div>
+  <p><mark>보증금을 오래 쥐고 있을수록</mark> 리스회사의 실제 투자금이 줄어든 효과가 커져 <mark>수익률이 올라갑니다</mark>. 반대로 이용자에게는 앞에서 빨리 상계해 주는 방식이 유리합니다. 같은 금리로 견적을 내더라도 상계 방식에 따라 실질 수익률이 1%p 넘게 차이 날 수 있으므로, 견적 화면에는 표면금리와 함께 보증금 반영 수익률을 같이 보여 주는 것이 좋습니다.</p>
+</section>
+<section id="s4">
+  <h2>4. 장기선수금 상계 예제</h2>
+  <p>같은 계약에 보증금 1,000만 원(만기정산)과 장기선수금 500만 원(균등상계)을 함께 받는 경우입니다. 이 예제는 상계액을 10원 단위에서 절사했습니다.</p>
+  <figure class="fig calc"><figcaption>장기선수금 500만 원을 10원 단위로 나누기</figcaption><p class="eqt">1~35회 상계액</p><div class="eq"><span class="t"><small>선수금</small><b>5,000,000</b></span><span class="g"><i>÷</i><span class="t"><small>횟수</small><b>36</b></span></span><span class="g"><i>=</i><span class="t r"><small>10원 미만 버림</small><b>138,880</b></span></span></div><p class="eqt">36회 상계액</p><div class="eq"><span class="t"><small>선수금</small><b>5,000,000</b></span><span class="g"><i>−</i><span class="t"><small>138,880 × 35회</small><b>4,860,800</b></span></span><span class="g"><i>=</i><span class="t r"><small>마지막 회</small><b>139,200</b></span></span></div><p class="eqt">1~35회 실납입액</p><div class="eq"><span class="t"><small>리스료</small><b>3,226,718</b></span><span class="g"><i>−</i><span class="t"><small>상계</small><b>138,880</b></span></span><span class="g"><i>=</i><span class="t r"><small>실납입액</small><b>3,087,838</b></span></span></div><p class="eqt">36회: 돌려줄 돈</p><div class="eq"><span class="t"><small>리스료</small><b>3,226,718</b></span><span class="g"><i>−</i><span class="t"><small>상계</small><b>139,200</b></span></span><span class="g"><i>−</i><span class="t"><small>보증금</small><b>10,000,000</b></span></span><span class="g"><i>=</i><span class="t r"><small>실납입액</small><b>−6,912,482</b></span></span></div></figure><div class="tbl" tabindex="0"><table class="sched"><thead><tr><th scope="col">회차</th><th scope="col" class="num">리스료</th><th scope="col" class="num">장기선수금 상계</th><th scope="col">보증금</th><th scope="col">실납입액</th></tr></thead><tbody><tr><td>0 (실행일)</td><td class="num">0</td><td class="num">0</td><td>10,000,000 입금</td><td>장기선수금 5,000,000 입금</td></tr><tr><td>1~35</td><td class="num">3,226,718</td><td class="num">138,880</td><td>0</td><td>3,087,838</td></tr><tr><td>36</td><td class="num">3,226,718</td><td class="num">139,200</td><td>10,000,000 반환</td><td>(6,912,482)</td></tr></tbody></table></div>
+  <p>138,880원 × 35회 + 139,200원 = 5,000,000원입니다. 앞 예제의 원 단위 절사(138,888원)와 끝수가 다른 것은 단수처리 단위를 10원으로 잡았기 때문입니다. 마지막 회차는 보증금 반환액이 리스료보다 커서 이용자에게 돌려줄 돈이 생깁니다.</p>
+</section>
+<section id="s5">
+  <h2>5. 장기선수금을 리스료에 대체하는 두 방법</h2>
+  <div class="tbl" tabindex="0"><table><thead><tr><th scope="col">방법</th><th scope="col">내용</th><th scope="col">예시</th></tr></thead><tbody><tr><td>회차 균등분할 대체</td><td>장기선수금 ÷ 리스 회차를 매 회차 리스료에서 뺍니다.</td><td>위 4번 예제</td></tr><tr><td>선수 회차 대체</td><td>선취한 회차의 리스료에 그대로 대체합니다.</td><td>8회 분기납 계약에서 마지막 2회분(14,549,182원 × 2 = 29,098,364원)을 실행일에 받고 7회차, 8회차에 대체</td></tr></tbody></table></div>
+  <p><mark>선수 회차 대체</mark>는 그 회차에 들어오고 나가는 금액이 같아 청구할 금액이 0이 됩니다. 시스템에서는 청구, 수납, 상계를 따로 기록해야 회차별 잔액이 맞습니다.</p>
+</section>
+<section id="s6">
+  <h2>6. 개발자를 위한 체크리스트</h2>
+  <ul><li>보증금, 상계 대상 보증금, 장기선수금을 별도 잔액으로 관리합니다.</li><li>상계 방식(만기, 균등, Top-Down, Bottom-Up)과 단수처리 단위, 끝수 처리 회차를 상품 설정으로 둡니다.</li><li>원금균등 상환은 자료 기준으로 후불만 허용하도록 통제합니다.</li><li>중도해지 시 아직 상계하지 않은 보증금과 장기선수금 잔액을 정산금에서 빼는 로직을 2회차의 정산 화면과 연결합니다.</li><li>수익률 계산에는 상계 후 실현금 기준 현금흐름을 써야 합니다.</li></ul>
+</section>
+<section id="s7">
+  <h2>7. 자주 묻는 질문</h2>
+  <ul><li>보증금에도 이자를 줘야 하나요? 계약서에 정한 바를 따릅니다.</li><li>장기선수금 비율에 상한이 있나요? 취득원가의 일정 비율까지만 받도록 상한을 두는 회사가 있습니다. 비율은 회사 정책과 상품마다 다르므로 자기 회사의 상품 기준을 따릅니다. 법령에 정한 기준이 있는지는 확인이 필요합니다.</li></ul>
+</section>
+<section id="s8">
+  <h2>이용자가 회차마다 실제로 내는 금액</h2>
+  <p>리스료 3,226,718원 계약에서 방식별로 이용자가 통장에서 내는 금액입니다.</p>
+  <div class="tbl" tabindex="0"><table><thead><tr><th scope="col">방식</th><th scope="col" class="num">1회차</th><th scope="col" class="num">2회차</th><th scope="col" class="num">3회차부터 34회차</th><th scope="col" class="num">35회차</th><th scope="col">36회차</th></tr></thead><tbody><tr><td>상계 없음</td><td class="num">3,226,718</td><td class="num">3,226,718</td><td class="num">3,226,718</td><td class="num">3,226,718</td><td>3,226,718</td></tr><tr><td>만기정산</td><td class="num">3,226,718</td><td class="num">3,226,718</td><td class="num">3,226,718</td><td class="num">3,226,718</td><td>3,226,718 (만기에 보증금 따로 정산)</td></tr><tr><td>5백만 원 균등</td><td class="num">3,087,830</td><td class="num">3,087,830</td><td class="num">3,087,830</td><td class="num">3,087,830</td><td>3,087,798</td></tr><tr><td>1천만 원 전액 균등</td><td class="num">2,948,941</td><td class="num">2,948,941</td><td class="num">2,948,941</td><td class="num">2,948,941</td><td>2,948,913</td></tr><tr><td>5백만 원 Top-Down</td><td class="num">0</td><td class="num">1,453,436</td><td class="num">3,226,718</td><td class="num">3,226,718</td><td>3,226,718</td></tr><tr><td>5백만 원 Bottom-Up</td><td class="num">3,226,718</td><td class="num">3,226,718</td><td class="num">3,226,718</td><td class="num">1,453,436</td><td>0</td></tr></tbody></table></div>
+</section>
+<section id="s9">
+  <h2>이용자는 어떤 방식을 고를까</h2>
+  <ul><li>매달 내는 금액을 낮추고 싶다면 균등 상계가 맞습니다.</li><li>초기 자금 부담을 줄이고 싶다면 Top-Down이 맞습니다. 첫 회차를 보증금으로 대신 내는 효과가 있습니다.</li><li>리스회사는 Bottom-Up이나 만기정산을 선호합니다. 이용자가 중도해지할 때 남은 보증금으로 미납금을 덮을 수 있기 때문입니다.</li><li>같은 표면금리라도 상계 방식에 따라 리스회사 수익률이 최대 1%포인트 넘게 달라지므로, 견적서에는 <mark>상계 방식을 반드시 적어야</mark> 합니다.</li></ul>
+</section>
+<section id="java">
+  <h2>코드</h2>
+  <h3>Java 코드</h3>
+  <p>방식별 상계 금액과 연 수익률, 장기선수금 상계를 Java(자바)로 계산하는 예제입니다. Java 17에서 실행해 본문의 금액과 같은 값이 나오는 것을 확인했습니다.</p>
+  <pre tabindex="0"><code>import java.util.Arrays;
+
+public class DepositOffset {
+    static final long PV = 100_000_000, RENT = 3_226_718, DEPOSIT = 10_000_000;
+    static final int N = 36;
+
+    // 앞에서부터 균등하게 나누고 끝수는 마지막 회차에 (unit 미만 절사)
+    static long[] equal(long amount, long unit) {
+        long[] a = new long[N];
+        Arrays.fill(a, amount / N / unit * unit);
+        a[N - 1] = amount - a[0] * (N - 1);
+        return a;
+    }
+
+    // 리스료 한 회분씩 통째로 지우기. fromFront=true 면 Top-Down, 아니면 Bottom-Up
+    static long[] wholeRent(long amount, boolean fromFront) {
+        long[] a = new long[N];
+        for (int i = 0; i &lt; N &amp;&amp; amount &gt; 0; i++) {
+            int t = fromFront ? i : N - 1 - i;
+            a[t] = Math.min(RENT, amount);
+            amount -= a[t];
+        }
+        return a;
+    }
+
+    // 리스회사 현금흐름의 연 수익률(월 IRR × 12). 이분법
+    static double annualYield(long deposit, long[] offset) {
+        long refund = deposit - Arrays.stream(offset).sum();      // 만기에 돌려줄 보증금
+        double lo = 0, hi = 0.1;
+        for (int k = 0; k &lt; 100; k++) {
+            double r = (lo + hi) / 2, npv = -PV + deposit;
+            for (int t = 1; t &lt;= N; t++) {
+                long cash = RENT - offset[t - 1] - (t == N ? refund : 0);
+                npv += cash / Math.pow(1 + r, t);
+            }
+            if (npv &gt; 0) lo = r; else hi = r;
+        }
+        return lo * 12 * 100;
+    }
+
+    static void show(String name, long deposit, long[] o) {
+        System.out.printf("%s: 1회 %,d / 2회 %,d / 36회 %,d / 1회 실납입 %,d / 수익률 %.4f%%%n",
+                name, o[0], o[1], o[N - 1], RENT - o[0], annualYield(deposit, o));
+    }
+
+    public static void main(String[] args) {
+        show("보증금 없음", 0, new long[N]);
+        show("만기정산", DEPOSIT, new long[N]);
+        show("전액 균등상계", DEPOSIT, equal(DEPOSIT, 1));
+        show("5% 균등상계", DEPOSIT, equal(DEPOSIT / 2, 1));
+        show("5% Top-Down", DEPOSIT, wholeRent(DEPOSIT / 2, true));
+        show("5% Bottom-Up", DEPOSIT, wholeRent(DEPOSIT / 2, false));
+
+        long[] prepaid = equal(5_000_000, 10);                    // 장기선수금: 10원 미만 절사
+        System.out.printf("장기선수금 1~35회 %,d (실납입 %,d) / 36회 %,d (실납입 %,d)%n",
+                prepaid[0], RENT - prepaid[0], prepaid[N - 1], RENT - prepaid[N - 1] - DEPOSIT);
+    }
+}</code></pre>
+  <details class="old">
+  <summary>옛날 스타일(Java 7) 코드 보기</summary>
+  <p>Arrays.stream 대신 for문으로 합계를 구합니다. 계산 결과는 위 코드와 같습니다.</p>
+  <pre tabindex="0"><code>import java.util.Arrays;
+
+public class DepositOffset {
+    static final long PV = 100_000_000, RENT = 3_226_718, DEPOSIT = 10_000_000;
+    static final int N = 36;
+
+    // 앞에서부터 균등하게 나누고 끝수는 마지막 회차에 (unit 미만 절사)
+    static long[] equal(long amount, long unit) {
+        long[] a = new long[N];
+        Arrays.fill(a, amount / N / unit * unit);
+        a[N - 1] = amount - a[0] * (N - 1);
+        return a;
+    }
+
+    // 리스료 한 회분씩 통째로 지우기. fromFront=true 면 Top-Down, 아니면 Bottom-Up
+    static long[] wholeRent(long amount, boolean fromFront) {
+        long[] a = new long[N];
+        for (int i = 0; i &lt; N &amp;&amp; amount &gt; 0; i++) {
+            int t = fromFront ? i : N - 1 - i;
+            a[t] = Math.min(RENT, amount);
+            amount -= a[t];
+        }
+        return a;
+    }
+
+    // 리스회사 현금흐름의 연 수익률(월 IRR × 12). 이분법
+    static double annualYield(long deposit, long[] offset) {
+        long refund = deposit;                                   // 만기에 돌려줄 보증금
+        for (long x : offset) {
+            refund -= x;
+        }
+        double lo = 0, hi = 0.1;
+        for (int k = 0; k &lt; 100; k++) {
+            double r = (lo + hi) / 2, npv = -PV + deposit;
+            for (int t = 1; t &lt;= N; t++) {
+                long cash = RENT - offset[t - 1] - (t == N ? refund : 0);
+                npv += cash / Math.pow(1 + r, t);
+            }
+            if (npv &gt; 0) lo = r; else hi = r;
+        }
+        return lo * 12 * 100;
+    }
+
+    static void show(String name, long deposit, long[] o) {
+        System.out.printf("%s: 1회 %,d / 2회 %,d / 36회 %,d / 1회 실납입 %,d / 수익률 %.4f%%%n",
+                name, o[0], o[1], o[N - 1], RENT - o[0], annualYield(deposit, o));
+    }
+
+    public static void main(String[] args) {
+        show("보증금 없음", 0, new long[N]);
+        show("만기정산", DEPOSIT, new long[N]);
+        show("전액 균등상계", DEPOSIT, equal(DEPOSIT, 1));
+        show("5% 균등상계", DEPOSIT, equal(DEPOSIT / 2, 1));
+        show("5% Top-Down", DEPOSIT, wholeRent(DEPOSIT / 2, true));
+        show("5% Bottom-Up", DEPOSIT, wholeRent(DEPOSIT / 2, false));
+
+        long[] prepaid = equal(5_000_000, 10);                    // 장기선수금: 10원 미만 절사
+        System.out.printf("장기선수금 1~35회 %,d (실납입 %,d) / 36회 %,d (실납입 %,d)%n",
+                prepaid[0], RENT - prepaid[0], prepaid[N - 1], RENT - prepaid[N - 1] - DEPOSIT);
+    }
+}</code></pre>
+  </details>
+  <h3>Python 코드</h3>
+  <p>같은 계산을 Python(파이썬)으로 옮긴 예제입니다. Python 3에서 실행해 Java 코드와 같은 값이 나오는 것을 확인했습니다.</p>
+  <pre tabindex="0"><code>PV, RENT, DEPOSIT, N = 100_000_000, 3_226_718, 10_000_000, 36
+
+def equal(amount, unit):
+    # 균등하게 나누고 끝수는 마지막 회차에 (unit 미만 절사)
+    a = [amount // N // unit * unit] * N
+    a[-1] = amount - a[0] * (N - 1)
+    return a
+
+def whole_rent(amount, from_front):
+    # 리스료 한 회분씩 지우기. from_front=True 면 Top-Down, 아니면 Bottom-Up
+    a = [0] * N
+    order = range(N) if from_front else range(N - 1, -1, -1)
+    for t in order:
+        a[t] = min(RENT, amount)
+        amount -= a[t]
+    return a
+
+def annual_yield(deposit, offset):
+    # 리스회사 현금흐름의 연 수익률(월 IRR × 12). 이분법
+    refund = deposit - sum(offset)                           # 만기에 돌려줄 보증금
+    lo, hi = 0.0, 0.1
+    for _ in range(100):
+        r = (lo + hi) / 2
+        npv = -PV + deposit
+        for t in range(1, N + 1):
+            cash = RENT - offset[t - 1] - (refund if t == N else 0)
+            npv += cash / (1 + r) ** t
+        lo, hi = (r, hi) if npv &gt; 0 else (lo, r)
+    return lo * 12 * 100
+
+def show(name, deposit, o):
+    print(f"{name}: 1회 {o[0]:,} / 2회 {o[1]:,} / 36회 {o[-1]:,} / "
+          f"1회 실납입 {RENT - o[0]:,} / 수익률 {annual_yield(deposit, o):.4f}%")
+
+show("보증금 없음", 0, [0] * N)
+show("만기정산", DEPOSIT, [0] * N)
+show("전액 균등상계", DEPOSIT, equal(DEPOSIT, 1))
+show("5% 균등상계", DEPOSIT, equal(DEPOSIT // 2, 1))
+show("5% Top-Down", DEPOSIT, whole_rent(DEPOSIT // 2, True))
+show("5% Bottom-Up", DEPOSIT, whole_rent(DEPOSIT // 2, False))
+
+prepaid = equal(5_000_000, 10)                               # 장기선수금: 10원 미만 절사
+print(f"장기선수금 1~35회 {prepaid[0]:,} (실납입 {RENT - prepaid[0]:,}) / "
+      f"36회 {prepaid[-1]:,} (실납입 {RENT - prepaid[-1] - DEPOSIT:,})")</code></pre>
+</section>
+<section id="s10">
+  <h2>함께 보면 좋은 글</h2>
+  <ul><li><a href="lease-series-02-early-termination">2회차: 리스 중도해지 정산금</a> (해지 때 보증금 처리)</li><li><a href="lease-series-04-yield">4회차: 리스 수익률 지표</a> (상계 방식별 수익률을 계산하는 방법)</li></ul>
+</section>
+<section id="s11">
+  <h2>근거 자료</h2>
+  <ul><li>보증금 정산 스케줄 예시 (방식별 보증금 상계 스케줄, 장기선수리스료 대체 방법)</li><li>장기선수금 적용 예시 (보증금 만기정산과 장기선수금 균등상계)</li><li>리스 실무 교육 자료 (보증금 상계 4가지 방식, 선수금 비율)</li><li>연 수익률 표는 위 조건으로 직접 계산한 값입니다.</li></ul>
+</section>
+<div class="pager"><a href="lease-series-02-early-termination">이전: 2회 리스 중도해지 정산금은 어떻게 계산할까</a><a href="lease-series-04-yield">다음: 4회 리스 수익률, 왜 숫자가 여러 개일까</a></div>
+</div>
+<script>if (matchMedia('(max-width:860px)').matches) document.querySelector('.side').removeAttribute('open');</script>
+  </main>
+
+  <div class="container page-meta">작성자 <a href="/about">이혁</a> · 작성일 <time datetime="2026-12-28">2026.12.28</time> · 최종 수정일 <time datetime="2026-12-28">2026.12.28</time></div>
+
+  <footer>
+
+        <div class="container">
+            <strong>
+                아이티해결단 (IT Solvers)
+            </strong>
+
+            <span style="margin-left: 8px;">
+                | 대표 이혁
+            </span>
+
+            <span style="margin-left: 8px;">
+                | 사업자등록번호 364-11-03265
+            </span>
+        </div>
+
+    <div class="container footer-links"><a href="../about">소개</a> · <a href="../contact">문의 안내</a> · <a href="../privacy">개인정보처리방침</a></div>
+  <div class="container copyright" style="margin-top:12px;font-size:12px;text-align:left;">&copy; 2026 아이티해결단 (IT Solvers). All rights reserved.</div>
+</footer>
+<script src="../js/code-copy.js?v=20261217-3"></script>
+<script src="../js/toc-float.js?v=20261217-3"></script>
+<script src="../js/mobile.js?v=20261217-2"></script>
+</body>
+</html>

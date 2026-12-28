@@ -11,7 +11,7 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-OPEN, TOTAL = 2, 10  # 공개한 회차 수, 전체 회차 수
+OPEN, TOTAL = 4, 10  # 공개한 회차 수, 전체 회차 수
 
 STYLE = """<!doctype html><meta charset="utf-8"><style>
 body{margin:0;width:1200px;height:630px;overflow:hidden;background:#0e1a30;color:#fff4e2;
@@ -91,6 +91,10 @@ def sheet(tag, title, sub, rows, total):
 
 
 SHEETS = (
+    ("lease-series-03-deposit-offset", sheet("리스 연재 3/10", "보증금과<br>선수금 상계", "상계 방식별 연 수익률",
+        [("5% Top-Down", "11.02%"), ("전액 균등상계", "11.06%"), ("5% 균등상계", "11.57%"), ("5% Bottom-Up", "12.12%")], ("만기정산", "12.13%"))),
+    ("lease-series-04-yield", sheet("리스 연재 4/10", "리스 수익률", "같은 계약, 여러 숫자",
+        [("명목 연이율", "10.0000%"), ("실효 연이율", "10.4713%"), ("XIRR", "10.4821%")], ("수수료 반영 후", "7.9805%"))),
 )
 
 
