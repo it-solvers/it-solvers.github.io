@@ -164,6 +164,11 @@
     "url": "https://itsolvers.co.kr/insights/kcapture",
     "screenshot": [
       "https://itsolvers.co.kr/images/kcapture/select.webp",
+      "https://itsolvers.co.kr/images/kcapture/full.webp",
+      "https://itsolvers.co.kr/images/kcapture/fixed.webp",
+      "https://itsolvers.co.kr/images/kcapture/scroll.webp",
+      "https://itsolvers.co.kr/images/kcapture/record-ready.webp",
+      "https://itsolvers.co.kr/images/kcapture/recording.webp",
       "https://itsolvers.co.kr/images/kcapture/library.webp",
       "https://itsolvers.co.kr/images/kcapture/settings-video.webp"
     ],
@@ -392,14 +397,43 @@
       <p>스크린샷은 PNG나 JPEG로 저장하고 클립보드에도 복사해요. 저장 위치는 사진 폴더 안의 <code>K캡처</code> 폴더이며 설정에서 바꿀 수 있어요.</p>
     </section>
 
-    <section class="card">
-      <h2>K캡처 앱 화면: 영역 선택, 캡처 목록, 녹화 설정</h2>
-      <figure class="screen"><img src="../images/kcapture/select.webp" alt="영역 선택 캡처 화면: 고른 영역의 크기와 저장·취소 키 안내, 캡처 버튼이 보인다" width="1200" height="750" loading="lazy"><figcaption>영역 선택: 끌어서 고르면 크기와 쓸 수 있는 키가 보여요.</figcaption></figure>
+    <section class="card" id="screens">
+      <h2>K캡처 앱 화면: 캡처 방식별 사용 모습</h2>
+      <p>영역 선택부터 녹화, 저장한 뒤의 화면까지 쓰는 순서대로 보여 드려요.</p>
+      <h3>1. 영역 선택 캡처 (⌥ ⇧ 1)</h3>
+      <p>마우스 왼쪽 버튼을 누른 채 끌면 고른 부분만 밝아지고 크기(픽셀)가 보여요. 놓은 뒤에도 안쪽을 끌어 옮기거나 모서리·변을 끌어 크기를 바꿀 수 있고, 방향키로 1픽셀(<code>Shift</code>와 함께 누르면 10픽셀)씩 맞춰요. <code>Space</code>·<code>Enter</code> 또는 보라색 버튼으로 저장해요.</p>
+      <figure class="screen"><img src="../images/kcapture/select.webp" alt="영역 선택 캡처 화면: 고른 영역의 크기와 저장·취소 키 안내, 캡처 버튼이 보인다" width="1200" height="750" loading="lazy"><figcaption>고른 영역 위에 크기와 쓸 수 있는 키가 보여요.</figcaption></figure>
+      <h3>2. 전체 화면 캡처 (⌥ ⇧ 2)</h3>
+      <p>모니터가 하나면 바로 화면 전체를 저장해요. 둘 이상이면 어느 모니터를 찍을지 고르는 화면이 나오고, 눌러서 고르거나 키보드 숫자로 골라요.</p>
+      <figure class="screen"><img src="../images/kcapture/full.webp" alt="전체 화면 캡처: 모니터 1과 2의 크기와 배율을 보고 고르는 화면" width="1200" height="750" loading="lazy"><figcaption>모니터마다 실제 픽셀 크기와 배율을 보여 줘요.</figcaption></figure>
+      <h3>3. 고정 크기 캡처 (⌥ ⇧ 3)</h3>
+      <p>정한 픽셀 크기의 틀이 마우스를 따라다니고, 한 번 누르면 그 자리에 놓여요. 크기 버튼을 누르면 가로·세로를 직접 입력하거나 프리셋을 고를 수 있고, 자주 쓰는 크기는 '현재 크기 저장'으로 남겨요. 게시판·문서에 같은 크기의 그림을 여러 장 넣을 때 편해요.</p>
+      <figure class="screen"><img src="../images/kcapture/fixed.webp" alt="고정 크기 캡처: 900×560 픽셀 틀과 크기 입력, 프리셋 목록" width="1200" height="750" loading="lazy"><figcaption>크기 입력 창과 프리셋.</figcaption></figure>
+      <h3>4. 스크롤 캡처 (⌥ ⇧ 4)</h3>
+      <p>영역을 고르면 테두리와 작은 버튼이 나와요. <code>Space</code>·<code>Enter</code>(다음 쪽)를 누를 때마다 내려가며 이어 붙이고, 지금까지 쌓인 높이(px)가 버튼 옆에 보여요. 끝에 닿으면 ✓를 눌러 긴 이미지 한 장으로 저장해요. 겹치는 곳을 찾지 못하면 붙이지 않고 알려 줘요.</p>
+      <figure class="screen"><img src="../images/kcapture/scroll.webp" alt="스크롤 캡처 중: 캡처 영역 테두리, 누적 높이 3,240px, 다음 쪽·완료·취소 버튼" width="1200" height="750" loading="lazy"><figcaption>누적 높이를 보며 다음 쪽을 눌러요.</figcaption></figure>
+      <h3>5. 영상 녹화 준비 (⌥ ⇧ 5)</h3>
+      <p>영역을 놓으면 점선 테두리가 생기고 아직 녹화하지 않아요. 이때 영역을 옮기거나 크기를 바꿀 수 있어요. 빨간 버튼(또는 <code>⌥ ⇧ 5</code>)을 누르면 5초를 세고 녹화를 시작해요. 커서 버튼으로는 영상에 넣을 마우스 커서의 모양·색·크기를 골라요.</p>
+      <figure class="screen"><img src="../images/kcapture/record-ready.webp" alt="녹화 준비: 점선 영역, 녹화할 크기, 녹화·커서·크기·취소 버튼" width="1200" height="750" loading="lazy"><figcaption>점선은 아직 녹화 전이라는 표시예요.</figcaption></figure>
+      <figure class="screen"><img src="../images/kcapture/cursor.webp" alt="영상의 마우스 커서 선택 창: 모양, 색, 크기와 미리 보기" width="680" height="634" loading="lazy" style="max-width:340px"><figcaption>커서 선택: 밝은 바탕과 어두운 바탕에서 미리 봐요.</figcaption></figure>
+      <h3>6. 녹화 중</h3>
+      <p>테두리가 빨간 실선으로 바뀌고 녹화 시간이 흘러요. ⏸ 버튼으로 잠시 멈췄다가 이어서 녹화할 수 있고, ■ 버튼이나 <code>⌥ ⇧ 5</code>를 누르면 끝내고 MP4로 저장해요.</p>
+      <figure class="screen"><img src="../images/kcapture/recording.webp" alt="녹화 중: 빨간 테두리, 녹화 시간, 일시정지와 정지 버튼" width="1200" height="750" loading="lazy"><figcaption>녹화 시간과 일시정지·정지 버튼.</figcaption></figure>
+      <h3>7. 저장 알림과 캡처 목록</h3>
+      <p>저장하면 화면 가운데에 파일 이름과 크기가 잠깐 표시되고, 클립보드에도 복사돼 바로 붙여넣을 수 있어요. 저장한 파일은 캡처 목록(<code>⌥ ⇧ L</code>)에서 모아 보고, 검색하고, 이름을 바꾸거나 휴지통으로 옮겨요.</p>
       <div class="screens">
-        <figure class="screen"><img src="../images/kcapture/library.webp" alt="캡처 목록 화면: 스크린샷, 스크롤 캡처, 영상 파일이 날짜별로 정리돼 있다" width="1000" height="640" loading="lazy"><figcaption>캡처 목록: 저장한 파일을 종류별·날짜별로 봐요.</figcaption></figure>
-        <figure class="screen"><img src="../images/kcapture/settings-video.webp" alt="영상 설정 화면: 프레임 속도, 화질, 소리 녹음, 마우스 커서 모양과 색, 클릭 효과, 카운트다운" width="880" height="860" loading="lazy"><figcaption>영상 설정: 화질, 소리, 커서 모양·색·크기를 골라요.</figcaption></figure>
+        <figure class="screen"><img src="../images/kcapture/toast.webp" alt="저장 알림: 스크린샷을 저장했고 클립보드에도 복사했다는 안내" width="1200" height="750" loading="lazy"><figcaption>저장 직후의 알림.</figcaption></figure>
+        <figure class="screen"><img src="../images/kcapture/library.webp" alt="캡처 목록 화면: 스크린샷, 스크롤 캡처, 영상 파일이 날짜별로 정리돼 있다" width="1000" height="640" loading="lazy"><figcaption>캡처 목록: 종류별·날짜별로 봐요.</figcaption></figure>
       </div>
-      <p class="muted">화면은 앱의 화면 코드에 시험용 자료를 넣어 그린 것이에요(맥 기준). 파일 이름과 그래프는 실제 자료가 아니며, 창 테두리는 빠져 있어요.</p>
+      <h3>8. 설정</h3>
+      <p>저장 폴더와 파일명 규칙, PNG·JPEG, 단축키, 영상 화질과 소리, 스크롤 캡처의 최대 높이와 고정 영역을 바꿀 수 있어요.</p>
+      <div class="screens">
+        <figure class="screen"><img src="../images/kcapture/settings-save.webp" alt="저장 설정: 저장 폴더, 파일명 규칙, 스크린샷 형식, 클립보드 복사, 저장 알림" width="880" height="720" loading="lazy"><figcaption>저장: 폴더, 파일명, 형식.</figcaption></figure>
+        <figure class="screen"><img src="../images/kcapture/settings-keys.webp" alt="단축키 설정: 기능별 단축키와 변경 버튼" width="880" height="720" loading="lazy"><figcaption>단축키: 원하는 키 조합으로 바꿔요.</figcaption></figure>
+        <figure class="screen"><img src="../images/kcapture/settings-video.webp" alt="영상 설정 화면: 프레임 속도, 화질, 소리 녹음, 마우스 커서 모양과 색, 클릭 효과, 카운트다운" width="880" height="860" loading="lazy"><figcaption>영상: 화질, 소리, 커서, 클릭 효과.</figcaption></figure>
+        <figure class="screen"><img src="../images/kcapture/settings-scrollset.webp" alt="스크롤 캡처 설정: 최대 높이, 위·아래 고정 영역, 최대 대기 시간" width="880" height="720" loading="lazy"><figcaption>스크롤 캡처: 최대 높이, 고정 영역.</figcaption></figure>
+      </div>
+      <p class="muted">화면은 앱의 화면 코드에 시험용 자료를 넣어 그린 것이에요(맥 기준, 단축키는 기본값). 파일 이름과 그래프, 모니터 정보는 실제 자료가 아니며, 창 테두리는 빠져 있어요. Windows와 Ubuntu에서는 <code>Alt+Shift</code>를 쓰고 모양이 조금 다를 수 있어요.</p>
     </section>
 
     <section class="card">
