@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js): 첫 화면이 빨라지도록 페이지 로딩이 끝난 뒤(또는 그 전에 첫 터치·스크롤·키 입력이 있으면 그때) 불러온다(그 전 기록은 dataLayer에 쌓였다가 함께 전송) -->
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SBGBVC3WB8');
+  (function () {
+    var loaded = false, evs = ['scroll', 'touchstart', 'pointerdown', 'keydown'];
+    function load() {
+      if (loaded) return; loaded = true;
+      evs.forEach(function (e) { removeEventListener(e, load); });
+      var s = document.createElement('script');
+      s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-SBGBVC3WB8';
+      document.head.appendChild(s);
+    }
+    evs.forEach(function (e) { addEventListener(e, load, { once: true, passive: true }); });
+    function afterLoad() { // 페이지 로딩이 끝난 뒤, 브라우저가 한가할 때 불러온다
+    if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 2000 }); else setTimeout(load, 500);
+  }
+  if (document.readyState === 'complete') afterLoad(); else addEventListener('load', afterLoad, { once: true });
+  })();
+  </script>
+
+  <!-- 애드센스: 2026-10-21 반려로 잠시 꺼 둠(속도 개선). 재신청할 때 이 주석을 풀 것
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5463289214022004"
+   crossorigin="anonymous"></script>
+  -->
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="아이티해결단 (대표 이혁)">
+  <meta name="description" content="전국 공공임대·공공지원 민간임대 모집공고를 한곳에서 보는 무료 웹앱. 마감 임박 공고, 지역·임대 종류 조건, 보증금·월 임대료, 관심 등록. 회원가입 없음. 정부 공식 앱이 아니에요.">
+  <title>임대임대 – 공공임대·민간임대 모집공고 모아보기 무료 웹앱 | 아이티해결단</title>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://itsolvers.co.kr/insights/public-rental-house">
+  <link rel="alternate" hreflang="ko" href="https://itsolvers.co.kr/insights/public-rental-house">
+  <link rel="alternate" hreflang="x-default" href="https://itsolvers.co.kr/insights/public-rental-house">
+  <link rel="icon" href="https://itsolvers.co.kr/images/logo.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="아이티해결단 (IT Solvers)">
+  <meta property="og:title" content="임대임대 – 공공임대·민간임대 모집공고 모아보기 무료 웹앱 | 아이티해결단">
+  <meta property="og:description" content="전국 공공임대·공공지원 민간임대 모집공고를 한곳에서 보는 무료 웹앱. 마감 임박 공고, 지역·임대 종류 조건, 보증금·월 임대료, 관심 등록. 회원가입 없음. 정부 공식 앱이 아니에요.">
+  <meta property="og:url" content="https://itsolvers.co.kr/insights/public-rental-house">
+  <meta property="og:image" content="https://itsolvers.co.kr/images/og/public-rental-house.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="임대임대: 임대주택 모아보기">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="임대임대 – 공공임대·민간임대 모집공고 모아보기 무료 웹앱 | 아이티해결단">
+  <meta name="twitter:description" content="전국 공공임대·공공지원 민간임대 모집공고를 한곳에서 보는 무료 웹앱. 마감 임박 공고, 지역·임대 종류 조건, 보증금·월 임대료, 관심 등록. 회원가입 없음. 정부 공식 앱이 아니에요.">
+  <meta name="twitter:image" content="https://itsolvers.co.kr/images/og/public-rental-house.png">
+  <link rel="stylesheet" href="../css/styles.css?v=20261127-1">
+  <style>
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+    .language-link { padding: 4px 10px; border: 1px solid #d0d5dd; border-radius: 999px; color: #475467; font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .language-link:hover { border-color: #2563eb; color: #2563eb; }
+  </style>
+  <link rel="stylesheet" href="../css/dark.css">
+  <link rel="stylesheet" href="../css/theme-sub.css?v=20261218-1">
+  <link rel="stylesheet" href="../css/effects.css?v=20261108-8">
+  <script src="../js/effects.js?v=20261125-1" defer></script>
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/kcapture-guide.css?v=20261130-1">
+  <style>
+    /* 왼쪽 맞춤: 제목·본문은 카드의 왼쪽 선에 맞춘다 */
+    .lease-overview .card ul { margin: 12px 0; padding-left: 22px; }
+    .lease-overview .card li { margin: 6px 0; }
+    .lease-overview .card > :last-child { margin-bottom: 0; }
+    .lease-overview .card p a { text-decoration: underline; }
+    .lease-overview .card p a.button { text-decoration: none; }
+    .lease-overview ul.use-list { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 14px 0 4px; padding: 0; list-style: none; font-weight: 600; }
+    .hero-image { display: block; width: 100%; max-width: 900px; height: auto; margin: 0 0 20px; border-radius: 16px; }
+    /* 앱 화면: 폰에서는 1장씩, 넓으면 나란히 */
+    .lease-overview .card ol.how { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 32px 20px; margin: 20px 0 8px; padding: 0; list-style: none; }
+    .lease-overview .card .how li { display: flex; flex-direction: column; margin: 0; width: 100%; max-width: 300px; justify-self: center; }
+    .how h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
+    .how .step-no { display: inline-flex; flex: 0 0 24px; height: 24px; box-sizing: border-box; align-items: center; justify-content: center; border-radius: 50%; border: 2px solid currentColor; font-size: 12px; }
+    .lease-overview .card .how p { margin: 0 0 12px; }
+    .how img { display: block; width: 100%; height: auto; margin-top: auto; border: 1px solid rgba(128, 128, 128, .35); border-radius: 18px; }
+    .lease-overview a.button-secondary { border: 2px solid currentColor; }
+    .lease-overview mark { color: inherit; background: linear-gradient(transparent 55%, rgba(255, 180, 84, .55) 55%); }
+    .lease-overview .card.feature { border-width: 2px; border-color: #ffb454; }
+    .lease-overview .card ol.how.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); max-width: 640px; }
+    .points { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 12px 0 20px; font-weight: 800; font-size: 18px; }
+    .points a { display: inline-block; padding: 8px 0; }
+    .lease-overview .card ul.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0; padding: 0; list-style: none; }
+    .lease-overview .card .stats li { margin: 0; padding: 16px 10px; border-radius: 16px; background: rgba(171, 35, 48, .07); text-align: center; }
+    .stats b { display: block; font-size: clamp(26px, 8vw, 36px); line-height: 1.15; font-weight: 800; color: #ab2330; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .stats small { font-size: .5em; margin-left: 2px; }
+    .stats span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.45; word-break: keep-all; }
+    .info { margin: 0; }
+    .info div { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 12px; align-content: start; padding: 14px 0; border-top: 1px solid rgba(128, 128, 128, .25); }
+    .info svg { width: 24px; height: 24px; grid-row: span 2; fill: none; stroke: #ab2330; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .info dt { font-weight: 800; }
+    .info dd { margin: 0; }
+    html.dark-mode .stats li { background: rgba(255, 180, 84, .1); }
+    html.dark-mode .stats b { color: #ffb454; }
+    html.dark-mode .info svg { stroke: #ffb454; }
+    @media (min-width: 760px) { .lease-overview .card ul.stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } .info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 24px; } }
+    #faq h3 { margin: 18px 0 4px; font-size: 17px; }
+    #faq p { margin: 0; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://itsolvers.co.kr/insights/public-rental-house#page",
+      "name": "임대임대 – 공공임대·민간임대 모집공고 모아보기 무료 웹앱 | 아이티해결단",
+      "description": "전국 공공임대·공공지원 민간임대 모집공고를 한곳에서 보는 무료 웹앱. 마감 임박 공고, 지역·임대 종류 조건, 보증금·월 임대료, 관심 등록. 회원가입 없음. 정부 공식 앱이 아니에요.",
+      "url": "https://itsolvers.co.kr/insights/public-rental-house",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "author": {
+        "@type": "Person",
+        "name": "이혁",
+        "url": "https://itsolvers.co.kr/about"
+      },
+      "mainEntity": {
+        "@id": "https://itsolvers.co.kr/insights/public-rental-house#app"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://itsolvers.co.kr/insights/public-rental-house#app",
+      "name": "임대임대",
+      "description": "전국 공공임대·공공지원 민간임대 모집공고를 한곳에서 보는 무료 웹앱. 마감 임박 공고, 지역·임대 종류 조건, 보증금·월 임대료, 관심 등록. 회원가입 없음. 정부 공식 앱이 아니에요.",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "웹 브라우저",
+      "url": "https://itsolvers.co.kr/insights/public-rental-house",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "공공임대 모집공고와 단지정보 조회",
+        "공공지원 민간임대 모집공고 조회",
+        "지역·임대 종류·검색어 조건과 마감 공고 숨기기",
+        "관심주택 저장, 관심 지역 설정",
+        "공고 원문·신청 링크 연결"
+      ],
+      "screenshot": [
+        "https://itsolvers.co.kr/images/public-rental-house/home.webp",
+        "https://itsolvers.co.kr/images/public-rental-house/list.webp",
+        "https://itsolvers.co.kr/images/public-rental-house/settings.webp"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "이혁",
+        "url": "https://itsolvers.co.kr/about"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "아이티해결단 (IT Solvers)",
+        "url": "https://itsolvers.co.kr/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "아이티해결단",
+          "item": "https://itsolvers.co.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "임대임대",
+          "item": "https://itsolvers.co.kr/insights/public-rental-house"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://itsolvers.co.kr/insights/public-rental-house#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "임대임대는 정부가 운영하는 앱인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 아이티해결단이 공공데이터를 모아 보여 주는 앱이에요. 정부·지자체의 공식 앱이 아니에요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "여기서 바로 신청할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "신청은 받지 않아요. 상세 화면의 원문·신청 링크로 이동해 공급기관에서 신청하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "자격이 되는지 알려 주나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "신청 자격과 반환보증 가입 정보는 원자료에 없어요. 반드시 공고 원문에서 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "새 공고 알림이 오나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "웹에서는 알림을 지원하지 않아요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "관심 등록한 정보는 어디에 저장되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "쓰는 브라우저 안에 저장해요. 회원가입은 없어요."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="lease-page">
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo" title="아이티해결단 메인으로 이동">
+        <span class="logo-mark">
+          <img src="https://itsolvers.co.kr/images/logo-header.webp" alt="아이티해결단 로고">
+        </span>
+        <span>아이티해결단</span>
+      </a>
+    </div>
+  </header>
+
+
+  <main class="lease-overview">
+    <h1>임대임대</h1>
+    <p class="sub"><strong>흩어진 임대주택 모집공고를 한곳에서.</strong> 공공임대와 공공지원 민간임대 공고를 마감일, 지역, 임대 종류로 살펴봐요. 회원가입 없이 바로 써요.</p>
+    <p><a class="button button-primary" href="https://public-rental-house.itsolvers.co.kr" target="_blank" rel="noopener">웹에서 바로 보기 ↗</a></p>
+    <p class="muted">무료예요. 설치 없이 주소만 열면 돼요.</p>
+    <section class="card" id="screens">
+      <h2>화면 둘러보기</h2>
+      <ol class="how">
+        <li>
+          <h3>첫 화면</h3>
+          <p>마감이 가까운 공고부터 보여 줘요.</p>
+          <img src="../images/public-rental-house/home.webp" alt="임대임대 첫 화면 화면" width="540" height="1169" loading="lazy">
+        </li>
+        <li>
+          <h3>모집공고 찾기</h3>
+          <p>지역과 임대 종류로 좁히고, 접수 기간과 최저 보증금·월 임대료를 확인해요.</p>
+          <img src="../images/public-rental-house/list.webp" alt="임대임대 모집공고 찾기 화면" width="540" height="1169" loading="lazy">
+        </li>
+        <li>
+          <h3>관심 지역 설정</h3>
+          <p>관심 지역을 세 곳까지 정하고 화면 테마를 골라요.</p>
+          <img src="../images/public-rental-house/settings.webp" alt="임대임대 관심 지역 설정 화면" width="540" height="1169" loading="lazy">
+        </li>
+      </ol>
+      <p class="muted">화면은 2026년 12월 28일에 웹 버전에서 캡처했어요. 공고 내용과 건수는 계속 바뀌어요.</p>
+    </section>
+    <section class="card">
+      <h2>할 수 있는 것</h2>
+      <ul>
+        <li>공공임대 모집공고와 단지정보 조회</li>
+        <li>공공지원 민간임대 모집공고 조회</li>
+        <li>지역·임대 종류·검색어 조건과 마감 공고 숨기기</li>
+        <li>관심주택 저장, 관심 지역 설정</li>
+        <li>공고 원문·신청 링크 연결</li>
+      </ul>
+      <p>공공데이터포털의 마이홈 모집공고·단지정보, 청약홈 분양정보를 가져와요.</p>
+    </section>
+    <section class="card" id="faq">
+      <h2>자주 묻는 질문</h2>
+      <h3>임대임대는 정부가 운영하는 앱인가요?</h3>
+      <p>아니요. 아이티해결단이 공공데이터를 모아 보여 주는 앱이에요. 정부·지자체의 공식 앱이 아니에요.</p>
+      <h3>여기서 바로 신청할 수 있나요?</h3>
+      <p>신청은 받지 않아요. 상세 화면의 원문·신청 링크로 이동해 공급기관에서 신청하세요.</p>
+      <h3>자격이 되는지 알려 주나요?</h3>
+      <p>신청 자격과 반환보증 가입 정보는 원자료에 없어요. 반드시 공고 원문에서 확인하세요.</p>
+      <h3>새 공고 알림이 오나요?</h3>
+      <p>웹에서는 알림을 지원하지 않아요.</p>
+      <h3>관심 등록한 정보는 어디에 저장되나요?</h3>
+      <p>쓰는 브라우저 안에 저장해요. 회원가입은 없어요.</p>
+    </section>
+    <section class="card">
+      <h2>알아 두세요</h2>
+      <ul>
+        <li>정부·지자체의 <strong>공식 앱이 아니에요.</strong> 접수 기간, 자격, 금액은 반드시 공고 원문에서 확인하세요.</li>
+        <li>공고를 일부만 불러온 상태에서는 불러온 범위 안에서 검색해요. 화면의 안내를 확인하세요.</li>
+        <li>민간임대의 보증금·월 임대료는 원자료에 없어 보이지 않을 수 있어요.</li>
+        <li>공공지원 민간임대라고 해서 정부가 보증금 반환을 보증한다는 뜻은 아니에요.</li>
+        <li>문제가 있으면 <a href="/contact">문의 안내</a>로 알려 주세요.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div class="container page-meta">작성자 <a href="/about">이혁</a> · 작성일 <time datetime="2026-12-28">2026.12.28</time> · 최종 수정일 <time datetime="2026-12-28">2026.12.28</time></div>
+
+  <footer>
+
+        <div class="container">
+            <strong>
+                아이티해결단 (IT Solvers)
+            </strong>
+
+            <span style="margin-left: 8px;">
+                | 대표 이혁
+            </span>
+
+            <span style="margin-left: 8px;">
+                | 사업자등록번호 364-11-03265
+            </span>
+        </div>
+
+    <div class="container footer-links"><a href="../about">소개</a> · <a href="../contact">문의 안내</a> · <a href="../privacy">개인정보처리방침</a></div>
+  <div class="container copyright" style="margin-top:12px;font-size:12px;text-align:left;">&copy; 2026 아이티해결단 (IT Solvers). All rights reserved.</div>
+</footer>
+<script src="../js/mobile.js?v=20261217-2"></script>
+</body>
+</html>

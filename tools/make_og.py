@@ -22,6 +22,10 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 PAGES = {
     "insights/bang-gym-manual": ("방구석 Gym|사용 설명서", "화면 보며 따라 하기", ["처음 설정부터", "내 목소리 녹음까지"], "bang-gym",
                                  ["처음 설정", "맞춤 루틴", "운동하기", "운동 기록", "내 운동 만들기"]),
+    "insights/public-rental-house": ("임대임대", "임대주택 모아보기", ["공공·민간 임대 공고를", "한곳에서"], "app",
+        ["images/public-rental-house/home.webp", "images/public-rental-house/list.webp", "images/public-rental-house/settings.webp"]),
+    "insights/government-support": ("자금모아", "정부지원금 모아보기", ["내 사업에 맞는 지원금을", "한곳에서"], "app",
+        ["images/government-support/home.webp", "images/government-support/list.webp", "images/government-support/match.webp"]),
     "index": ("일하다 불편한 것,|웹·앱으로 풀어요.", "아이티해결단 IT Solvers", ["직접 만든 앱과", "리스 계산기·실무 해설"], "home",
               ["images/bang-gym/card.webp", "images/kcapture/card.webp", "images/justgrab/intro-audio.webp", "images/soundstaff/card.webp"]),
     "about": ("아이티해결단|소개", "About IT Solvers", ["소프트웨어·웹·앱 개발과", "유지보수, IT자산 공급"], "about",
@@ -113,9 +117,10 @@ h1 em{{color:#ab2330}}
 .left p{{font-size:27px;line-height:1.6;white-space:nowrap}}
 h1+p{{margin-top:30px}}
 .left small{{font-size:22px;color:#6b5244;margin-top:36px}}
-.shots{{position:absolute;left:628px;top:55px;width:512px;height:520px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:16px}}
+.shots{{position:absolute;left:628px;top:55px;width:512px;height:520px;display:grid;grid-template-columns:repeat({3 if len(shots) == 3 else 2},1fr);grid-auto-rows:1fr;gap:16px}}
 .shots div{{background:#fff;border:1px solid #cfe0ee;border-radius:22px;overflow:hidden;box-shadow:0 10px 28px rgba(14,26,48,.10)}}
 .shots img{{width:100%;height:100%;object-fit:cover;object-position:top}}
+{".shots{top:142px;height:346px}" if len(shots) == 3 else ""}
 </style>
 <div class="left"><h2>{esc(sub)}</h2><h1>{head}</h1>
 {"".join(f"<p>{esc(x)}</p>" for x in lines)}<small>itsolvers.co.kr</small></div><div class="shots">{cards}</div>"""
@@ -151,7 +156,7 @@ h2{{font-size:31px;font-weight:500;color:#3fdc8a;margin:16px 0 36px;white-space:
 </style>
 <div class="left"><h1>{'<br>'.join(map(esc, title.split('|')))}</h1><h2>{esc(sub)}</h2>
 {''.join(f'<p>{esc(l)}</p>' for l in lines)}<small>itsolvers.co.kr</small></div>{right}"""
-    if page in ("index", "en/index"):
+    if items and items[0].startswith("images/"):  # 앱 화면을 나란히
         doc = home_doc(spec)
     out = ROOT / image_path(page)
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -12,6 +12,8 @@
 
 ## 직접 만든 앱 (MVP: 최소 기능 제품)
 
+- [임대임대](https://itsolvers.co.kr/insights/public-rental-house): 전국 공공임대·공공지원 민간임대 모집공고를 모아 보는 무료 웹앱. 마감 임박, 지역·임대 종류 조건, 보증금·월 임대료, 관심 등록. 회원가입 없음, 정부 공식 앱 아님
+- [자금모아](https://itsolvers.co.kr/insights/government-support): 예비창업자·소상공인·중소기업용 지원사업 공고(기업마당·K-Startup)를 모아 보는 무료 웹앱. 무상지원금·정책자금·보증·투자 구분, 조건별 맞춤 공고, 관심 공고. 회원가입·광고 없음, 정부기관 앱 아님
 - [방구석 Gym](https://itsolvers.co.kr/insights/bang-gym): 기구 없이 집에서 하는 맨몸 운동(홈트) 무료 웹앱. 조건에 맞춘 루틴, 횟수·휴식 음성 카운트, 내 프로그램 만들기·내 운동 등록, 자세 그림, 운동 기록. 프로그램(운동 묶음) 18개·운동 41개, 회원가입 없음, 기록은 브라우저에만 저장. 내 목소리 녹음은 준비 중인 안드로이드 앱에서만 가능. 운동 정보는 전문가 검수 전
 - [방구석 Gym 사용 설명서](https://itsolvers.co.kr/insights/bang-gym-manual): 처음 설정, 맞춤 루틴, 운동하기, 기록, 프로그램·내 운동 등록, 설정, 목소리 녹음을 화면과 번호로 설명
 - [K캡처](https://itsolvers.co.kr/insights/kcapture): 맥(Mac)에서 스크롤 캡처 지원, 화면 캡처·화면 녹화 데스크톱 프로그램. Mac(Apple Silicon)·Windows용, 비상업적 용도 무료, 광고·회원가입·네트워크 통신 없음
