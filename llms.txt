@@ -30,7 +30,7 @@
 
 ## 업무지식
 
-- [리스 업무지식 연재](https://itsolvers.co.kr/insights/lease-series): 리스 시스템 개발·운영 경험을 정리한 10회 연재의 목차(지금 4회까지 공개, 매주 월요일 2회씩)
+- [리스 업무지식 연재](https://itsolvers.co.kr/insights/lease-series): 리스 시스템 개발·운영 경험을 정리한 10회 연재의 목차(지금 4회까지 공개, 2주마다 월요일 2회씩)
 - [리스 중도해지 정산금 계산](https://itsolvers.co.kr/insights/lease-series-02-early-termination): 규정손해금 설정 다섯 가지, 보증RV 현가, 금융·운용리스 중도해지 정산과 분개 예제
 - [리스료 상환 스케줄 만드는 법](https://itsolvers.co.kr/insights/lease-series-01-payment-schedule): 후불·선불, 잔존가치, 끝전 조정, 원금균등·거치·불균등 상환 스케줄을 36개월 예제 표와 Java·Python 코드로 설명
 - [보증금과 장기선수금 상계](https://itsolvers.co.kr/insights/lease-series-03-deposit-offset): 보증금 상계 방식(만기, 균등, Top-Down, Bottom-Up)에 따라 실납입액과 수익률이 어떻게 달라지는지, 장기선수금 상계와 함께 예제 금액으로 비교합니다.
