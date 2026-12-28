@@ -22,8 +22,8 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 PAGES = {
     "insights/bang-gym-manual": ("방구석 Gym|사용 설명서", "화면 보며 따라 하기", ["처음 설정부터", "내 목소리 녹음까지"], "bang-gym",
                                  ["처음 설정", "맞춤 루틴", "운동하기", "운동 기록", "내 운동 만들기"]),
-    "index": ("아이티해결단", "IT Solvers", ["AI 중심 소프트웨어·앱 개발", "IT자산 공급 · 서버·NAS 구축"], "home",
-              ["MVP", "계산도구", "업무지식", "서비스", "문의"]),
+    "index": ("일하다 불편한 것,|웹·앱으로 풀어요.", "아이티해결단 IT Solvers", ["직접 만든 앱과", "리스 계산기·실무 해설"], "home",
+              ["images/bang-gym/card.webp", "images/kcapture/card.webp", "images/justgrab/intro-audio.webp", "images/soundstaff/card.webp"]),
     "about": ("아이티해결단|소개", "About IT Solvers", ["소프트웨어·웹·앱 개발과", "유지보수, IT자산 공급"], "about",
               ["서비스", "진행순서", "주요실적", "문의"]),
     "contact": ("문의 안내", "Contact", ["개발·유지보수·IT자산 상담", "오류 제보와 제휴 문의"], "contact",
@@ -53,8 +53,8 @@ PAGES = {
                                           ["SafeAreaView", "FlatList", "Modal", "Bottom Tab", "Toast"]),
     "insights/web-ui-glossary": ("웹 UI|용어 사전", "Web UI Glossary", ["105개 화면 용어", "예시와 복사용 코드"], "ui-glossary",
                                  ["히어로 섹션", "모달", "드로어", "토스트", "스켈레톤 로딩"]),
-    "en/index": ("IT Solvers", "AI-first IT company", ["Software and app development", "IT asset supply · servers · NAS"], "home",
-                 ["MVPs", "Calculators", "Insights", "Services", "Contact"]),
+    "en/index": ("Bugging you at work?|Fix it with|web and apps.", "IT Solvers", ["Apps we built, lease calculators,", "and business know-how"], "home",
+                 ["images/soundstaff/card-en.webp", "images/paperkeeper/home-en.webp"]),
     "en/about": ("About|IT Solvers", "Software · Web · Apps", ["Development, maintenance,", "and IT asset supply"], "about",
                  ["Services", "Process", "Track record", "Contact"]),
     "en/contact": ("Contact", "IT Solvers", ["Development and maintenance,", "IT assets, and partnerships"], "contact",
@@ -96,6 +96,31 @@ def image_path(page):
     return f"images/og/{'en/' if english else ''}{'home' if name == 'index' else name}.png"
 
 
+def home_doc(spec):
+    """메인 공유 이미지: 첫 화면 문구와 직접 만든 앱 화면(겨울 테마의 밝은 색)."""
+    title, sub, lines, _, shots = spec
+    esc = html.escape
+    first, *rest = title.split("|")
+    head = "<br>".join([esc(first), *(f"<em>{esc(r)}</em>" for r in rest)])
+    cards = "".join(f'<div><img src="{(ROOT / x).as_uri()}"></div>' for x in shots)
+    return f"""<!doctype html><meta charset="utf-8"><style>
+*{{margin:0;padding:0;box-sizing:border-box;font-style:normal}}
+body{{width:1200px;height:630px;overflow:hidden;background:#eef5fb;color:#3a2418;font-family:"Apple SD Gothic Neo",sans-serif;position:relative}}
+.left{{position:absolute;left:72px;top:0;height:630px;display:flex;flex-direction:column;justify-content:center}}
+h2{{font-size:27px;font-weight:800;color:#1d6444;margin-bottom:22px}}
+h1{{font-size:54px;line-height:1.24;font-weight:800;white-space:nowrap;letter-spacing:-1px}}
+h1 em{{color:#ab2330}}
+.left p{{font-size:27px;line-height:1.6;white-space:nowrap}}
+h1+p{{margin-top:30px}}
+.left small{{font-size:22px;color:#6b5244;margin-top:36px}}
+.shots{{position:absolute;left:628px;top:55px;width:512px;height:520px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:16px}}
+.shots div{{background:#fff;border:1px solid #cfe0ee;border-radius:22px;overflow:hidden;box-shadow:0 10px 28px rgba(14,26,48,.10)}}
+.shots img{{width:100%;height:100%;object-fit:cover;object-position:top}}
+</style>
+<div class="left"><h2>{esc(sub)}</h2><h1>{head}</h1>
+{"".join(f"<p>{esc(x)}</p>" for x in lines)}<small>itsolvers.co.kr</small></div><div class="shots">{cards}</div>"""
+
+
 def render(page, spec):
     title, sub, lines, window, items = spec
     esc = html.escape
@@ -126,6 +151,8 @@ h2{{font-size:31px;font-weight:500;color:#3fdc8a;margin:16px 0 36px;white-space:
 </style>
 <div class="left"><h1>{'<br>'.join(map(esc, title.split('|')))}</h1><h2>{esc(sub)}</h2>
 {''.join(f'<p>{esc(l)}</p>' for l in lines)}<small>itsolvers.co.kr</small></div>{right}"""
+    if page in ("index", "en/index"):
+        doc = home_doc(spec)
     out = ROOT / image_path(page)
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -142,7 +169,7 @@ def connect(page, spec):
     path = ROOT / f"{page}.html"
     text = path.read_text(encoding="utf-8")
     url = SITE + image_path(page)
-    alt = html.escape(f"{spec[0].replace('|', ' ')}: {spec[1]}")
+    alt = html.escape(f"{spec[0].replace('|', ' ').rstrip('.')}: {spec[1]}")
     tags = [("property", "og:image", url), ("property", "og:image:width", "1200"),
             ("property", "og:image:height", "630"), ("property", "og:image:alt", alt),
             ("name", "twitter:card", "summary_large_image"), ("name", "twitter:image", url)]
